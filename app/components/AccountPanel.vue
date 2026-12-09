@@ -4,7 +4,7 @@ import { GAMES, RATE_WORDS, chronicleBadge, gameById } from '~/data/games'
 import { serverPath, versionSlug, type Server } from '~/data/servers'
 import { SERVER_LANGUAGES } from '~/i18n/locales'
 import { NETWORKS, MAX_LINKS, type ServerLink } from '~/data/networks'
-import { SERVER_ID_PATTERN, serverIdFrom, serverIdWithNumber } from '~/utils/serverId'
+import { SERVER_ID_PATTERN, idFollowsName, serverIdFrom, serverIdWithNumber } from '~/utils/serverId'
 
 /**
  * The account page: signing in by email, then the owner's own servers —
@@ -81,8 +81,10 @@ function pageAddress(s: OwnServer) {
  */
 const customId = ref(false)
 const idOpen = ref(false)
+/** A server being edited whose address was made from its name: it follows a new name. */
+const followsName = ref(false)
 watch(() => draft.value?.name, (name) => {
-  if (draft.value && !editing.value && !customId.value) draft.value.id = name?.trim() ? serverIdFrom(name) : ''
+  if (draft.value && (!editing.value || followsName.value) && !customId.value) draft.value.id = name?.trim() ? serverIdFrom(name) : ''
 })
 
 /** The page the address leads to, as the owner will share it. */
@@ -381,6 +383,7 @@ function editServer(s: OwnServer) {
   idError.value = ''
   loadReward(s.id)
   editing.value = s.id
+  followsName.value = idFollowsName(s.id, s.name)
   const { logo_pending: _pending, status: _status, moderation_note: _note, ...own } = s
   draft.value = { ...own, logo: s.logo_pending ?? s.logo, rate: s.rate == null ? '' : String(s.rate), rate_text: s.rate_text ?? '', requested_game: s.requested_game ?? '', description: s.description ?? '', language: s.language ?? '', language_text: s.language_text ?? '', links: (s.links ?? []).map((l) => ({ ...l })) }
   noRate.value = s.rate == null
@@ -647,7 +650,18 @@ async function save() {
   if (editing.value) {
     // A changed address too: the database moves the votes with it and keeps
     // the old one, which the site then sends on to the new (server_paths).
-    ({ error: failed } = await supabase.value.from('servers').update(customId.value ? { ...fields, id } : fields).eq('id', editing.value))
+    // A made address follows a new name (la2dream → la2dream-2 if taken).
+    const renamed = !customId.value && followsName.value && id && id !== editing.value && !idFollowsName(editing.value, fields.name)
+    if (renamed) {
+      for (let n = 1; n <= 20; n++) {
+        const candidate = n === 1 ? id : serverIdWithNumber(id, n)
+        ;({ error: failed } = await supabase.value.from('servers').update({ ...fields, id: candidate }).eq('id', editing.value))
+        savedId = candidate
+        if (failed?.code !== '23505') break
+      }
+    } else {
+      ({ error: failed } = await supabase.value.from('servers').update(customId.value ? { ...fields, id } : fields).eq('id', editing.value))
+    }
   } else {
     // A made address that is taken moves on to la2dream-2, -3… by itself;
     // the owner's own is tried as is.
