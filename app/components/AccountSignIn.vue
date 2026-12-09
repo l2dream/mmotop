@@ -17,7 +17,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
  * (setTempSignIn), so the next person at the computer finds no one signed in.
  */
 const props = defineProps<{ supabase: SupabaseClient }>()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 
@@ -92,6 +92,8 @@ async function sendLink() {
       body: JSON.stringify({
         email: address,
         redirect: returnAddress(),
+        // The letter is written in the page's language (email-login).
+        lang: locale.value,
         ...(needCaptcha.value ? { captcha: captchaToken.value } : { altcha: altcha.value })
       })
     })
