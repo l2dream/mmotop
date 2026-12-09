@@ -33,7 +33,39 @@ import { createChallenge, randomInt, verifySolution } from 'npm:altcha-lib@2.8.0
 import { deriveKey } from 'npm:altcha-lib@2.8.0/algorithms/pbkdf2'
 import MESSAGES from './messages.json' with { type: 'json' }
 
-type Words = { subject: string, text: string }
+type Words = { subject: string, text: string, button: string }
+
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+/**
+ * The letter in the site's colours (9 December 2026, the owner): the code
+ * large on its own line, a button instead of the long link, the wordmark on
+ * top. Built from the same text as the plain version, which stays for mail
+ * programs that show no styling: code line, how to use it, how long it
+ * works, "not you?", the signature.
+ */
+function letterHtml(w: Words, code: string, link: string, rtl: boolean) {
+  const [codeLine = '', how = '', valid = '', ignore = '', sign = ''] = w.text.split('\n\n')
+  const label = codeLine.split('{code}')[0]!.trim().replace(/[:：\s]+$/, '')
+  const howText = how.split('\n')[0]!.trim().replace(/[:：․]+$/, '')
+  const [team = '', contact = ''] = sign.replace(/^—\n/, '').split('\n')
+  const contactHtml = esc(contact)
+    .replace('https://mmotop.com', '<a href="https://mmotop.com" style="color:#c9a6ff;text-decoration:none">mmotop.com</a>')
+    .replace('support@mmotop.com', '<a href="mailto:support@mmotop.com" style="color:#c9a6ff;text-decoration:none">support@mmotop.com</a>')
+  const font = "font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif"
+  return `<!doctype html><html dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light"></head>
+<body style="margin:0;padding:0;background:#0d0f1c">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#0d0f1c" style="background:#0d0f1c"><tr><td align="center" style="padding:32px 14px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#161934" style="max-width:480px;background:#161934;border:1px solid #2c2f55;border-radius:16px;${font}">
+<tr><td style="padding:26px 28px 6px;font-size:24px;font-weight:800;letter-spacing:-0.5px;color:#c9a6ff">MMOTOP</td></tr>
+<tr><td style="padding:10px 28px 8px;font-size:15px;line-height:1.5;color:#c9cce0">${esc(label)}</td></tr>
+<tr><td style="padding:0 28px 20px"><div style="background:#0f132a;border:1px solid #4b3a8a;border-radius:12px;padding:14px 0;text-align:center;font-family:'SF Mono',Menlo,Consolas,'Courier New',monospace;font-size:32px;font-weight:700;letter-spacing:6px;color:#ffffff">${esc(code)}</div></td></tr>
+<tr><td style="padding:0 28px;font-size:15px;line-height:1.5;color:#c9cce0">${esc(howText)}</td></tr>
+<tr><td align="center" style="padding:18px 28px 24px"><a href="${esc(link)}" style="display:inline-block;background:#7c3aed;background-image:linear-gradient(145deg,#8b5cf6,#6d28d9);color:#ffffff;font-size:16px;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:10px;border:1px solid #b48cff">${esc(w.button)}</a></td></tr>
+<tr><td style="padding:0 28px 22px;font-size:13px;line-height:1.55;color:#9aa0bd">${esc(valid)}<br><br>${esc(ignore)}</td></tr>
+<tr><td style="padding:16px 28px 24px;border-top:1px solid #2c2f55;font-size:13px;line-height:1.6;color:#9aa0bd">${esc(team)}<br>${contactHtml}</td></tr>
+</table></td></tr></table></body></html>`
+}
 
 const URL_ = Deno.env.get('SUPABASE_URL')!
 const SERVICE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -154,7 +186,8 @@ Deno.serve(async (req) => {
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${Deno.env.get('RESEND_API_KEY') ?? ''}` },
     body: JSON.stringify({
       from: 'MMOTOP <noreply@mmotop.com>', reply_to: 'support@mmotop.com', to: [email],
-      subject: fill(words.subject), text: fill(words.text)
+      subject: fill(words.subject), text: fill(words.text),
+      html: letterHtml(words, code, actionLink, ['ar', 'he'].includes(String(input.lang)))
     })
   })
   if (!res.ok) {
