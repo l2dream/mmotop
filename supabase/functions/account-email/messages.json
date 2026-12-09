@@ -102,5 +102,9 @@
   "en-us": {
     "subject": "Your code to add an email to MMOTOP",
     "text": "Your code: {code}\n\nEnter it in your MMOTOP account to add this email. It is valid for 30 minutes.\n\nIf you did not ask for this, ignore this email.\n\n—\nThe MMOTOP team\nhttps://mmotop.com · Questions: support@mmotop.com"
+  },
+  "vi": {
+    "subject": "Mã để thêm email vào MMOTOP",
+    "text": "Mã của bạn: {code}\n\nNhập mã này trong tài khoản MMOTOP để thêm email này. Mã có hiệu lực trong 30 phút.\n\nNếu bạn không yêu cầu, hãy bỏ qua email này.\n\n—\nĐội ngũ MMOTOP\nhttps://mmotop.com · Câu hỏi: support@mmotop.com"
   }
 }

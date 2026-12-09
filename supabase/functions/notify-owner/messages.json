@@ -258,5 +258,15 @@
     "cabinet": "Your account: {url}",
     "team": "The MMOTOP team",
     "questions": "Questions"
+  },
+  "vi": {
+    "approved": "Máy chủ {name} của bạn đã được phê duyệt và niêm yết trên MMOTOP.",
+    "rejected": "Người kiểm duyệt đã từ chối máy chủ {name} của bạn.",
+    "hidden": "Người kiểm duyệt đã ẩn máy chủ {name} của bạn.",
+    "reason": "Lý do: {note}",
+    "soon": "Máy chủ sẽ xuất hiện trên trang trong vòng nửa giờ: {url}",
+    "cabinet": "Tài khoản của bạn: {url}",
+    "team": "Đội ngũ MMOTOP",
+    "questions": "Câu hỏi"
   }
 }

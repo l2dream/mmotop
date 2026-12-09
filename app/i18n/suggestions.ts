@@ -44,5 +44,6 @@ export const SUGGESTIONS: Record<string, Suggestion> = {
   he:      { prompt: 'הדף הזה זמין גם בעברית.',                                     action: 'עבור לעברית',                  dismiss: 'סגור' },
   zh:      { prompt: '本页面也提供简体中文版本。',                                        action: '切换到简体中文',                  dismiss: '关闭' },
   ja:      { prompt: 'このページは日本語でもご覧いただけます。',                              action: '日本語に切り替える',                dismiss: '閉じる' },
-  ko:      { prompt: '이 페이지는 한국어로도 볼 수 있습니다.',                              action: '한국어로 전환',                  dismiss: '닫기' }
+  ko:      { prompt: '이 페이지는 한국어로도 볼 수 있습니다.',                              action: '한국어로 전환',                  dismiss: '닫기' },
+  vi:      { prompt: 'Trang này cũng có bằng tiếng Việt.',                        action: 'Chuyển sang tiếng Việt',       dismiss: 'Đóng' }
 }
