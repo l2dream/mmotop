@@ -47,3 +47,18 @@ export function serverIdWithNumber(id: string, n: number) {
 
 /** What the database accepts as an address. */
 export const SERVER_ID_PATTERN = /^[a-z0-9][a-z0-9-]{1,30}[a-z0-9]$/
+
+/**
+ * Whether an address was made from the name — itself, or with a number on the
+ * end because the plain one was taken — rather than written by the owner. Such
+ * an address follows the name when the name changes (9 December 2026): a
+ * server renamed from MUVEYRA-PLAYINBROWSER-S6 to MUVEYRA moves to /…/muveyra/,
+ * and the old address keeps leading there (server_moves).
+ */
+export function idFollowsName(id: string, name: string) {
+  const made = serverIdFrom(name)
+  if (!made) return false
+  if (id === made) return true
+  const m = /^(.*)-(\d{1,2})$/.exec(id)
+  return !!m && serverIdWithNumber(made, Number(m[2])) === id
+}

@@ -2,7 +2,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { GAMES, RATE_WORDS, gameById, type CatalogEntry } from '~/data/games'
 import { SERVER_LANGUAGES, serverLanguageName } from '~/i18n/locales'
-import { serverIdFrom } from '~/utils/serverId'
+import { idFollowsName, serverIdFrom, serverIdWithNumber } from '~/utils/serverId'
 import { serverPath } from '~/data/servers'
 import { NETWORKS } from '~/data/networks'
 
@@ -326,7 +326,11 @@ async function saveEdit(row: QueueServer) {
     return
   }
   busyId.value = row.id
-  const { error: failed } = await props.supabase.from('servers').update({
+  // A renamed server whose address was made from its name moves with it
+  // (9 December 2026); the old address keeps leading there (server_moves).
+  const follow = name !== row.name && idFollowsName(row.id, row.name) && !idFollowsName(row.id, name)
+  const made = follow ? serverIdFrom(name) : ''
+  const fields = {
     name,
     url: edit.url.trim(),
     chronicle: edit.chronicle.trim() || row.chronicle,
@@ -336,7 +340,16 @@ async function saveEdit(row: QueueServer) {
     language_text: edit.language === 'other' ? edit.languageText.trim() : null,
     open_date: edit.openDate || row.open_date,
     description: edit.description.trim() || null
-  }).eq('id', row.id)
+  }
+  let failed: { message: string, code?: string } | null = null
+  if (made) {
+    for (let n = 1; n <= 20; n++) {
+      ;({ error: failed } = await props.supabase.from('servers').update({ ...fields, id: n === 1 ? made : serverIdWithNumber(made, n) }).eq('id', row.id))
+      if (failed?.code !== '23505') break
+    }
+  } else {
+    ({ error: failed } = await props.supabase.from('servers').update(fields).eq('id', row.id))
+  }
   busyId.value = null
   if (failed) {
     editError.value = `Не удалось сохранить: ${failed.message}`
