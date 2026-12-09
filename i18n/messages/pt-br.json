@@ -263,7 +263,12 @@
       "listTitle": "Lista de votos — a outra forma",
       "listHint": "Seu servidor pode buscar aqui quem votou: uma linha por voto, “número;hora;nick”, das últimas 24 horas. Adicione &since=número do último voto processado para receber só os novos. Aí o endereço de notificação pode ficar vazio.",
       "urlOptional": "(não precisa se o servidor buscar a lista de votos)",
-      "exampleList": "Baixar um exemplo para a lista de votos (PHP, agendado)"
+      "exampleList": "Baixar um exemplo para a lista de votos (PHP, agendado)",
+      "stepsTitle": "Como conectar",
+      "step1": "Baixe o receptor de exemplo (PHP) e coloque-o no site do seu servidor. Escreva nele sua chave secreta e como seu jogo entrega a recompensa — por exemplo, um item no correio do personagem.",
+      "step2": "Informe o endereço desse arquivo em “Endereço de notificação” abaixo e salve.",
+      "step3": "Clique em “Enviar notificação de teste”: seu servidor deve responder 200.",
+      "stepAlt": "Sem site na máquina do servidor de jogo? Use a lista de votos: o exemplo dela roda de forma agendada no próprio servidor de jogo."
     },
     "signin": {
       "code": "Código do e-mail",

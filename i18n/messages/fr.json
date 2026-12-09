@@ -263,7 +263,12 @@
       "listTitle": "Liste des votes — l’autre méthode",
       "listHint": "Votre serveur peut récupérer ici lui-même qui a voté : une ligne par vote, « numéro;heure;pseudo », sur les dernières 24 heures. Ajoutez &since=numéro du dernier vote traité pour n’avoir que les nouveaux. L’adresse de notification peut alors rester vide.",
       "urlOptional": "(inutile si votre serveur récupère la liste des votes)",
-      "exampleList": "Télécharger un exemple pour la liste des votes (PHP, planifié)"
+      "exampleList": "Télécharger un exemple pour la liste des votes (PHP, planifié)",
+      "stepsTitle": "Comment le connecter",
+      "step1": "Téléchargez l’exemple de récepteur (PHP) et placez-le sur le site de votre serveur. Indiquez-y votre clé secrète et la façon dont votre jeu donne la récompense — par exemple, un objet dans le courrier du personnage.",
+      "step2": "Saisissez l’adresse de ce fichier dans « Adresse de notification » ci-dessous et enregistrez.",
+      "step3": "Cliquez sur « Envoyer une notification de test » : votre serveur doit répondre 200.",
+      "stepAlt": "Pas de site sur la machine du serveur de jeu ? Utilisez plutôt la liste des votes : son exemple s’exécute à intervalles réguliers directement sur le serveur de jeu."
     },
     "signin": {
       "code": "Code de l’e-mail",

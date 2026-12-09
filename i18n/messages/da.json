@@ -263,7 +263,12 @@
       "listTitle": "Stemmeliste — den anden måde",
       "listHint": "Din server kan selv hente her, hvem der har stemt: én linje pr. stemme, “nummer;tid;kaldenavn”, for det seneste døgn. Tilføj &since=nummeret på den sidst behandlede stemme for kun at få nye. Så kan notifikationsadressen være tom.",
       "urlOptional": "(ikke nødvendig, hvis serveren henter stemmelisten)",
-      "exampleList": "Hent et eksempel til stemmelisten (PHP, efter tidsplan)"
+      "exampleList": "Hent et eksempel til stemmelisten (PHP, efter tidsplan)",
+      "stepsTitle": "Sådan forbinder du det",
+      "step1": "Hent eksempelmodtageren (PHP), og læg den på din servers hjemmeside. Skriv din hemmelige nøgle i den, og hvordan dit spil giver belønningen — fx en genstand i karakterens post.",
+      "step2": "Skriv filens adresse i “Adresse til notifikationer” nedenfor, og gem.",
+      "step3": "Tryk på “Send en testnotifikation”: din server bør svare 200.",
+      "stepAlt": "Ingen hjemmeside på spilserverens maskine? Brug stemmelisten i stedet: dens eksempel kører efter en tidsplan direkte på spilserveren."
     },
     "signin": {
       "code": "Kode fra e-mailen",

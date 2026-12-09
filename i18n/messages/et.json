@@ -263,7 +263,12 @@
       "listTitle": "Häälte nimekiri — teine viis",
       "listHint": "Sinu server saab siit ise võtta, kes hääletas: rida hääle kohta „number;aeg;hüüdnimi“ viimase ööpäeva kohta. Lisa &since=viimati töödeldud hääle number, et saada ainult uued. Teavituste aadressi võib siis tühjaks jätta.",
       "urlOptional": "(pole vaja, kui server võtab häälte nimekirja ise)",
-      "exampleList": "Laadi alla näide häälte nimekirja jaoks (PHP, ajakava järgi)"
+      "exampleList": "Laadi alla näide häälte nimekirja jaoks (PHP, ajakava järgi)",
+      "stepsTitle": "Kuidas ühendada",
+      "step1": "Laadi alla näidisvastuvõtja (PHP) ja pane see oma serveri veebilehele. Kirjuta sinna salavõti ja see, kuidas mäng auhinna annab — näiteks ese tegelase postkasti.",
+      "step2": "Sisesta selle faili aadress allpool väljale „Teavituste aadress“ ja salvesta.",
+      "step3": "Vajuta „Saada testteavitus“: server peaks vastama 200.",
+      "stepAlt": "Mänguserveri masinas pole veebilehte? Kasuta hoopis häälte nimekirja: selle näide käivitub ajakava järgi otse mänguserveris."
     },
     "signin": {
       "code": "Kood e-kirjast",

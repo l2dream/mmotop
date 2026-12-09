@@ -263,7 +263,12 @@
       "listTitle": "Seznam hlasů — druhý způsob",
       "listHint": "Váš server si odsud může sám brát, kdo hlasoval: řádek na hlas „číslo;čas;přezdívka“ za posledních 24 hodin. Přidejte &since=číslo posledního zpracovaného hlasu a dostanete jen nové. Adresa pro oznámení pak může zůstat prázdná.",
       "urlOptional": "(není potřeba, pokud si server bere seznam hlasů)",
-      "exampleList": "Stáhnout ukázku pro seznam hlasů (PHP, podle plánu)"
+      "exampleList": "Stáhnout ukázku pro seznam hlasů (PHP, podle plánu)",
+      "stepsTitle": "Jak to připojit",
+      "step1": "Stáhněte si ukázkový přijímač (PHP) a dejte ho na web serveru. Vyplňte v něm tajný klíč a způsob, jak hra udělí odměnu — například předmět do pošty postavy.",
+      "step2": "Zadejte adresu tohoto souboru do pole „Adresa pro oznámení“ níže a uložte.",
+      "step3": "Klikněte na „Odeslat testovací oznámení“ — server by měl odpovědět 200.",
+      "stepAlt": "Nemáte web na stroji s herním serverem? Použijte seznam hlasů: jeho ukázka běží podle plánu přímo na herním serveru."
     },
     "signin": {
       "code": "Kód z e-mailu",

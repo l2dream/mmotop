@@ -263,7 +263,12 @@
       "listTitle": "Balsų sąrašas — antras būdas",
       "listHint": "Jūsų serveris pats gali imti iš čia, kas balsavo: eilutė vienam balsui „numeris;laikas;slapyvardis“ už paskutinę parą. Pridėkite &since=paskutinio apdoroto balso numeris, kad gautumėte tik naujus. Tada pranešimų adreso galima nenurodyti.",
       "urlOptional": "(nereikia, jei serveris pats ima balsų sąrašą)",
-      "exampleList": "Atsisiųsti pavyzdį balsų sąrašui (PHP, pagal grafiką)"
+      "exampleList": "Atsisiųsti pavyzdį balsų sąrašui (PHP, pagal grafiką)",
+      "stepsTitle": "Kaip prijungti",
+      "step1": "Atsisiųskite pavyzdinį gavėją (PHP) ir įkelkite jį į savo serverio svetainę. Įrašykite jame slaptą raktą ir kaip žaidimas suteikia apdovanojimą — pavyzdžiui, daiktą į veikėjo paštą.",
+      "step2": "Įrašykite šio failo adresą lauke „Pranešimų adresas“ žemiau ir išsaugokite.",
+      "step3": "Paspauskite „Siųsti bandomąjį pranešimą“ — serveris turėtų atsakyti 200.",
+      "stepAlt": "Žaidimo serverio kompiuteryje nėra svetainės? Naudokite balsų sąrašą: jo pavyzdys veikia pagal tvarkaraštį tiesiai žaidimo serveryje."
     },
     "signin": {
       "code": "Kodas iš laiško",

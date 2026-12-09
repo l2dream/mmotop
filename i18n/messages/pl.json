@@ -263,7 +263,12 @@
       "listTitle": "Lista głosów — drugi sposób",
       "listHint": "Twój serwer może sam pobierać stąd, kto zagłosował: wiersz na głos „numer;czas;nick” z ostatniej doby. Dodaj &since=numer ostatnio obsłużonego głosu, aby dostawać tylko nowe. Adres powiadomień może wtedy zostać pusty.",
       "urlOptional": "(niepotrzebny, jeśli serwer pobiera listę głosów)",
-      "exampleList": "Pobierz przykład dla listy głosów (PHP, według harmonogramu)"
+      "exampleList": "Pobierz przykład dla listy głosów (PHP, według harmonogramu)",
+      "stepsTitle": "Jak to podłączyć",
+      "step1": "Pobierz przykładowy odbiornik (PHP) i umieść go na stronie serwera. Wpisz w nim tajny klucz i sposób, w jaki gra wydaje nagrodę — np. przedmiot na pocztę postaci.",
+      "step2": "Podaj adres tego pliku w polu „Adres powiadomień” poniżej i zapisz.",
+      "step3": "Kliknij „Wyślij testowe powiadomienie” — serwer powinien odpowiedzieć 200.",
+      "stepAlt": "Brak strony na maszynie serwera gry? Użyj listy głosów: jej przykład działa według harmonogramu bezpośrednio na serwerze gry."
     },
     "signin": {
       "code": "Kod z e-maila",
