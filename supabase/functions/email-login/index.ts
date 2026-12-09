@@ -33,7 +33,7 @@ import { createChallenge, randomInt, verifySolution } from 'npm:altcha-lib@2.8.0
 import { deriveKey } from 'npm:altcha-lib@2.8.0/algorithms/pbkdf2'
 import MESSAGES from './messages.json' with { type: 'json' }
 
-type Words = { subject: string, text: string, button: string }
+type Words = { subject: string, text: string, button: string, htmlHow: string }
 
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -47,7 +47,8 @@ const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 function letterHtml(w: Words, code: string, link: string, rtl: boolean) {
   const [codeLine = '', how = '', valid = '', ignore = '', sign = ''] = w.text.split('\n\n')
   const label = codeLine.split('{code}')[0]!.trim().replace(/[:：\s]+$/, '')
-  const howText = how.split('\n')[0]!.trim().replace(/[:：․]+$/, '')
+  // "…or press the button below…": the HTML has a button, not the link the plain text shows.
+  const howText = w.htmlHow || how.split('\n')[0]!.trim().replace(/[:：․]+$/, '')
   const [team = '', contact = ''] = sign.replace(/^—\n/, '').split('\n')
   const contactHtml = esc(contact)
     .replace('https://mmotop.com', '<a href="https://mmotop.com" style="color:#c9a6ff;text-decoration:none">mmotop.com</a>')
