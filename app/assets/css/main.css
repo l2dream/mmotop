@@ -4676,3 +4676,9 @@ a.account-address:hover { text-decoration: underline; }
 
 /* The chronicle waits for the game: its list depends on it. */
 .account-field.is-waiting { opacity: .5; pointer-events: none; }
+
+/* The reward's three steps, for the owner: a short numbered list. */
+.account-reward-steps { display: grid; gap: 6px; }
+.account-reward-steps ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; color: #dfe1f2; font-size: 14px; line-height: 1.5; }
+.account-reward-steps li .account-link { display: inline; margin-inline-start: 4px; }
+.theme-light .account-reward-steps ol { color: #3a3e58; }

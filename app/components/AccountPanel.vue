@@ -1127,6 +1127,24 @@ async function remove(s: OwnServer) {
           <details v-if="approvedDraft" class="account-reward" :open="reward.enabled || undefined">
             <summary>{{ $t('account.reward.title') }} <small class="account-optional">{{ $t('account.fields.optional') }}</small></summary>
             <p class="account-note">{{ $t('account.reward.hint') }}</p>
+            <!-- For the owner, not their developer (9 December 2026): the
+                 three steps in plain words; the exact format is under "How
+                 it works" below. -->
+            <div class="account-reward-steps">
+              <p class="account-heading">{{ $t('account.reward.stepsTitle') }}</p>
+              <ol>
+                <li>
+                  {{ $t('account.reward.step1') }}
+                  <a class="account-link" :href="`${$config.app.baseURL}postback/mmotop-vote.php`" download="mmotop-vote.php">{{ $t('account.reward.example') }}</a>
+                </li>
+                <li>{{ $t('account.reward.step2') }}</li>
+                <li>{{ $t('account.reward.step3') }}</li>
+              </ol>
+              <p class="account-note">
+                {{ $t('account.reward.stepAlt') }}
+                <a class="account-link" :href="`${$config.app.baseURL}postback/mmotop-votes-list.php`" download="mmotop-votes-list.php">{{ $t('account.reward.exampleList') }}</a>
+              </p>
+            </div>
             <label class="account-check">
               <input v-model="reward.enabled" type="checkbox">
               <span>{{ $t('account.reward.on') }}</span>

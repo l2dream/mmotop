@@ -263,7 +263,12 @@
       "listTitle": "Vote list — the other way",
       "listHint": "Your server can fetch who voted from here by itself: one line per vote, “number;time;nickname”, for the last 24 hours. Add &since=the number of the last vote you handled to get only new ones. Then the notification address can stay empty.",
       "urlOptional": "(not needed if your server fetches the vote list)",
-      "exampleList": "Download an example for the vote list (PHP, run on a schedule)"
+      "exampleList": "Download an example for the vote list (PHP, run on a schedule)",
+      "stepsTitle": "How to connect it",
+      "step1": "Download the example receiver (PHP) and put it on your server’s website. In it, enter your secret key and how your game gives the reward — for example, an item to the character’s mail.",
+      "step2": "Enter the file’s address in “Notification address” below and save.",
+      "step3": "Press “Send a test notification”: your server should answer 200.",
+      "stepAlt": "No website on the game server’s machine? Use the vote list instead: its example runs on a schedule right on the game server."
     },
     "signin": {
       "code": "Code from the email",

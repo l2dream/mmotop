@@ -263,7 +263,12 @@
       "listTitle": "Stimmenliste – der andere Weg",
       "listHint": "Ihr Server kann sich hier selbst abholen, wer abgestimmt hat: eine Zeile pro Stimme, „Nummer;Zeit;Nickname“, für die letzten 24 Stunden. Hängen Sie &since=Nummer der zuletzt verarbeiteten Stimme an, um nur neue zu bekommen. Die Benachrichtigungsadresse kann dann leer bleiben.",
       "urlOptional": "(nicht nötig, wenn Ihr Server die Stimmenliste abholt)",
-      "exampleList": "Beispiel für die Stimmenliste herunterladen (PHP, per Zeitplan)"
+      "exampleList": "Beispiel für die Stimmenliste herunterladen (PHP, per Zeitplan)",
+      "stepsTitle": "So richtest du es ein",
+      "step1": "Lade den Beispiel-Empfänger (PHP) herunter und lege ihn auf die Website deines Servers. Trage darin deinen geheimen Schlüssel ein und wie dein Spiel die Belohnung vergibt – etwa ein Item in die Post des Charakters.",
+      "step2": "Trage die Adresse dieser Datei unten bei „Benachrichtigungsadresse“ ein und speichere.",
+      "step3": "Klicke auf „Test-Benachrichtigung senden“: Dein Server sollte mit 200 antworten.",
+      "stepAlt": "Keine Website auf dem Rechner des Spielservers? Nutze stattdessen die Stimmenliste: Ihr Beispiel läuft per Zeitplan direkt auf dem Spielserver."
     },
     "signin": {
       "code": "Code aus der E-Mail",

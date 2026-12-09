@@ -263,7 +263,12 @@
       "listTitle": "Röstlista — det andra sättet",
       "listHint": "Din server kan själv hämta härifrån vem som röstat: en rad per röst, ”nummer;tid;smeknamn”, för det senaste dygnet. Lägg till &since=numret på den senast hanterade rösten för att bara få nya. Då kan aviseringsadressen vara tom.",
       "urlOptional": "(behövs inte om servern hämtar röstlistan)",
-      "exampleList": "Ladda ner ett exempel för röstlistan (PHP, schemalagt)"
+      "exampleList": "Ladda ner ett exempel för röstlistan (PHP, schemalagt)",
+      "stepsTitle": "Så kopplar du in det",
+      "step1": "Ladda ner exempelmottagaren (PHP) och lägg den på serverns webbplats. Skriv in din hemliga nyckel och hur spelet ger belöningen – till exempel ett föremål i karaktärens post.",
+      "step2": "Ange filens adress i ”Adress för aviseringar” nedan och spara.",
+      "step3": "Tryck på ”Skicka en testavisering”: servern ska svara 200.",
+      "stepAlt": "Ingen webbplats på spelserverns maskin? Använd röstlistan i stället: dess exempel körs schemalagt direkt på spelservern."
     },
     "signin": {
       "code": "Kod från mejlet",

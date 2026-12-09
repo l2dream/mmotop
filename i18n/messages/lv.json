@@ -263,7 +263,12 @@
       "listTitle": "Balsu saraksts — otrs veids",
       "listHint": "Jūsu serveris pats var ņemt no šejienes, kas nobalsoja: rinda par balsi “numurs;laiks;segvārds” par pēdējo diennakti. Pievienojiet &since=pēdējās apstrādātās balss numurs, lai saņemtu tikai jaunās. Paziņojumu adresi tad var neaizpildīt.",
       "urlOptional": "(nav vajadzīga, ja serveris pats ņem balsu sarakstu)",
-      "exampleList": "Lejupielādēt piemēru balsu sarakstam (PHP, pēc grafika)"
+      "exampleList": "Lejupielādēt piemēru balsu sarakstam (PHP, pēc grafika)",
+      "stepsTitle": "Kā pieslēgt",
+      "step1": "Lejupielādējiet parauga saņēmēju (PHP) un ievietojiet to sava servera vietnē. Ierakstiet tajā slepeno atslēgu un to, kā spēle piešķir balvu, — piemēram, priekšmetu tēla pastā.",
+      "step2": "Ievadiet šī faila adresi laukā “Paziņojumu adrese” zemāk un saglabājiet.",
+      "step3": "Nospiediet “Nosūtīt testa paziņojumu” — serverim jāatbild 200.",
+      "stepAlt": "Spēles servera mašīnā nav vietnes? Izmantojiet balsu sarakstu: tā paraugs darbojas pēc grafika tieši spēles serverī."
     },
     "signin": {
       "code": "Kods no e-pasta",
