@@ -2,136 +2,163 @@
   "en": {
     "subject": "MMOTOP sign-in code: {code}",
     "text": "Your sign-in code: {code}\n\nEnter it on the MMOTOP account page, or open this link on the device where you asked for it:\n{link}\n\nThe code and the link work for one hour.\n\nIf you did not try to sign in to MMOTOP, just ignore this email.\n\n—\nThe MMOTOP team\nhttps://mmotop.com · Questions: support@mmotop.com",
-    "button": "Sign in"
+    "button": "Sign in",
+    "htmlHow": "Enter it on the MMOTOP account page, or press the button below on the device where you asked for it."
   },
   "ru": {
     "subject": "Код входа в MMOTOP: {code}",
     "text": "Ваш код для входа: {code}\n\nВведите его на странице кабинета MMOTOP или откройте эту ссылку на том устройстве, где запрашивали вход:\n{link}\n\nКод и ссылка действуют один час.\n\nЕсли вы не пытались войти в MMOTOP, просто проигнорируйте это письмо.\n\n—\nКоманда MMOTOP\nhttps://mmotop.com · Вопросы: support@mmotop.com",
-    "button": "Войти"
+    "button": "Войти",
+    "htmlHow": "Введите его на странице кабинета MMOTOP или нажмите кнопку ниже на том устройстве, где запрашивали вход."
   },
   "uk": {
     "subject": "Код входу в MMOTOP: {code}",
     "text": "Ваш код для входу: {code}\n\nВведіть його на сторінці кабінету MMOTOP або відкрийте це посилання на тому пристрої, де запитували вхід:\n{link}\n\nКод і посилання діють одну годину.\n\nЯкщо ви не намагалися увійти в MMOTOP, просто проігноруйте цей лист.\n\n—\nКоманда MMOTOP\nhttps://mmotop.com · Питання: support@mmotop.com",
-    "button": "Увійти"
+    "button": "Увійти",
+    "htmlHow": "Введіть його на сторінці кабінету MMOTOP або натисніть кнопку нижче на тому пристрої, де запитували вхід."
   },
   "de": {
     "subject": "MMOTOP-Anmeldecode: {code}",
     "text": "Dein Anmeldecode: {code}\n\nGib ihn auf der MMOTOP-Kontoseite ein oder öffne diesen Link auf dem Gerät, auf dem du die Anmeldung angefordert hast:\n{link}\n\nCode und Link gelten eine Stunde.\n\nWenn du dich nicht bei MMOTOP anmelden wolltest, ignoriere diese E-Mail einfach.\n\n—\nIhr MMOTOP-Team\nhttps://mmotop.com · Fragen: support@mmotop.com",
-    "button": "Anmelden"
+    "button": "Anmelden",
+    "htmlHow": "Gib ihn auf der MMOTOP-Kontoseite ein oder drücke die Schaltfläche unten auf dem Gerät, auf dem du die Anmeldung angefordert hast."
   },
   "fr": {
     "subject": "Code de connexion MMOTOP : {code}",
     "text": "Votre code de connexion : {code}\n\nSaisissez-le sur la page de compte MMOTOP, ou ouvrez ce lien sur l’appareil où vous l’avez demandé :\n{link}\n\nLe code et le lien sont valables une heure.\n\nSi vous n’avez pas essayé de vous connecter à MMOTOP, ignorez simplement cet e-mail.\n\n—\nL’équipe MMOTOP\nhttps://mmotop.com · Questions: support@mmotop.com",
-    "button": "Se connecter"
+    "button": "Se connecter",
+    "htmlHow": "Saisissez-le sur la page de compte MMOTOP, ou appuyez sur le bouton ci-dessous sur l’appareil où vous l’avez demandé."
   },
   "es": {
     "subject": "Código de acceso a MMOTOP: {code}",
     "text": "Tu código de acceso: {code}\n\nEscríbelo en la página de tu cuenta de MMOTOP o abre este enlace en el dispositivo donde lo pediste:\n{link}\n\nEl código y el enlace son válidos durante una hora.\n\nSi no intentaste iniciar sesión en MMOTOP, ignora este correo.\n\n—\nEl equipo de MMOTOP\nhttps://mmotop.com · Preguntas: support@mmotop.com",
-    "button": "Iniciar sesión"
+    "button": "Iniciar sesión",
+    "htmlHow": "Escríbelo en la página de tu cuenta de MMOTOP o pulsa el botón de abajo en el dispositivo donde lo pediste."
   },
   "pt": {
     "subject": "Código de entrada no MMOTOP: {code}",
     "text": "O seu código de entrada: {code}\n\nIntroduza-o na página da conta MMOTOP ou abra esta ligação no dispositivo onde o pediu:\n{link}\n\nO código e a ligação são válidos durante uma hora.\n\nSe não tentou entrar no MMOTOP, ignore este email.\n\n—\nA equipa MMOTOP\nhttps://mmotop.com · Dúvidas: support@mmotop.com",
-    "button": "Entrar"
+    "button": "Entrar",
+    "htmlHow": "Introduza-o na página da conta MMOTOP ou carregue no botão abaixo no dispositivo onde o pediu."
   },
   "pt-br": {
     "subject": "Código de acesso ao MMOTOP: {code}",
     "text": "Seu código de acesso: {code}\n\nDigite-o na página da conta MMOTOP ou abra este link no dispositivo em que você o pediu:\n{link}\n\nO código e o link valem por uma hora.\n\nSe você não tentou entrar no MMOTOP, ignore este e-mail.\n\n—\nEquipe MMOTOP\nhttps://mmotop.com · Dúvidas: support@mmotop.com",
-    "button": "Entrar"
+    "button": "Entrar",
+    "htmlHow": "Digite-o na página da conta MMOTOP ou toque no botão abaixo no dispositivo em que você o pediu."
   },
   "pl": {
     "subject": "Kod logowania do MMOTOP: {code}",
     "text": "Twój kod logowania: {code}\n\nWpisz go na stronie konta MMOTOP albo otwórz ten link na urządzeniu, na którym o niego prosiłeś:\n{link}\n\nKod i link są ważne przez godzinę.\n\nJeśli nie próbowałeś zalogować się do MMOTOP, po prostu zignoruj tę wiadomość.\n\n—\nZespół MMOTOP\nhttps://mmotop.com · Pytania: support@mmotop.com",
-    "button": "Zaloguj się"
+    "button": "Zaloguj się",
+    "htmlHow": "Wpisz go na stronie konta MMOTOP albo naciśnij przycisk poniżej na urządzeniu, na którym o niego prosiłeś."
   },
   "cs": {
     "subject": "Přihlašovací kód MMOTOP: {code}",
     "text": "Váš přihlašovací kód: {code}\n\nZadejte ho na stránce účtu MMOTOP, nebo otevřete tento odkaz na zařízení, kde jste o přihlášení žádali:\n{link}\n\nKód i odkaz platí jednu hodinu.\n\nPokud jste se do MMOTOP nepřihlašovali, tento e-mail ignorujte.\n\n—\nTým MMOTOP\nhttps://mmotop.com · Dotazy: support@mmotop.com",
-    "button": "Přihlásit se"
+    "button": "Přihlásit se",
+    "htmlHow": "Zadejte ho na stránce účtu MMOTOP, nebo stiskněte tlačítko níže na zařízení, kde jste o přihlášení žádali."
   },
   "da": {
     "subject": "MMOTOP-logindkode: {code}",
     "text": "Din logindkode: {code}\n\nIndtast den på MMOTOP-kontosiden, eller åbn dette link på den enhed, hvor du bad om det:\n{link}\n\nKoden og linket gælder i én time.\n\nHvis du ikke forsøgte at logge ind på MMOTOP, kan du bare ignorere denne e-mail.\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Spørgsmål: support@mmotop.com",
-    "button": "Log ind"
+    "button": "Log ind",
+    "htmlHow": "Indtast den på MMOTOP-kontosiden, eller tryk på knappen nedenfor på den enhed, hvor du bad om det."
   },
   "sv": {
     "subject": "Inloggningskod för MMOTOP: {code}",
     "text": "Din inloggningskod: {code}\n\nAnge den på MMOTOP-kontosidan eller öppna den här länken på enheten där du bad om den:\n{link}\n\nKoden och länken gäller i en timme.\n\nOm du inte försökte logga in på MMOTOP kan du bara ignorera det här mejlet.\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Frågor: support@mmotop.com",
-    "button": "Logga in"
+    "button": "Logga in",
+    "htmlHow": "Ange den på MMOTOP-kontosidan eller tryck på knappen nedan på enheten där du bad om den."
   },
   "no": {
     "subject": "Innloggingskode for MMOTOP: {code}",
     "text": "Innloggingskoden din: {code}\n\nSkriv den inn på MMOTOP-kontosiden, eller åpne denne lenken på enheten der du ba om den:\n{link}\n\nKoden og lenken gjelder i én time.\n\nHvis du ikke prøvde å logge inn på MMOTOP, kan du bare se bort fra denne e-posten.\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Spørsmål: support@mmotop.com",
-    "button": "Logg inn"
+    "button": "Logg inn",
+    "htmlHow": "Skriv den inn på MMOTOP-kontosiden, eller trykk på knappen nedenfor på enheten der du ba om den."
   },
   "et": {
     "subject": "MMOTOP-i sisselogimiskood: {code}",
     "text": "Sinu sisselogimiskood: {code}\n\nSisesta see MMOTOP-i kontolehel või ava see link seadmes, kus sa seda küsisid:\n{link}\n\nKood ja link kehtivad ühe tunni.\n\nKui sa ei üritanud MMOTOP-i sisse logida, jäta see kiri lihtsalt tähelepanuta.\n\n—\nMMOTOP-i meeskond\nhttps://mmotop.com · Küsimused: support@mmotop.com",
-    "button": "Logi sisse"
+    "button": "Logi sisse",
+    "htmlHow": "Sisesta see MMOTOP-i kontolehel või vajuta allolevat nuppu seadmes, kus sa seda küsisid."
   },
   "lv": {
     "subject": "MMOTOP pieteikšanās kods: {code}",
     "text": "Jūsu pieteikšanās kods: {code}\n\nIevadiet to MMOTOP konta lapā vai atveriet šo saiti ierīcē, kurā to pieprasījāt:\n{link}\n\nKods un saite ir derīgi vienu stundu.\n\nJa jūs nemēģinājāt pieteikties MMOTOP, vienkārši ignorējiet šo e-pastu.\n\n—\nMMOTOP komanda\nhttps://mmotop.com · Jautājumi: support@mmotop.com",
-    "button": "Pieteikties"
+    "button": "Pieteikties",
+    "htmlHow": "Ievadiet to MMOTOP konta lapā vai nospiediet zemāk esošo pogu ierīcē, kurā to pieprasījāt."
   },
   "lt": {
     "subject": "MMOTOP prisijungimo kodas: {code}",
     "text": "Jūsų prisijungimo kodas: {code}\n\nĮveskite jį MMOTOP paskyros puslapyje arba atidarykite šią nuorodą įrenginyje, kuriame jo prašėte:\n{link}\n\nKodas ir nuoroda galioja vieną valandą.\n\nJei nebandėte prisijungti prie MMOTOP, tiesiog nekreipkite dėmesio į šį laišką.\n\n—\nMMOTOP komanda\nhttps://mmotop.com · Klausimai: support@mmotop.com",
-    "button": "Prisijungti"
+    "button": "Prisijungti",
+    "htmlHow": "Įveskite jį MMOTOP paskyros puslapyje arba paspauskite mygtuką žemiau įrenginyje, kuriame jo prašėte."
   },
   "tr": {
     "subject": "MMOTOP giriş kodu: {code}",
     "text": "Giriş kodunuz: {code}\n\nKodu MMOTOP hesap sayfasına girin ya da bu bağlantıyı isteği yaptığınız cihazda açın:\n{link}\n\nKod ve bağlantı bir saat geçerlidir.\n\nMMOTOP’a giriş yapmaya çalışmadıysanız bu e-postayı dikkate almayın.\n\n—\nMMOTOP ekibi\nhttps://mmotop.com · Sorular: support@mmotop.com",
-    "button": "Giriş yap"
+    "button": "Giriş yap",
+    "htmlHow": "Kodu MMOTOP hesap sayfasına girin ya da isteği yaptığınız cihazda aşağıdaki düğmeye basın."
   },
   "az": {
     "subject": "MMOTOP giriş kodu: {code}",
     "text": "Giriş kodunuz: {code}\n\nOnu MMOTOP hesab səhifəsində daxil edin və ya bu linki giriş istədiyiniz cihazda açın:\n{link}\n\nKod və link bir saat etibarlıdır.\n\nMMOTOP-a daxil olmağa cəhd etməmisinizsə, bu məktubu nəzərə almayın.\n\n—\nMMOTOP komandası\nhttps://mmotop.com · Suallar: support@mmotop.com",
-    "button": "Daxil ol"
+    "button": "Daxil ol",
+    "htmlHow": "Onu MMOTOP hesab səhifəsində daxil edin və ya giriş istədiyiniz cihazda aşağıdakı düyməni basın."
   },
   "el": {
     "subject": "Κωδικός σύνδεσης MMOTOP: {code}",
     "text": "Ο κωδικός σύνδεσής σας: {code}\n\nΠληκτρολογήστε τον στη σελίδα λογαριασμού του MMOTOP ή ανοίξτε αυτόν τον σύνδεσμο στη συσκευή όπου τον ζητήσατε:\n{link}\n\nΟ κωδικός και ο σύνδεσμος ισχύουν για μία ώρα.\n\nΑν δεν προσπαθήσατε να συνδεθείτε στο MMOTOP, απλώς αγνοήστε αυτό το email.\n\n—\nΗ ομάδα του MMOTOP\nhttps://mmotop.com · Ερωτήσεις: support@mmotop.com",
-    "button": "Σύνδεση"
+    "button": "Σύνδεση",
+    "htmlHow": "Πληκτρολογήστε τον στη σελίδα λογαριασμού του MMOTOP ή πατήστε το κουμπί παρακάτω στη συσκευή όπου τον ζητήσατε."
   },
   "hy": {
     "subject": "MMOTOP մուտքի կոդ՝ {code}",
     "text": "Ձեր մուտքի կոդը՝ {code}\n\nՄուտքագրեք այն MMOTOP-ի հաշվի էջում կամ բացեք այս հղումը այն սարքում, որտեղ խնդրել եք մուտքը․\n{link}\n\nԿոդը և հղումը գործում են մեկ ժամ։\n\nԵթե չեք փորձել մուտք գործել MMOTOP, պարզապես անտեսեք այս նամակը։\n\n—\nMMOTOP-ի թիմ\nhttps://mmotop.com · Հարցեր: support@mmotop.com",
-    "button": "Մուտք գործել"
+    "button": "Մուտք գործել",
+    "htmlHow": "Մուտքագրեք այն MMOTOP-ի հաշվի էջում կամ սեղմեք ներքևի կոճակը այն սարքում, որտեղ խնդրել եք մուտքը։"
   },
   "ar": {
     "subject": "رمز الدخول إلى MMOTOP: {code}",
     "text": "رمز الدخول الخاص بك: {code}\n\nأدخله في صفحة الحساب على MMOTOP، أو افتح هذا الرابط على الجهاز الذي طلبته منه:\n{link}\n\nالرمز والرابط صالحان لمدة ساعة واحدة.\n\nإذا لم تحاول تسجيل الدخول إلى MMOTOP، فتجاهل هذه الرسالة.\n\n—\nفريق MMOTOP\nhttps://mmotop.com · للاستفسارات: support@mmotop.com",
-    "button": "تسجيل الدخول"
+    "button": "تسجيل الدخول",
+    "htmlHow": "أدخله في صفحة الحساب على MMOTOP، أو اضغط الزر أدناه على الجهاز الذي طلبته منه."
   },
   "he": {
     "subject": "קוד כניסה ל-MMOTOP: {code}",
     "text": "קוד הכניסה שלכם: {code}\n\nהזינו אותו בדף החשבון ב-MMOTOP, או פתחו את הקישור הזה במכשיר שבו ביקשתם אותו:\n{link}\n\nהקוד והקישור תקפים לשעה אחת.\n\nאם לא ניסיתם להיכנס ל-MMOTOP, פשוט התעלמו מהמייל הזה.\n\n—\nצוות MMOTOP\nhttps://mmotop.com · שאלות: support@mmotop.com",
-    "button": "כניסה"
+    "button": "כניסה",
+    "htmlHow": "הזינו אותו בדף החשבון ב-MMOTOP, או לחצו על הכפתור למטה במכשיר שבו ביקשתם אותו."
   },
   "zh": {
     "subject": "MMOTOP 登录验证码：{code}",
     "text": "你的登录验证码：{code}\n\n请在 MMOTOP 账户页面输入，或在你发起请求的设备上打开此链接：\n{link}\n\n验证码和链接一小时内有效。\n\n如果你没有尝试登录 MMOTOP，请忽略此邮件。\n\n—\nMMOTOP 团队\nhttps://mmotop.com · 问题咨询: support@mmotop.com",
-    "button": "登录"
+    "button": "登录",
+    "htmlHow": "请在 MMOTOP 账户页面输入，或在你发起请求的设备上点击下方按钮。"
   },
   "ja": {
     "subject": "MMOTOP ログインコード：{code}",
     "text": "ログインコード：{code}\n\nMMOTOP のアカウントページで入力するか、リクエストした端末でこのリンクを開いてください：\n{link}\n\nコードとリンクの有効期限は1時間です。\n\nMMOTOP にログインしようとしていない場合は、このメールを無視してください。\n\n—\nMMOTOPチーム\nhttps://mmotop.com · お問い合わせ: support@mmotop.com",
-    "button": "ログイン"
+    "button": "ログイン",
+    "htmlHow": "MMOTOP のアカウントページで入力するか、リクエストした端末で下のボタンを押してください。"
   },
   "ko": {
     "subject": "MMOTOP 로그인 코드: {code}",
     "text": "로그인 코드: {code}\n\nMMOTOP 계정 페이지에 입력하거나, 요청한 기기에서 이 링크를 여세요:\n{link}\n\n코드와 링크는 1시간 동안 유효합니다.\n\nMMOTOP 로그인을 시도하지 않았다면 이 메일을 무시하세요.\n\n—\nMMOTOP 팀\nhttps://mmotop.com · 문의: support@mmotop.com",
-    "button": "로그인"
+    "button": "로그인",
+    "htmlHow": "MMOTOP 계정 페이지에 입력하거나, 요청한 기기에서 아래 버튼을 누르세요."
   },
   "en-us": {
     "subject": "MMOTOP sign-in code: {code}",
     "text": "Your sign-in code: {code}\n\nEnter it on the MMOTOP account page, or open this link on the device where you asked for it:\n{link}\n\nThe code and the link work for one hour.\n\nIf you did not try to sign in to MMOTOP, just ignore this email.\n\n—\nThe MMOTOP team\nhttps://mmotop.com · Questions: support@mmotop.com",
-    "button": "Sign in"
+    "button": "Sign in",
+    "htmlHow": "Enter it on the MMOTOP account page, or press the button below on the device where you asked for it."
   },
   "vi": {
     "subject": "Mã đăng nhập MMOTOP: {code}",
     "text": "Mã đăng nhập của bạn: {code}\n\nNhập mã trên trang tài khoản MMOTOP, hoặc mở liên kết này trên thiết bị mà bạn đã yêu cầu:\n{link}\n\nMã và liên kết có hiệu lực trong một giờ.\n\nNếu bạn không cố đăng nhập vào MMOTOP, hãy bỏ qua email này.\n\n—\nĐội ngũ MMOTOP\nhttps://mmotop.com · Câu hỏi: support@mmotop.com",
-    "button": "Đăng nhập"
+    "button": "Đăng nhập",
+    "htmlHow": "Nhập mã trên trang tài khoản MMOTOP, hoặc nhấn nút bên dưới trên thiết bị mà bạn đã yêu cầu."
   }
 }
