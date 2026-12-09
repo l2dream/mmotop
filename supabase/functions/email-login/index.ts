@@ -1,5 +1,5 @@
 // GET  /functions/v1/email-login              → an ALTCHA challenge (JSON)
-// POST /functions/v1/email-login  { email, redirect, altcha?, captcha? }
+// POST /functions/v1/email-login  { email, redirect, lang?, altcha?, captcha? }
 //
 // The sign-in letter (a link and a code), sent only for a visitor who passed
 // a check — the same two as the vote's:
@@ -17,7 +17,13 @@
 // Turnstile) stays on: it shuts the public way to /auth/v1/otp, which anyone
 // holding the site's public key could call around this function. The letter
 // is asked for here with the service role, which that captcha does not
-// apply to, and goes out as before, through the project's mail (Resend).
+// apply to.
+//
+// The letter itself is written here, in the language of the page the
+// visitor signs in from (messages.json, 27 languages; 9 December 2026), and
+// sent through Resend: Supabase's own template was one English text for
+// every language. Supabase only makes the link and the code (generateLink,
+// which also creates the account of a new address) and sends nothing.
 //
 // Secrets: TURNSTILE_SECRET, VOTE_SALT (the ALTCHA keys are derived from
 // it). SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY come from the platform.
@@ -25,6 +31,9 @@ import { createClient } from 'npm:@supabase/supabase-js@2.45.4'
 import { corsHeaders, json } from '../_shared/cors.ts'
 import { createChallenge, randomInt, verifySolution } from 'npm:altcha-lib@2.8.0'
 import { deriveKey } from 'npm:altcha-lib@2.8.0/algorithms/pbkdf2'
+import MESSAGES from './messages.json' with { type: 'json' }
+
+type Words = { subject: string, text: string }
 
 const URL_ = Deno.env.get('SUPABASE_URL')!
 const SERVICE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -36,6 +45,8 @@ const ALTCHA = { hmacSignatureSecret: `altcha-signature:${SALT}`, hmacKeySignatu
 /** Past these, within an hour, a letter also needs Turnstile. */
 const PER_ADDRESS = 3
 const PER_NETWORK = 8
+/** Letters to one address within an hour, whoever asks. */
+const PER_EMAIL = 3
 
 /** Where the letter's link may lead: the site's own account page. */
 const REDIRECT = /^(https:\/\/mmotop\.com|http:\/\/localhost:(3000|4175))\/([a-z]{2}(-[a-z]{2})?\/)?account\/(\?approve=[\w.-]+)?$/
@@ -97,7 +108,7 @@ Deno.serve(async (req) => {
   if (req.method === 'GET') return json(req, await newChallenge())
   if (req.method !== 'POST') return json(req, { error: 'method' }, 405)
 
-  let input: { email?: string, redirect?: string, altcha?: string, captcha?: string }
+  let input: { email?: string, redirect?: string, lang?: string, altcha?: string, captcha?: string }
   try { input = await req.json() } catch { return json(req, { error: 'bad_request' }, 400) }
   const email = String(input.email ?? '').trim().toLowerCase()
   const redirect = String(input.redirect ?? '')
@@ -106,6 +117,8 @@ Deno.serve(async (req) => {
   const ip = clientIp(req)
   const ipHash = await sha256Hex(`${SALT}:login:${ip}`)
   const netHash = await sha256Hex(`${SALT}:login-net:${subnetOf(ip)}`)
+  const emailHash = await sha256Hex(`${SALT}:login-email:${email}`)
+  const words: Words = (MESSAGES as Record<string, Words>)[String(input.lang ?? '')] ?? MESSAGES.en
 
   if (input.captcha) {
     if (!(await captchaPasses(String(input.captcha), ip))) return json(req, { error: 'captcha' }, 403)
@@ -122,20 +135,34 @@ Deno.serve(async (req) => {
     }
   }
 
-  // The letter, asked of Supabase Auth with the service role.
-  const res = await fetch(`${URL_}/auth/v1/otp?redirect_to=${encodeURIComponent(redirect)}`, {
+  const { count: toEmail } = await admin.from('email_login_log').select('id', { count: 'exact', head: true })
+    .eq('email_hash', emailHash).gte('created_at', new Date(Date.now() - 3600_000).toISOString())
+  if ((toEmail ?? 0) >= PER_EMAIL) return json(req, { error: 'too_many' }, 429)
+
+  // The link and the code, made by Supabase Auth with the service role; a
+  // new address gets its account here. Nothing is sent by Supabase.
+  const { data: link, error: linkError } = await admin.auth.admin.generateLink({ type: 'magiclink', email, options: { redirectTo: redirect } })
+  const actionLink = link?.properties?.action_link
+  const code = link?.properties?.email_otp
+  if (linkError || !actionLink || !code) {
+    console.error('generateLink', linkError?.message)
+    return json(req, { error: 'failed' }, 502)
+  }
+  const fill = (text: string) => text.replaceAll('{code}', code).replaceAll('{link}', actionLink)
+  const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { apikey: SERVICE, Authorization: `Bearer ${SERVICE}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, create_user: true })
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${Deno.env.get('RESEND_API_KEY') ?? ''}` },
+    body: JSON.stringify({
+      from: 'MMOTOP <noreply@mmotop.com>', reply_to: 'support@mmotop.com', to: [email],
+      subject: fill(words.subject), text: fill(words.text)
+    })
   })
-  if (res.status === 429) return json(req, { error: 'too_many' }, 429)
   if (!res.ok) {
-    const body = await res.text().catch(() => '')
-    console.error('otp', res.status, body.slice(0, 300))
+    console.error('resend', res.status, (await res.text().catch(() => '')).slice(0, 300))
     return json(req, { error: 'failed' }, 502)
   }
 
-  await admin.from('email_login_log').insert({ ip_hash: ipHash, net_hash: netHash })
+  await admin.from('email_login_log').insert({ ip_hash: ipHash, net_hash: netHash, email_hash: emailHash })
   await admin.from('email_login_log').delete().lt('created_at', new Date(Date.now() - 86400_000).toISOString())
   return json(req, { ok: true })
 })
