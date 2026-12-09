@@ -346,7 +346,7 @@ function addServer() {
   error.value = ''
   notice.value = ''
   idError.value = ''
-  reward.value = { enabled: false, url: '', secret: null, exists: false }
+  reward.value = { enabled: true, url: '', secret: null, exists: false }
   editing.value = null
   ownChronicle.value = false
   noRate.value = false
@@ -718,11 +718,13 @@ async function showIdField() {
  * key. Read when a server is opened for editing, written after it is saved;
  * a server with none stays without a row.
  */
-const reward = ref<{ enabled: boolean, url: string, secret: string | null, exists: boolean }>({ enabled: false, url: '', secret: null, exists: false })
+// On by default (9 December 2026): the database switches it on for every
+// server as it is added (servers_reward_on); the owner may turn it off.
+const reward = ref<{ enabled: boolean, url: string, secret: string | null, exists: boolean }>({ enabled: true, url: '', secret: null, exists: false })
 const copied = ref(false)
 
 async function loadReward(serverId: string) {
-  reward.value = { enabled: false, url: '', secret: null, exists: false }
+  reward.value = { enabled: true, url: '', secret: null, exists: false }
   testResult.value = ''
   loadPostbackLog(serverId)
   const { data } = await supabase.value!.from('server_postbacks').select('url, secret, enabled').eq('server_id', serverId).maybeSingle()
