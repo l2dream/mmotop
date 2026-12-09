@@ -85,6 +85,9 @@ export const LOCALES: Locale[] = [
   { code: 'pt',    endonym: 'PORTUGUÊS',          name: 'Portuguese',             chip: 'PT', ogLocale: 'pt_PT', script: 'latin', dir: 'ltr', font: null },
   { code: 'pt-br', endonym: 'PORTUGUÊS (BRASIL)', name: 'Portuguese (Brazil)',    chip: 'BR', ogLocale: 'pt_BR', script: 'latin', dir: 'ltr', font: null },
   { code: 'sv',    endonym: 'SVENSKA',            name: 'Swedish',                chip: 'SV', ogLocale: 'sv_SE', script: 'latin', dir: 'ltr', font: null },
+  // Vietnamese is Latin letters with many diacritics (chữ Quốc ngữ); Inter
+  // has them (its vietnamese slice, fetched only by pages that use them).
+  { code: 'vi',    endonym: 'TIẾNG VIỆT',         name: 'Vietnamese',             chip: 'VI', ogLocale: 'vi_VN', script: 'latin', dir: 'ltr', font: null },
   { code: 'tr',    endonym: 'TÜRKÇE',             name: 'Turkish',                chip: 'TR', ogLocale: 'tr_TR', script: 'latin', dir: 'ltr', font: null },
 
   // Cyrillic — Inter covers these too.
@@ -133,7 +136,7 @@ export const DEFAULT_LOCALE = 'en'
  */
 export const READY_CODES = [
   'az', 'cs', 'da', 'de', 'et', 'en', 'en-us', 'es', 'fr', 'lv', 'lt', 'no',
-  'pl', 'pt', 'pt-br', 'sv', 'tr', 'ru', 'uk', 'el', 'hy', 'ar', 'he',
+  'pl', 'pt', 'pt-br', 'sv', 'vi', 'tr', 'ru', 'uk', 'el', 'hy', 'ar', 'he',
   'zh', 'ja', 'ko'
 ]
 
@@ -256,14 +259,14 @@ export function matchesQuery(locale: Locale, query: string): boolean {
  * accents (ΕΛΛΗΝΙΚΑ → "Ελληνικα"), and 简体中文 names the simplified script,
  * where a server's language is just 中文.
  */
-const OWN_NAME: Record<string, string> = { el: 'Ελληνικά', zh: '中文' }
+const OWN_NAME: Record<string, string> = { el: 'Ελληνικά', zh: '中文', vi: 'Tiếng Việt' }
 
 /**
  * A site language's own name in sentence case, for lists that are not set
  * in capitals: "Русский", "English (US)". The site's 简体中文 stays as it is
  * (the page is in simplified Chinese; a server's language is plain 中文).
  */
-const SITE_NAME: Record<string, string> = { el: 'Ελληνικά', 'en-us': 'English (US)', 'pt-br': 'Português (Brasil)' }
+const SITE_NAME: Record<string, string> = { el: 'Ελληνικά', 'en-us': 'English (US)', 'pt-br': 'Português (Brasil)', vi: 'Tiếng Việt' }
 export function localeName(l: Locale): string {
   if (SITE_NAME[l.code]) return SITE_NAME[l.code]!
   const lower = l.endonym.toLocaleLowerCase(l.code)
