@@ -277,18 +277,28 @@ export function localeName(l: Locale): string {
  * selector but in sentence case: "Русский", "Deutsch", "日本語". "multi" is
  * for a server with several; its name comes from the page's own messages.
  */
+const SITE_SERVER_LANGUAGES = READY_LOCALES
+  .filter(l => !l.code.includes('-'))
+  .map(l => {
+    const lower = l.endonym.toLocaleLowerCase(l.code)
+    return { code: l.code, name: OWN_NAME[l.code] ?? lower.charAt(0).toLocaleUpperCase(l.code) + lower.slice(1) }
+  })
+// …and those a moderator added from an owner's "Other language" (the
+// catalog table), with the name the moderator gave.
+const ADDED_SERVER_LANGUAGES = (CATALOG as { kind: string, key: string, name: string }[])
+  .filter(e => e.kind === 'language' && !READY_LOCALES.some(l => l.code === e.key))
+  .map(e => ({ code: e.key, name: e.name }))
+/**
+ * An added language in Latin letters (Tiếng Việt) takes its place in the
+ * alphabet among the Latin ones, before Русский; others come at the end.
+ */
+const LATIN = /^\p{Script=Latin}/u
+const latinEnd = SITE_SERVER_LANGUAGES.findIndex(l => !LATIN.test(l.name))
 export const SERVER_LANGUAGES = [
-  ...READY_LOCALES
-    .filter(l => !l.code.includes('-'))
-    .map(l => {
-      const lower = l.endonym.toLocaleLowerCase(l.code)
-      return { code: l.code, name: OWN_NAME[l.code] ?? lower.charAt(0).toLocaleUpperCase(l.code) + lower.slice(1) }
-    }),
-  // …and those a moderator added from an owner's "Other language" (the
-  // catalog table), with the name the moderator gave.
-  ...(CATALOG as { kind: string, key: string, name: string }[])
-    .filter(e => e.kind === 'language' && !READY_LOCALES.some(l => l.code === e.key))
-    .map(e => ({ code: e.key, name: e.name }))
+  ...[...SITE_SERVER_LANGUAGES.slice(0, latinEnd), ...ADDED_SERVER_LANGUAGES.filter(l => LATIN.test(l.name))]
+    .sort((a, b) => a.name.localeCompare(b.name, 'en')),
+  ...SITE_SERVER_LANGUAGES.slice(latinEnd),
+  ...ADDED_SERVER_LANGUAGES.filter(l => !LATIN.test(l.name))
 ]
 
 /** A server language's own name, or undefined for "multi" and unknown codes. */
