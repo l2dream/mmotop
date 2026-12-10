@@ -268,5 +268,15 @@
     "cabinet": "Tài khoản của bạn: {url}",
     "team": "Đội ngũ MMOTOP",
     "questions": "Câu hỏi"
+  },
+  "sk": {
+    "approved": "Váš server {name} bol schválený a zverejnený na MMOTOP.",
+    "rejected": "Moderátor zamietol váš server {name}.",
+    "hidden": "Moderátor skryl váš server {name}.",
+    "reason": "Dôvod: {note}",
+    "soon": "Na webe bude do pol hodiny: {url}",
+    "cabinet": "Váš účet: {url}",
+    "team": "Tím MMOTOP",
+    "questions": "Otázky"
   }
 }

@@ -214,5 +214,13 @@
     "changeText": "Mã của bạn: {code}\n\nNhập mã này trong tài khoản MMOTOP để địa chỉ này trở thành email mới của bạn. Mã có hiệu lực trong 30 phút.\n\nNếu bạn không yêu cầu, hãy bỏ qua email này.\n\n—\nĐội ngũ MMOTOP\nhttps://mmotop.com · Câu hỏi: support@mmotop.com",
     "noticeSubject": "Email tài khoản MMOTOP của bạn đã được đổi",
     "noticeText": "Email của tài khoản MMOTOP đã được đổi thành {email}. Từ nay hãy đăng nhập bằng địa chỉ mới.\n\nNếu không phải bạn, hãy viết cho chúng tôi ngay: support@mmotop.com\n\n—\nĐội ngũ MMOTOP\nhttps://mmotop.com · Câu hỏi: support@mmotop.com"
+  },
+  "sk": {
+    "subject": "Váš kód na pridanie e-mailu na MMOTOP",
+    "text": "Váš kód: {code}\n\nZadajte ho vo svojom účte MMOTOP a pridáte tento e-mail. Platí 30 minút.\n\nAk ste o nič nežiadali, e-mail ignorujte.\n\n—\nTím MMOTOP\nhttps://mmotop.com · Otázky: support@mmotop.com",
+    "changeSubject": "Váš kód na zmenu e-mailu na MMOTOP",
+    "changeText": "Váš kód: {code}\n\nZadajte ho vo svojom účte MMOTOP a táto adresa bude váš nový e-mail. Platí 30 minút.\n\nAk ste o nič nežiadali, e-mail ignorujte.\n\n—\nTím MMOTOP\nhttps://mmotop.com · Otázky: support@mmotop.com",
+    "noticeSubject": "E-mail účtu MMOTOP bol zmenený",
+    "noticeText": "E-mail vášho účtu MMOTOP bol zmenený na {email}. Odteraz sa prihlasujte novou adresou.\n\nAk ste to neboli vy, hneď nám napíšte: support@mmotop.com\n\n—\nTím MMOTOP\nhttps://mmotop.com · Otázky: support@mmotop.com"
   }
 }
