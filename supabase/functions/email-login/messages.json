@@ -160,5 +160,11 @@
     "text": "Mã đăng nhập của bạn: {code}\n\nNhập mã trên trang tài khoản MMOTOP, hoặc mở liên kết này trên thiết bị mà bạn đã yêu cầu:\n{link}\n\nMã và liên kết có hiệu lực trong một giờ.\n\nNếu bạn không cố đăng nhập vào MMOTOP, hãy bỏ qua email này.\n\n—\nĐội ngũ MMOTOP\nhttps://mmotop.com · Câu hỏi: support@mmotop.com",
     "button": "Đăng nhập",
     "htmlHow": "Nhập mã trên trang tài khoản MMOTOP, hoặc nhấn nút bên dưới trên thiết bị mà bạn đã yêu cầu."
+  },
+  "sk": {
+    "subject": "Prihlasovací kód MMOTOP: {code}",
+    "text": "Váš prihlasovací kód: {code}\n\nZadajte ho na stránke účtu MMOTOP alebo otvorte tento odkaz na zariadení, kde ste žiadali o prihlásenie:\n{link}\n\nKód aj odkaz platia jednu hodinu.\n\nAk ste sa do MMOTOP neprihlasovali, tento e-mail ignorujte.\n\n—\nTím MMOTOP\nhttps://mmotop.com · Otázky: support@mmotop.com",
+    "button": "Prihlásiť sa",
+    "htmlHow": "Zadajte ho na stránke účtu MMOTOP alebo stlačte tlačidlo nižšie na zariadení, kde ste žiadali o prihlásenie."
   }
 }

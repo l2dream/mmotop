@@ -84,6 +84,7 @@ export const LOCALES: Locale[] = [
   { code: 'pl',    endonym: 'POLSKI',             name: 'Polish',                 chip: 'PL', ogLocale: 'pl_PL', script: 'latin', dir: 'ltr', font: null },
   { code: 'pt',    endonym: 'PORTUGUÊS',          name: 'Portuguese',             chip: 'PT', ogLocale: 'pt_PT', script: 'latin', dir: 'ltr', font: null },
   { code: 'pt-br', endonym: 'PORTUGUÊS (BRASIL)', name: 'Portuguese (Brazil)',    chip: 'BR', ogLocale: 'pt_BR', script: 'latin', dir: 'ltr', font: null },
+  { code: 'sk',    endonym: 'SLOVENČINA',         name: 'Slovak',                 chip: 'SK', ogLocale: 'sk_SK', script: 'latin', dir: 'ltr', font: null },
   { code: 'sv',    endonym: 'SVENSKA',            name: 'Swedish',                chip: 'SV', ogLocale: 'sv_SE', script: 'latin', dir: 'ltr', font: null },
   // Vietnamese is Latin letters with many diacritics (chữ Quốc ngữ); Inter
   // has them (its vietnamese slice, fetched only by pages that use them).
@@ -136,7 +137,7 @@ export const DEFAULT_LOCALE = 'en'
  */
 export const READY_CODES = [
   'az', 'cs', 'da', 'de', 'et', 'en', 'en-us', 'es', 'fr', 'lv', 'lt', 'no',
-  'pl', 'pt', 'pt-br', 'sv', 'vi', 'tr', 'ru', 'uk', 'el', 'hy', 'ar', 'he',
+  'pl', 'pt', 'pt-br', 'sk', 'sv', 'vi', 'tr', 'ru', 'uk', 'el', 'hy', 'ar', 'he',
   'zh', 'ja', 'ko'
 ]
 

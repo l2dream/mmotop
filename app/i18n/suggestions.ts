@@ -25,6 +25,7 @@ export const SUGGESTIONS: Record<string, Suggestion> = {
   uk:      { prompt: 'Ця сторінка доступна також українською.',                    action: 'Перейти на українську',        dismiss: 'Закрити' },
   az:      { prompt: 'Bu səhifə Azərbaycan dilində də mövcuddur.',                 action: 'Azərbaycan dilinə keç',        dismiss: 'Bağla' },
   cs:      { prompt: 'Tato stránka je dostupná také v češtině.',                   action: 'Přepnout na češtinu',          dismiss: 'Zavřít' },
+  sk:      { prompt: 'Táto stránka je dostupná aj v slovenčine.',                  action: 'Prepnúť na slovenčinu',        dismiss: 'Zavrieť' },
   da:      { prompt: 'Denne side er også tilgængelig på dansk.',                   action: 'Skift til dansk',              dismiss: 'Luk' },
   de:      { prompt: 'Diese Seite ist auch auf Deutsch verfügbar.',                action: 'Auf Deutsch wechseln',         dismiss: 'Schließen' },
   et:      { prompt: 'See leht on saadaval ka eesti keeles.',                      action: 'Lülitu eesti keelele',         dismiss: 'Sulge' },
