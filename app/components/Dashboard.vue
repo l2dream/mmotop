@@ -308,15 +308,12 @@ const gamePickOptions = computed(() => [
 function matchesFilters(server: Server) {
   if (filters.value.version && versionKey(server.game, server.chronicle) !== filters.value.version) return false
   // A server's languages are a comma list ("en,ru"): it is found by each.
-  // An international one, or one from before languages were named
-  // ("multi"), counts as one in every language. Chosen itself,
-  // "International" finds only those servers.
+  // An international one ("intl", or "intl,en,sk" with its main languages
+  // named), or one from before languages were named ("multi"), counts as
+  // one in every language. Chosen itself, "International" finds only those.
   const lang = filters.value.language
   const spoken = (server.language ?? '').split(',')
-  if (lang === 'intl') {
-    if (server.language !== 'intl') return false
-  } else if (lang && !spoken.includes(lang)
-    && server.language !== 'multi' && server.language !== 'intl') return false
+  if (lang && !spoken.includes(lang) && (lang === 'intl' || (!spoken.includes('intl') && server.language !== 'multi'))) return false
   if (rateFilterActive.value) {
     const rate = server.rate
     if (rate == null) return filters.value.rates.includes(NO_RATE)

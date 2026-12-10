@@ -50,10 +50,10 @@ const languageName = computed(() => {
   const l = props.server.language
   if (!l) return undefined
   if (l === 'multi') return t('server.multilingual')
-  if (l === 'intl') return t('server.international')
   if (l === 'other') return props.server.languageText
-  // Several, named: "English, Русский".
-  return l.split(',').map((c) => serverLanguageName(c) ?? c).join(', ')
+  // Several, named: "English, Русский"; international may lead the list:
+  // "International, English, Slovenčina".
+  return l.split(',').map((c) => c === 'intl' ? t('server.international') : serverLanguageName(c) ?? c).join(', ')
 })
 
 /** A network's name on its button: the brand's own, or the page's word for a forum or anything else. */

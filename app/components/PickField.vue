@@ -13,7 +13,7 @@
  *
  * With `multiple` several lines can be chosen (a server's languages): the
  * value is their comma list, "en,ru"; a tap ticks or unticks a line and the
- * list stays open until Done. Lines named in `exclusive` ("International")
+ * list stays open until Done. Lines named in `exclusive` ("Other…")
  * stand alone: choosing one clears the rest, and choosing any other clears it.
  *
  * Searching ignores case and accents ("cestina" finds "Čeština"), and a
