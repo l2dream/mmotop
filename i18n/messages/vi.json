@@ -205,7 +205,7 @@
       "openDate": "Ngày khai mở",
       "language": "Ngôn ngữ máy chủ",
       "otherLanguage": "Ngôn ngữ khác…",
-      "languageName": "Tên ngôn ngữ",
+      "languageName": "Tên ngôn ngữ (nhiều ngôn ngữ thì ngăn cách bằng dấu phẩy)",
       "url": "Trang web máy chủ",
       "links": "Mạng xã hội",
       "network": "Mạng",

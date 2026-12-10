@@ -205,7 +205,7 @@
       "openDate": "Åbningsdato",
       "language": "Serverens sprog",
       "otherLanguage": "Andet sprog…",
-      "languageName": "Sprogets navn",
+      "languageName": "Sprogenes navne (adskil flere med kommaer)",
       "url": "Serverens hjemmeside",
       "links": "Netværk",
       "network": "Netværk",

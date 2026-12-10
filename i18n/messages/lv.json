@@ -205,7 +205,7 @@
       "openDate": "Atvēršanas datums",
       "language": "Servera valoda",
       "otherLanguage": "Cita valoda…",
-      "languageName": "Valodas nosaukums",
+      "languageName": "Valodu nosaukumi (vairākus atdaliet ar komatiem)",
       "url": "Servera vietne",
       "links": "Tīkli",
       "network": "Tīkls",

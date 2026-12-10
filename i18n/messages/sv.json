@@ -205,7 +205,7 @@
       "openDate": "Öppningsdatum",
       "language": "Serverns språk",
       "otherLanguage": "Annat språk…",
-      "languageName": "Språkets namn",
+      "languageName": "Språkens namn (skilj flera åt med kommatecken)",
       "url": "Serverns webbplats",
       "links": "Nätverk",
       "network": "Nätverk",

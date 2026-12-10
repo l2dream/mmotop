@@ -205,7 +205,7 @@
       "openDate": "开服日期",
       "language": "服务器语言",
       "otherLanguage": "其他语言…",
-      "languageName": "语言名称",
+      "languageName": "语言名称（多个请用逗号分隔）",
       "url": "服务器官网",
       "links": "社交网络",
       "network": "网络",

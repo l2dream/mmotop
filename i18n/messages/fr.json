@@ -205,7 +205,7 @@
       "openDate": "Date d’ouverture",
       "language": "Langue du serveur",
       "otherLanguage": "Autre langue…",
-      "languageName": "Nom de la langue",
+      "languageName": "Noms des langues (séparez-les par des virgules)",
       "url": "Site du serveur",
       "links": "Réseaux",
       "network": "Réseau",
