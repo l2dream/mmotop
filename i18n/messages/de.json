@@ -205,7 +205,7 @@
       "openDate": "Eröffnungsdatum",
       "language": "Sprache des Servers",
       "otherLanguage": "Andere Sprache…",
-      "languageName": "Name der Sprache",
+      "languageName": "Namen der Sprachen (mehrere durch Kommas trennen)",
       "url": "Website des Servers",
       "links": "Netzwerke",
       "network": "Netzwerk",

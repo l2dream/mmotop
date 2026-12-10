@@ -205,7 +205,7 @@
       "openDate": "Datum otevření",
       "language": "Jazyk serveru",
       "otherLanguage": "Jiný jazyk…",
-      "languageName": "Název jazyka",
+      "languageName": "Názvy jazyků (více oddělte čárkami)",
       "url": "Web serveru",
       "links": "Sítě",
       "network": "Síť",

@@ -205,7 +205,7 @@
       "openDate": "オープン日",
       "language": "サーバーの言語",
       "otherLanguage": "その他の言語…",
-      "languageName": "言語名",
+      "languageName": "言語名（複数の場合はカンマで区切る）",
       "url": "サーバーのサイト",
       "links": "SNS",
       "network": "SNS",

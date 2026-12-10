@@ -205,7 +205,7 @@
       "openDate": "Açılış tarihi",
       "language": "Sunucu dili",
       "otherLanguage": "Başka dil…",
-      "languageName": "Dilin adı",
+      "languageName": "Dil adları (birden fazlaysa virgülle ayırın)",
       "url": "Sunucunun sitesi",
       "links": "Ağlar",
       "network": "Ağ",

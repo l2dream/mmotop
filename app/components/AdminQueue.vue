@@ -101,8 +101,7 @@ async function load() {
         gameId: s.requested_game ? serverIdFrom(s.requested_game) : '',
         chronicle: s.chronicle,
         rateText: s.rate_text ?? '',
-        langCode: '',
-        langName: s.language_text ?? '',
+        langs: ownLanguages(s).map((name) => ({ code: '', name })),
         networks: (s.links ?? []).map((l) => ({ choice: '', name: l.name ?? '', key: l.name ? networkKey(l.name) : '' }))
       }
     }
@@ -166,8 +165,8 @@ interface Fix {
   gameId: string
   chronicle: string
   rateText: string
-  langCode: string
-  langName: string
+  /** Per language the owner named: a code (one the site has, or a new one) and, for a new one, its own name. */
+  langs: { code: string, name: string }[]
   /** Per link, for an "Other network…" one: an existing network ('' for a new one, named below). */
   networks: { choice: string, name: string, key: string }[]
 }
@@ -186,7 +185,9 @@ const targetGame = (f: Fix) => f.game || f.gameId.trim()
 const needsGame = (s: QueueServer) => s.game === 'other'
 const needsVersion = (s: QueueServer) => s.game === 'other' || !versionsOf(s.game).includes(s.chronicle)
 const needsRate = (s: QueueServer) => s.rate == null && !!s.rate_text && !rateWords.value.includes(s.rate_text)
-const needsLanguage = (s: QueueServer) => s.language === 'other'
+const needsLanguage = (s: QueueServer) => (s.language ?? '').split(',').includes('other')
+/** The owner's own language names: "Tagalog, Hindi" → two. */
+const ownLanguages = (s: QueueServer) => (s.language_text ?? '').split(/[,;]/).map((n) => n.trim()).filter(Boolean)
 /** What the owner asked for that the lists lack, as "game Dekaron". */
 function missing(s: QueueServer): [string, string][] {
   return [
@@ -205,9 +206,9 @@ async function apply(s: QueueServer) {
   const game = targetGame(f)
   const chronicle = f.chronicle.trim()
   const word = f.rateText.trim()
-  const code = f.langCode.trim().toLowerCase()
+  const codes = f.langs.map((l) => ({ code: l.code.trim().toLowerCase(), name: l.name.trim() }))
   if (!game || !chronicle || (needsGame(s) && !f.game && !f.gameName.trim()) || (needsRate(s) && !word)
-    || (needsLanguage(s) && (!/^[a-z]{2}$/.test(code) || (!languages.value.some((l) => l.code === code) && !f.langName.trim())))) {
+    || (needsLanguage(s) && codes.some((l) => !/^[a-z]{2}$/.test(l.code) || (!languages.value.some((x) => x.code === l.code) && !l.name)))) {
     error.value = 'Заполните поля решения.'
     return
   }
@@ -215,7 +216,14 @@ async function apply(s: QueueServer) {
   if (needsGame(s) && !f.game) entries.push({ kind: 'game', game: '', key: game, name: f.gameName.trim() })
   if (!versionsOf(game).includes(chronicle)) entries.push({ kind: 'chronicle', game, key: chronicle, name: chronicle })
   if (needsRate(s) && !rateWords.value.includes(word)) entries.push({ kind: 'rate_word', game: '', key: word, name: word })
-  if (needsLanguage(s) && !languages.value.some((l) => l.code === code)) entries.push({ kind: 'language', game: '', key: code, name: f.langName.trim() })
+  if (needsLanguage(s)) {
+    for (const l of codes) {
+      if (!languages.value.some((x) => x.code === l.code) && !entries.some((e) => e.kind === 'language' && e.key === l.code)) entries.push({ kind: 'language', game: '', key: l.code, name: l.name })
+    }
+  }
+  // "Other" in the list becomes the codes, in place, without repeats.
+  const listed = (s.language ?? '').split(',').filter((c) => c && c !== 'other')
+  const language = [...new Set([...listed, ...codes.map((l) => l.code)])].join(',')
   // Each named network becomes the link's kind: one the site has, or a new one.
   const links = (s.links ?? []).map((l) => ({ kind: l.kind, url: l.url, ...(l.name ? { name: l.name } : {}) }))
   for (const l of ownLinks(s)) {
@@ -249,7 +257,7 @@ async function apply(s: QueueServer) {
     requested_game: null,
     chronicle,
     ...(needsRate(s) ? { rate_text: word } : {}),
-    ...(needsLanguage(s) ? { language: code, language_text: null } : {}),
+    ...(needsLanguage(s) ? { language, language_text: null } : {}),
     ...(needsNetwork(s) ? { links } : {})
   }).eq('id', s.id)
   busyId.value = null
@@ -308,8 +316,7 @@ const editLanguageOptions = [
 function languagesLabel(s: QueueServer) {
   if (!s.language) return ''
   if (s.language === 'multi') return 'несколько'
-  if (s.language === 'other') return `${s.language_text} (свой)`
-  return s.language.split(',').map((c) => c === 'intl' ? 'интернациональный' : serverLanguageName(c) ?? c).join(', ')
+  return s.language.split(',').map((c) => c === 'intl' ? 'интернациональный' : c === 'other' ? `${s.language_text} (свои)` : serverLanguageName(c) ?? c).join(', ')
 }
 
 function startEdit(row: QueueServer) {
@@ -345,7 +352,7 @@ async function saveEdit(row: QueueServer) {
     editError.value = 'Рейт — число больше нуля (или оставьте пустым и впишите слово).'
     return
   }
-  if (edit.language === 'other' && edit.languageText.trim().length < 2) {
+  if (edit.language.split(',').includes('other') && edit.languageText.trim().length < 2) {
     editError.value = 'Для «другого» языка впишите его название.'
     return
   }
@@ -361,7 +368,7 @@ async function saveEdit(row: QueueServer) {
     rate,
     rate_text: rate == null ? edit.rateText.trim() || null : null,
     language: edit.language || null,
-    language_text: edit.language === 'other' ? edit.languageText.trim() : null,
+    language_text: edit.language.split(',').includes('other') ? edit.languageText.trim() : null,
     open_date: edit.openDate || row.open_date,
     description: edit.description.trim() || null
   }
@@ -494,17 +501,19 @@ const ACTIONS: { status: Status, label: string }[] = [
             </datalist>
           </label>
           <template v-if="needsLanguage(s)">
-            <label class="account-field">
-              <span>Язык: код из двух букв (pt, it, ro…) или один из списка</span>
-              <input v-model="fixes[s.id]!.langCode" type="text" maxlength="2" dir="ltr" autocapitalize="off" spellcheck="false" :list="`admin-langs-${s.id}`">
-              <datalist :id="`admin-langs-${s.id}`">
-                <option v-for="l in languages" :key="l.code" :value="l.code">{{ l.name }}</option>
-              </datalist>
-            </label>
-            <label v-if="!languages.some((l) => l.code === fixes[s.id]!.langCode.trim().toLowerCase())" class="account-field">
-              <span>Название языка, как его пишут сами (Português)</span>
-              <input v-model="fixes[s.id]!.langName" type="text" maxlength="40">
-            </label>
+            <datalist :id="`admin-langs-${s.id}`">
+              <option v-for="l in languages" :key="l.code" :value="l.code">{{ l.name }}</option>
+            </datalist>
+            <template v-for="(l, li) in fixes[s.id]!.langs" :key="li">
+              <label class="account-field">
+                <span>Язык «{{ ownLanguages(s)[li] }}»: код из двух букв (pt, it, ro…) или один из списка</span>
+                <input v-model="l.code" type="text" maxlength="2" dir="ltr" autocapitalize="off" spellcheck="false" :list="`admin-langs-${s.id}`">
+              </label>
+              <label v-if="!languages.some((x) => x.code === l.code.trim().toLowerCase())" class="account-field">
+                <span>Название языка, как его пишут сами (Português)</span>
+                <input v-model="l.name" type="text" maxlength="40">
+              </label>
+            </template>
           </template>
           <template v-for="l in ownLinks(s)" :key="l.i">
             <label class="account-field">
@@ -608,11 +617,11 @@ const ACTIONS: { status: Status, label: string }[] = [
           <div class="account-pair">
             <label class="account-field">
               <span>Язык сервера</span>
-              <PickField v-model="edit.language" variant="form" multiple :exclusive="['other']" title="Язык сервера" placeholder="не указан" :options="editLanguageOptions" />
+              <PickField v-model="edit.language" variant="form" multiple title="Язык сервера" placeholder="не указан" :options="editLanguageOptions" />
             </label>
-            <label v-if="edit.language === 'other'" class="account-field">
-              <span>Название языка</span>
-              <input v-model="edit.languageText" type="text" maxlength="30">
+            <label v-if="edit.language.split(',').includes('other')" class="account-field">
+              <span>Названия других языков (через запятую)</span>
+              <input v-model="edit.languageText" type="text" maxlength="100">
             </label>
           </div>
           <label class="account-field">

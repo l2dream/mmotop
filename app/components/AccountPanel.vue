@@ -22,7 +22,7 @@ interface OwnServer {
   game: string
   /** The name of a game the site does not list yet, when game is 'other'. */
   requested_game: string | null
-  /** Two-letter codes, comma-separated ("en,ru"), "intl" first if international ("intl,en,sk"); or "other" alone, with its name in language_text. */
+  /** Comma list: "intl" first if international, two-letter codes, "other" last when the owner named languages the site lacks — their names, comma-separated, in language_text ("intl,en,other" + "Tagalog, Hindi"). */
   language: string | null
   language_text: string | null
   /** Its Discord, and its other networks (Telegram, VK, YouTube…); https only. */
@@ -524,9 +524,11 @@ const rateWordOptions = computed(() => [
   { value: OWN, label: t('account.fields.rateOwn') }
 ])
 // Several languages may be ticked (27 November 2026: "several languages"
-// became the languages themselves); Other stands alone, International
-// may lead named languages ("intl,en,sk", 10 December 2026).
+// became the languages themselves); International may lead them and Other…
+// go with them, its field naming one or more (10 December 2026).
 // Nothing ticked is "Not specified".
+/** Whether the list has "Other…": languages named in language_text. */
+const hasOther = (language: string) => language.split(',').includes('other')
 const languageOptions = computed(() => [
   { value: 'intl', label: t('server.international') },
   ...SERVER_LANGUAGES.map((l) => ({ value: l.code, label: l.name, lang: l.code })),
@@ -622,7 +624,7 @@ async function save() {
     rate_text: noRate.value ? d.rate_text.trim() || null : null,
     url: d.url.trim(),
     language: d.language || null,
-    language_text: d.language === 'other' ? d.language_text.trim() : null,
+    language_text: hasOther(d.language) ? d.language_text.trim() : null,
     // Rows left without an address are dropped rather than refused.
     links: d.links
       .map((l) => (l.name === undefined ? { kind: l.kind, url: l.url.trim() } : { kind: 'other', url: l.url.trim(), name: l.name.trim() }))
@@ -1052,11 +1054,11 @@ async function remove(s: OwnServer) {
             <span>{{ $t('account.fields.language') }} <small class="account-optional">{{ $t('account.fields.optional') }}</small></span>
             <!-- Optional: "Not specified" stores no language. A new server
                  starts as international. -->
-            <PickField v-model="draft.language" variant="form" multiple :exclusive="['other']" :title="$t('account.fields.language')" :placeholder="$t('account.fields.notSpecified')" :options="languageOptions" />
+            <PickField v-model="draft.language" variant="form" multiple :title="$t('account.fields.language')" :placeholder="$t('account.fields.notSpecified')" :options="languageOptions" />
           </label>
-          <label v-if="draft.language === 'other'" class="account-field">
+          <label v-if="hasOther(draft.language)" class="account-field">
             <span>{{ $t('account.fields.languageName') }}</span>
-            <input v-model="draft.language_text" type="text" required minlength="2" maxlength="30">
+            <input v-model="draft.language_text" type="text" required minlength="2" maxlength="100">
           </label>
           <label class="account-field">
             <span>{{ $t('account.fields.url') }}</span>
