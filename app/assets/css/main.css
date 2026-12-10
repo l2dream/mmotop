@@ -2602,6 +2602,9 @@ a.account-address:hover { text-decoration: underline; }
 .theme-light .admin-description { color: #3a3e58; }
 /* The page's own text from the data, greyed as in the form's empty description field. */
 .admin-about { color: #9a9fb8; font-style: italic; }
+/* Above a server's page shown before approval (Dashboard, ?preview=). */
+.preview-note { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: rgba(255, 210, 63, .1); color: #ffd75e; font-size: 13px; }
+.theme-light .preview-note { background: #fff4cc; color: #8a5a00; }
 .theme-light .admin-about { color: #6b6f8a; }
 .admin-votes-suspects ul, .admin-votes-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .admin-votes-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px; }

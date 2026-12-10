@@ -101,8 +101,10 @@ const keepEnds = (text: string) => keepTail(text).replace(/^(\S{1,3}) /, '$1\u00
           <span v-else>{{ server.chronicle }}</span>
         </p>
       </div>
-      <!-- The place in the ranking, as the lists show it: the same ring. -->
+      <!-- The place in the ranking, as the lists show it: the same ring.
+           None for a server not listed yet (the moderator's preview). -->
       <span
+        v-if="rank"
         class="rank server-rank"
         :class="rank <= 3 ? `rank-${rank}` : rank >= 100 ? 'rank-long' : undefined"
         role="img"
@@ -146,7 +148,7 @@ const keepEnds = (text: string) => keepTail(text).replace(/^(\S{1,3}) /, '$1\u00
             </svg>
             {{ votes }}
           </span>
-          <small>{{ keepEnds($t('server.rank', { rank })) }}</small>
+          <small v-if="rank">{{ keepEnds($t('server.rank', { rank })) }}</small>
         </dd>
       </div>
       <div v-if="languageName">
