@@ -22,7 +22,7 @@ interface OwnServer {
   game: string
   /** The name of a game the site does not list yet, when game is 'other'. */
   requested_game: string | null
-  /** Two-letter codes, comma-separated ("en,ru"); or "intl", or "other" with its name in language_text. */
+  /** Two-letter codes, comma-separated ("en,ru"), "intl" first if international ("intl,en,sk"); or "other" alone, with its name in language_text. */
   language: string | null
   language_text: string | null
   /** Its Discord, and its other networks (Telegram, VK, YouTube…); https only. */
@@ -524,7 +524,8 @@ const rateWordOptions = computed(() => [
   { value: OWN, label: t('account.fields.rateOwn') }
 ])
 // Several languages may be ticked (27 November 2026: "several languages"
-// became the languages themselves); International and Other stand alone.
+// became the languages themselves); Other stands alone, International
+// may lead named languages ("intl,en,sk", 10 December 2026).
 // Nothing ticked is "Not specified".
 const languageOptions = computed(() => [
   { value: 'intl', label: t('server.international') },
@@ -1051,7 +1052,7 @@ async function remove(s: OwnServer) {
             <span>{{ $t('account.fields.language') }} <small class="account-optional">{{ $t('account.fields.optional') }}</small></span>
             <!-- Optional: "Not specified" stores no language. A new server
                  starts as international. -->
-            <PickField v-model="draft.language" variant="form" multiple :exclusive="['intl', 'other']" :title="$t('account.fields.language')" :placeholder="$t('account.fields.notSpecified')" :options="languageOptions" />
+            <PickField v-model="draft.language" variant="form" multiple :exclusive="['other']" :title="$t('account.fields.language')" :placeholder="$t('account.fields.notSpecified')" :options="languageOptions" />
           </label>
           <label v-if="draft.language === 'other'" class="account-field">
             <span>{{ $t('account.fields.languageName') }}</span>

@@ -307,9 +307,8 @@ const editLanguageOptions = [
 function languagesLabel(s: QueueServer) {
   if (!s.language) return ''
   if (s.language === 'multi') return 'несколько'
-  if (s.language === 'intl') return 'интернациональный'
   if (s.language === 'other') return `${s.language_text} (свой)`
-  return s.language.split(',').map((c) => serverLanguageName(c) ?? c).join(', ')
+  return s.language.split(',').map((c) => c === 'intl' ? 'интернациональный' : serverLanguageName(c) ?? c).join(', ')
 }
 
 function startEdit(row: QueueServer) {
@@ -606,7 +605,7 @@ const ACTIONS: { status: Status, label: string }[] = [
           <div class="account-pair">
             <label class="account-field">
               <span>Язык сервера</span>
-              <PickField v-model="edit.language" variant="form" multiple :exclusive="['intl', 'other']" title="Язык сервера" placeholder="не указан" :options="editLanguageOptions" />
+              <PickField v-model="edit.language" variant="form" multiple :exclusive="['other']" title="Язык сервера" placeholder="не указан" :options="editLanguageOptions" />
             </label>
             <label v-if="edit.language === 'other'" class="account-field">
               <span>Название языка</span>
