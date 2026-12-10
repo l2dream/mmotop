@@ -2600,6 +2600,9 @@ a.account-address:hover { text-decoration: underline; }
 .theme-light .admin-queue { border-top-color: rgba(103, 104, 173, .16); }
 .theme-light .admin-url { color: #6d28d9; }
 .theme-light .admin-description { color: #3a3e58; }
+/* The page's own text from the data, greyed as in the form's empty description field. */
+.admin-about { color: #9a9fb8; font-style: italic; }
+.theme-light .admin-about { color: #6b6f8a; }
 .admin-votes-suspects ul, .admin-votes-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .admin-votes-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px; }
 .admin-votes-hour { cursor: pointer; }
