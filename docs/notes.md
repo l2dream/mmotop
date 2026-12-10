@@ -234,27 +234,15 @@
 
 ## Начато и отложено
 
-- **Автопересборка — база готова (9 декабря 2026, миграция
-  20261209200000_auto_refresh): триггер servers_refresh_site (одобрен/правка
-  одобренного/скрыт/удалён → сразу) + pg_cron `site-refresh` в :07 и :37 →
-  request_site_refresh() → pg_net POST dispatch refresh.yml; журнал
-  site_refresh_log. Работает, как только в Vault появится
-  `github_dispatch_token`.** История:
-- **⚠️ НЕ ЗАБЫТЬ: автопересборка — ждёт ключ GitHub от владельца** (отложено
-  владельцем 25 ноября). Расписание GitHub для этого не годится: у
-  бесплатного репозитория запуски по расписанию опаздывают на 8–10 часов
-  (indexnow 04:37 → факт 13–15 ч), а получасовые выбрасываются совсем —
-  ни `deploy.yml` (с 29 октября), ни новый `refresh.yml` (с 25 ноября) по
-  расписанию ни разу не запустились. `refresh.yml` (проверка базы → запуск
-  `deploy.yml`) рабочий: ручной запуск 25.11 сработал и сам запустил
-  выкладку. ПЛАН: владелец создаёт fine-grained token (только
-  l2dream/mmotop, Repository → Actions: Read and write) и кладёт в Supabase
-  Vault под именем `github_dispatch_token`; затем миграция: триггер на
-  servers (status → approved) + pg_cron раз в 30 мин → pg_net POST
-  `https://api.github.com/repos/l2dream/mmotop/actions/workflows/refresh.yml/dispatches`
-  {"ref":"main"} с токеном из vault. Пока ключа нет — после одобрения
-  запускать вручную: Actions → «Refresh from the database» → Run workflow
-  (или попросить сессию). Напоминать владельцу при каждом удобном случае.
+- **Автопересборка РАБОТАЕТ (10 декабря 2026).** Владелец положил ключ
+  `github_dispatch_token` в Supabase Vault (fine-grained, только
+  l2dream/mmotop, Actions: Read and write, без срока). Проверка:
+  request_site_refresh('test') → GitHub 204 → «Refresh from the database» →
+  сам запустил «Deploy». Как устроено: триггер servers_refresh_site
+  (одобрен/правка одобренного/скрыт/удалён → сразу, не чаще раза в 2 минуты)
+  + pg_cron `site-refresh` в :07 и :37 → request_site_refresh() → pg_net POST
+  dispatch refresh.yml; журнал site_refresh_log, ответы — net._http_response.
+  Вручную больше запускать не нужно. Если ключ отзовут — ответ будет 401.
 
 - **⏰ ПРИ ПЕРЕХОДЕ В ЛАЙВ — свой домен для Supabase** (владелец решил
   6 ноября: будет платить, когда сайт перейдёт в лайв-режим). Сейчас при входе
