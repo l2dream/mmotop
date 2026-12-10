@@ -183,8 +183,10 @@ async function unlink(way: string, name: string) {
 }
 
 /**
- * A first real email for an account made with Telegram (the account-email
- * function): a code to the address, typed back here, and the account has it.
+ * The account's email set with a code (the account-email function): a first
+ * real one for an account made with Telegram, or a new one in place of the
+ * old, whose address is then told of the change. The letters are in the
+ * page's language.
  */
 const claimEmail = ref('')
 const claimCode = ref('')
@@ -215,7 +217,7 @@ async function sendEmailCode() {
   busy.value = true
   claimNote.value = ''
   const email = claimEmail.value.trim()
-  const answer = await emailCall({ action: 'send', email })
+  const answer = await emailCall({ action: 'send', email, lang: locale.value })
   busy.value = false
   claimFailed.value = !answer.sent
   if (answer.sent) {
@@ -228,7 +230,7 @@ async function sendEmailCode() {
 async function confirmEmailCode() {
   if (busy.value) return
   busy.value = true
-  const answer = await emailCall({ action: 'confirm', code: claimCode.value })
+  const answer = await emailCall({ action: 'confirm', code: claimCode.value, lang: locale.value })
   busy.value = false
   claimFailed.value = !answer.added
   if (!answer.added) {
@@ -239,27 +241,11 @@ async function confirmEmailCode() {
   await supabase.value!.auth.refreshSession().catch(() => {})
   const { data } = await supabase.value!.auth.getSession()
   session.value = data.session
-  claimNote.value = t('account.settings.added')
+  claimNote.value = t(answer.changed ? 'account.settings.changed' : 'account.settings.added')
+  claimEmail.value = ''
   claimSentTo.value = ''
   claimCode.value = ''
   loadWays()
-}
-
-/** A new email: confirmed from both the old and the new address (secure email change). */
-const newEmail = ref('')
-const emailNote = ref('')
-async function changeEmail() {
-  if (!supabase.value || busy.value) return
-  busy.value = true
-  emailNote.value = ''
-  const { error: failed } = await supabase.value.auth.updateUser({ email: newEmail.value.trim() }, { emailRedirectTo: `${window.location.origin}${useRuntimeConfig().app.baseURL.replace(/\/$/, '')}${localePath('/account').replace(/\/?$/, '/')}` })
-  busy.value = false
-  if (failed) {
-    error.value = failed.status === 429 ? t('account.tooMany') : t('account.failed')
-    return
-  }
-  emailNote.value = t('account.settings.emailSent')
-  newEmail.value = ''
 }
 
 /** The account gone for good, with its servers (the account-delete function). */
@@ -1281,10 +1267,10 @@ GET …/votes-list?server={{ editing || '…' }}&key=…[&since=N][&format=json]
               <small>{{ $t('account.settings.howLink') }}</small>
               <small v-if="waysNote" :class="waysFailed ? 'account-error' : 'account-ok'" role="status">{{ waysNote }}</small>
             </div>
-            <!-- An account made with Telegram gets its first real email here. -->
-            <div v-if="telegramOnly" class="account-field">
-              <span>{{ $t('account.settings.addEmail') }}</span>
-              <small>{{ $t('account.settings.addEmailHint') }}</small>
+            <!-- An account made with Telegram gets its first real email here; any other changes its email. -->
+            <div class="account-field">
+              <span>{{ $t(telegramOnly ? 'account.settings.addEmail' : 'account.settings.changeEmail') }}</span>
+              <small v-if="telegramOnly">{{ $t('account.settings.addEmailHint') }}</small>
               <form class="account-secret-row" @submit.prevent="sendEmailCode">
                 <input v-model="claimEmail" type="email" autocomplete="email" :placeholder="$t('account.settings.newEmail')" :aria-label="$t('account.settings.newEmail')" required>
                 <button type="submit" class="account-link" :disabled="busy">{{ $t('account.settings.sendCode') }}</button>
@@ -1295,14 +1281,6 @@ GET …/votes-list?server={{ editing || '…' }}&key=…[&since=N][&format=json]
               </form>
               <small v-if="claimNote" :class="claimFailed ? 'account-error' : 'account-ok'" role="status">{{ claimNote }}</small>
             </div>
-            <form v-if="!telegramOnly" class="account-field" @submit.prevent="changeEmail">
-              <span>{{ $t('account.settings.changeEmail') }}</span>
-              <div class="account-secret-row">
-                <input v-model="newEmail" type="email" autocomplete="email" :placeholder="$t('account.settings.newEmail')" :aria-label="$t('account.settings.newEmail')" required>
-                <button type="submit" class="account-link" :disabled="busy">{{ $t('account.save') }}</button>
-              </div>
-              <small v-if="emailNote" class="account-ok" role="status">{{ emailNote }}</small>
-            </form>
             <div class="account-field">
               <button type="button" class="account-link account-danger" :disabled="busy" @click="deleteAccount">{{ $t('account.settings.delete') }}</button>
               <small v-if="deleteNote" class="account-error" role="alert">{{ deleteNote }}</small>

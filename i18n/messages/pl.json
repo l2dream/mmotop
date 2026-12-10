@@ -308,7 +308,7 @@
       "title": "Konto",
       "changeEmail": "Zmień e-mail",
       "newEmail": "Nowy e-mail",
-      "emailSent": "Wysłaliśmy e-maile z potwierdzeniem na stary i nowy adres. Adres zmieni się, gdy potwierdzisz oba.",
+      "changed": "E-mail zmieniony. Od teraz loguj się nowym adresem; stary dostał powiadomienie.",
       "delete": "Usuń konto",
       "deleteConfirm": "Usunąć konto i wszystkie Twoje serwery ({n})? Ich głosy też przepadną. Tego nie można cofnąć.",
       "deleteLastAdmin": "Nie można usunąć jedynego administratora: najpierw wyznacz innego.",

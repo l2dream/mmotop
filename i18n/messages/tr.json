@@ -308,7 +308,7 @@
       "title": "Hesap",
       "changeEmail": "E-postayı değiştir",
       "newEmail": "Yeni e-posta",
-      "emailSent": "Eski ve yeni adrese onay e-postaları gönderdik. İkisini de onayladığınızda e-posta değişir.",
+      "changed": "E-posta değiştirildi. Bundan sonra yeni adresle giriş yapın; eski adrese bildirim gönderdik.",
       "delete": "Hesabı sil",
       "deleteConfirm": "Hesabınız ve tüm sunucularınız ({n}) silinsin mi? Oyları da kaybolur. Bu geri alınamaz.",
       "deleteLastAdmin": "Tek yönetici silinemez: önce başka birini atayın.",

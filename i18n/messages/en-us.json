@@ -308,7 +308,7 @@
       "title": "Account",
       "changeEmail": "Change email",
       "newEmail": "New email",
-      "emailSent": "We sent confirmation emails to your old and new addresses. The email changes once you confirm both.",
+      "changed": "Email changed. Sign in with the new address from now on; we told the old one about it.",
       "delete": "Delete account",
       "deleteConfirm": "Delete your account and all your servers ({n})? Their votes go too. This can’t be undone.",
       "deleteLastAdmin": "The only admin can’t be deleted: appoint another one first.",

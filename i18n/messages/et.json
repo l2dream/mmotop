@@ -308,7 +308,7 @@
       "title": "Konto",
       "changeEmail": "Muuda e-posti",
       "newEmail": "Uus e-post",
-      "emailSent": "Saatsime kinnituskirjad vanale ja uuele aadressile. E-post muutub, kui oled mõlemad kinnitanud.",
+      "changed": "E-post muudetud. Logi nüüdsest sisse uue aadressiga; vanale saatsime teate.",
       "delete": "Kustuta konto",
       "deleteConfirm": "Kustutada konto ja kõik sinu serverid ({n})? Ka nende hääled kaovad. Seda ei saa tagasi võtta.",
       "deleteLastAdmin": "Ainust administraatorit ei saa kustutada: määra enne teine.",

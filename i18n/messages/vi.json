@@ -308,7 +308,7 @@
       "title": "Tài khoản",
       "changeEmail": "Đổi email",
       "newEmail": "Email mới",
-      "emailSent": "Chúng tôi đã gửi email xác nhận tới địa chỉ cũ và mới của bạn. Email sẽ được đổi khi bạn xác nhận cả hai.",
+      "changed": "Đã đổi email. Từ nay hãy đăng nhập bằng địa chỉ mới; chúng tôi đã gửi thông báo đến địa chỉ cũ.",
       "delete": "Xóa tài khoản",
       "deleteConfirm": "Xóa tài khoản và tất cả máy chủ của bạn ({n})? Lượt bình chọn của chúng cũng bị xóa. Thao tác này không thể hoàn tác.",
       "deleteLastAdmin": "Không thể xóa quản trị viên duy nhất: hãy chỉ định người khác trước.",

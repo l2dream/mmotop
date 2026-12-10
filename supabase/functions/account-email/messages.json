@@ -1,110 +1,218 @@
 {
   "en": {
     "subject": "Your code to add an email to MMOTOP",
-    "text": "Your code: {code}\n\nEnter it in your MMOTOP account to add this email. It is valid for 30 minutes.\n\nIf you did not ask for this, ignore this email.\n\n—\nThe MMOTOP team\nhttps://mmotop.com · Questions: support@mmotop.com"
+    "text": "Your code: {code}\n\nEnter it in your MMOTOP account to add this email. It is valid for 30 minutes.\n\nIf you did not ask for this, ignore this email.\n\n—\nThe MMOTOP team\nhttps://mmotop.com · Questions: support@mmotop.com",
+    "changeSubject": "Your code to change your MMOTOP email",
+    "changeText": "Your code: {code}\n\nEnter it in your MMOTOP account to make this your new email. It is valid for 30 minutes.\n\nIf you did not ask for this, ignore this email.\n\n—\nThe MMOTOP team\nhttps://mmotop.com · Questions: support@mmotop.com",
+    "noticeSubject": "Your MMOTOP email was changed",
+    "noticeText": "The email of your MMOTOP account was changed to {email}. From now on, sign in with the new address.\n\nIf it was not you, write to us right away: support@mmotop.com\n\n—\nThe MMOTOP team\nhttps://mmotop.com · Questions: support@mmotop.com"
   },
   "ru": {
     "subject": "Код для привязки почты к MMOTOP",
-    "text": "Ваш код: {code}\n\nВведите его в кабинете MMOTOP, чтобы привязать эту почту. Код действует 30 минут.\n\nЕсли вы ничего не привязывали, просто проигнорируйте письмо.\n\n—\nКоманда MMOTOP\nhttps://mmotop.com · Вопросы: support@mmotop.com"
+    "text": "Ваш код: {code}\n\nВведите его в кабинете MMOTOP, чтобы привязать эту почту. Код действует 30 минут.\n\nЕсли вы ничего не привязывали, просто проигнорируйте письмо.\n\n—\nКоманда MMOTOP\nhttps://mmotop.com · Вопросы: support@mmotop.com",
+    "changeSubject": "Код для смены почты в MMOTOP",
+    "changeText": "Ваш код: {code}\n\nВведите его в кабинете MMOTOP, чтобы сменить почту аккаунта на эту. Код действует 30 минут.\n\nЕсли вы не меняли почту, просто проигнорируйте письмо.\n\n—\nКоманда MMOTOP\nhttps://mmotop.com · Вопросы: support@mmotop.com",
+    "noticeSubject": "Почта аккаунта MMOTOP сменена",
+    "noticeText": "Почта вашего аккаунта MMOTOP сменена на {email}. Теперь входите по новому адресу.\n\nЕсли это были не вы, сразу напишите нам: support@mmotop.com\n\n—\nКоманда MMOTOP\nhttps://mmotop.com · Вопросы: support@mmotop.com"
   },
   "uk": {
     "subject": "Код для прив’язки пошти до MMOTOP",
-    "text": "Ваш код: {code}\n\nВведіть його в кабінеті MMOTOP, щоб прив’язати цю пошту. Код діє 30 хвилин.\n\nЯкщо ви нічого не прив’язували, просто проігноруйте лист.\n\n—\nКоманда MMOTOP\nhttps://mmotop.com · Питання: support@mmotop.com"
+    "text": "Ваш код: {code}\n\nВведіть його в кабінеті MMOTOP, щоб прив’язати цю пошту. Код діє 30 хвилин.\n\nЯкщо ви нічого не прив’язували, просто проігноруйте лист.\n\n—\nКоманда MMOTOP\nhttps://mmotop.com · Питання: support@mmotop.com",
+    "changeSubject": "Код для зміни пошти в MMOTOP",
+    "changeText": "Ваш код: {code}\n\nВведіть його в кабінеті MMOTOP, щоб змінити пошту акаунта на цю. Код діє 30 хвилин.\n\nЯкщо ви не змінювали пошту, просто проігноруйте лист.\n\n—\nКоманда MMOTOP\nhttps://mmotop.com · Питання: support@mmotop.com",
+    "noticeSubject": "Пошту акаунта MMOTOP змінено",
+    "noticeText": "Пошту вашого акаунта MMOTOP змінено на {email}. Тепер входьте за новою адресою.\n\nЯкщо це були не ви, одразу напишіть нам: support@mmotop.com\n\n—\nКоманда MMOTOP\nhttps://mmotop.com · Питання: support@mmotop.com"
   },
   "de": {
     "subject": "Ihr Code zum Hinzufügen einer E-Mail bei MMOTOP",
-    "text": "Ihr Code: {code}\n\nGeben Sie ihn in Ihrem MMOTOP-Konto ein, um diese E-Mail hinzuzufügen. Er gilt 30 Minuten.\n\nWenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail.\n\n—\nIhr MMOTOP-Team\nhttps://mmotop.com · Fragen: support@mmotop.com"
+    "text": "Ihr Code: {code}\n\nGeben Sie ihn in Ihrem MMOTOP-Konto ein, um diese E-Mail hinzuzufügen. Er gilt 30 Minuten.\n\nWenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail.\n\n—\nIhr MMOTOP-Team\nhttps://mmotop.com · Fragen: support@mmotop.com",
+    "changeSubject": "Ihr Code zum Ändern der E-Mail bei MMOTOP",
+    "changeText": "Ihr Code: {code}\n\nGeben Sie ihn in Ihrem MMOTOP-Konto ein, um diese Adresse als neue E-Mail festzulegen. Er gilt 30 Minuten.\n\nWenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail.\n\n—\nIhr MMOTOP-Team\nhttps://mmotop.com · Fragen: support@mmotop.com",
+    "noticeSubject": "Ihre MMOTOP-E-Mail wurde geändert",
+    "noticeText": "Die E-Mail Ihres MMOTOP-Kontos wurde zu {email} geändert. Melden Sie sich ab jetzt mit der neuen Adresse an.\n\nFalls Sie das nicht waren, schreiben Sie uns sofort: support@mmotop.com\n\n—\nIhr MMOTOP-Team\nhttps://mmotop.com · Fragen: support@mmotop.com"
   },
   "fr": {
     "subject": "Votre code pour ajouter un e-mail à MMOTOP",
-    "text": "Votre code : {code}\n\nSaisissez-le dans votre compte MMOTOP pour ajouter cet e-mail. Il est valable 30 minutes.\n\nSi vous n’avez rien demandé, ignorez cet e-mail.\n\n—\nL’équipe MMOTOP\nhttps://mmotop.com · Questions: support@mmotop.com"
+    "text": "Votre code : {code}\n\nSaisissez-le dans votre compte MMOTOP pour ajouter cet e-mail. Il est valable 30 minutes.\n\nSi vous n’avez rien demandé, ignorez cet e-mail.\n\n—\nL’équipe MMOTOP\nhttps://mmotop.com · Questions: support@mmotop.com",
+    "changeSubject": "Votre code pour changer d’e-mail sur MMOTOP",
+    "changeText": "Votre code : {code}\n\nSaisissez-le dans votre compte MMOTOP pour faire de cette adresse votre nouvel e-mail. Il est valable 30 minutes.\n\nSi vous n’avez rien demandé, ignorez cet e-mail.\n\n—\nL’équipe MMOTOP\nhttps://mmotop.com · Questions: support@mmotop.com",
+    "noticeSubject": "Votre e-mail MMOTOP a été modifié",
+    "noticeText": "L’e-mail de votre compte MMOTOP a été remplacé par {email}. Connectez-vous désormais avec la nouvelle adresse.\n\nSi ce n’était pas vous, écrivez-nous tout de suite : support@mmotop.com\n\n—\nL’équipe MMOTOP\nhttps://mmotop.com · Questions: support@mmotop.com"
   },
   "es": {
     "subject": "Tu código para añadir un correo a MMOTOP",
-    "text": "Tu código: {code}\n\nIntrodúcelo en tu cuenta de MMOTOP para añadir este correo. Vale 30 minutos.\n\nSi no lo pediste, ignora este correo.\n\n—\nEl equipo de MMOTOP\nhttps://mmotop.com · Preguntas: support@mmotop.com"
+    "text": "Tu código: {code}\n\nIntrodúcelo en tu cuenta de MMOTOP para añadir este correo. Vale 30 minutos.\n\nSi no lo pediste, ignora este correo.\n\n—\nEl equipo de MMOTOP\nhttps://mmotop.com · Preguntas: support@mmotop.com",
+    "changeSubject": "Tu código para cambiar el correo en MMOTOP",
+    "changeText": "Tu código: {code}\n\nIntrodúcelo en tu cuenta de MMOTOP para que esta sea tu nueva dirección. Vale 30 minutos.\n\nSi no lo pediste, ignora este correo.\n\n—\nEl equipo de MMOTOP\nhttps://mmotop.com · Preguntas: support@mmotop.com",
+    "noticeSubject": "Se cambió el correo de tu cuenta MMOTOP",
+    "noticeText": "El correo de tu cuenta de MMOTOP se cambió a {email}. A partir de ahora, inicia sesión con la nueva dirección.\n\nSi no fuiste tú, escríbenos de inmediato: support@mmotop.com\n\n—\nEl equipo de MMOTOP\nhttps://mmotop.com · Preguntas: support@mmotop.com"
   },
   "pt": {
     "subject": "O seu código para associar um e-mail ao MMOTOP",
-    "text": "O seu código: {code}\n\nIntroduza-o na sua conta MMOTOP para associar este e-mail. É válido durante 30 minutos.\n\nSe não pediu isto, ignore este e-mail.\n\n—\nA equipa MMOTOP\nhttps://mmotop.com · Dúvidas: support@mmotop.com"
+    "text": "O seu código: {code}\n\nIntroduza-o na sua conta MMOTOP para associar este e-mail. É válido durante 30 minutos.\n\nSe não pediu isto, ignore este e-mail.\n\n—\nA equipa MMOTOP\nhttps://mmotop.com · Dúvidas: support@mmotop.com",
+    "changeSubject": "O seu código para alterar o e-mail no MMOTOP",
+    "changeText": "O seu código: {code}\n\nIntroduza-o na sua conta MMOTOP para que este passe a ser o seu e-mail. É válido durante 30 minutos.\n\nSe não pediu isto, ignore este e-mail.\n\n—\nA equipa MMOTOP\nhttps://mmotop.com · Dúvidas: support@mmotop.com",
+    "noticeSubject": "O e-mail da sua conta MMOTOP foi alterado",
+    "noticeText": "O e-mail da sua conta MMOTOP foi alterado para {email}. A partir de agora, inicie sessão com o novo endereço.\n\nSe não foi você, escreva-nos de imediato: support@mmotop.com\n\n—\nA equipa MMOTOP\nhttps://mmotop.com · Dúvidas: support@mmotop.com"
   },
   "pt-br": {
     "subject": "Seu código para vincular um e-mail ao MMOTOP",
-    "text": "Seu código: {code}\n\nDigite-o na sua conta do MMOTOP para vincular este e-mail. Ele vale por 30 minutos.\n\nSe você não pediu isso, ignore este e-mail.\n\n—\nEquipe MMOTOP\nhttps://mmotop.com · Dúvidas: support@mmotop.com"
+    "text": "Seu código: {code}\n\nDigite-o na sua conta do MMOTOP para vincular este e-mail. Ele vale por 30 minutos.\n\nSe você não pediu isso, ignore este e-mail.\n\n—\nEquipe MMOTOP\nhttps://mmotop.com · Dúvidas: support@mmotop.com",
+    "changeSubject": "Seu código para trocar o e-mail no MMOTOP",
+    "changeText": "Seu código: {code}\n\nDigite-o na sua conta do MMOTOP para que este seja seu novo e-mail. Ele vale por 30 minutos.\n\nSe você não pediu isso, ignore este e-mail.\n\n—\nEquipe MMOTOP\nhttps://mmotop.com · Dúvidas: support@mmotop.com",
+    "noticeSubject": "O e-mail da sua conta MMOTOP foi trocado",
+    "noticeText": "O e-mail da sua conta do MMOTOP foi trocado para {email}. A partir de agora, entre com o novo endereço.\n\nSe não foi você, escreva para nós agora mesmo: support@mmotop.com\n\n—\nEquipe MMOTOP\nhttps://mmotop.com · Dúvidas: support@mmotop.com"
   },
   "pl": {
     "subject": "Twój kod do dodania e-maila w MMOTOP",
-    "text": "Twój kod: {code}\n\nWpisz go na koncie MMOTOP, aby dodać ten e-mail. Kod jest ważny 30 minut.\n\nJeśli to nie Ty, zignoruj tę wiadomość.\n\n—\nZespół MMOTOP\nhttps://mmotop.com · Pytania: support@mmotop.com"
+    "text": "Twój kod: {code}\n\nWpisz go na koncie MMOTOP, aby dodać ten e-mail. Kod jest ważny 30 minut.\n\nJeśli to nie Ty, zignoruj tę wiadomość.\n\n—\nZespół MMOTOP\nhttps://mmotop.com · Pytania: support@mmotop.com",
+    "changeSubject": "Twój kod do zmiany e-maila w MMOTOP",
+    "changeText": "Twój kod: {code}\n\nWpisz go na koncie MMOTOP, aby ustawić ten adres jako nowy e-mail. Kod jest ważny 30 minut.\n\nJeśli to nie Ty, zignoruj tę wiadomość.\n\n—\nZespół MMOTOP\nhttps://mmotop.com · Pytania: support@mmotop.com",
+    "noticeSubject": "E-mail konta MMOTOP został zmieniony",
+    "noticeText": "E-mail Twojego konta MMOTOP zmieniono na {email}. Od teraz loguj się nowym adresem.\n\nJeśli to nie Ty, napisz do nas od razu: support@mmotop.com\n\n—\nZespół MMOTOP\nhttps://mmotop.com · Pytania: support@mmotop.com"
   },
   "cs": {
     "subject": "Váš kód pro přidání e-mailu na MMOTOP",
-    "text": "Váš kód: {code}\n\nZadejte ho ve svém účtu MMOTOP a přidáte tento e-mail. Platí 30 minut.\n\nPokud jste o nic nežádali, e-mail ignorujte.\n\n—\nTým MMOTOP\nhttps://mmotop.com · Dotazy: support@mmotop.com"
+    "text": "Váš kód: {code}\n\nZadejte ho ve svém účtu MMOTOP a přidáte tento e-mail. Platí 30 minut.\n\nPokud jste o nic nežádali, e-mail ignorujte.\n\n—\nTým MMOTOP\nhttps://mmotop.com · Dotazy: support@mmotop.com",
+    "changeSubject": "Váš kód pro změnu e-mailu na MMOTOP",
+    "changeText": "Váš kód: {code}\n\nZadejte ho ve svém účtu MMOTOP a tato adresa bude váš nový e-mail. Platí 30 minut.\n\nPokud jste o nic nežádali, e-mail ignorujte.\n\n—\nTým MMOTOP\nhttps://mmotop.com · Dotazy: support@mmotop.com",
+    "noticeSubject": "E-mail účtu MMOTOP byl změněn",
+    "noticeText": "E-mail vašeho účtu MMOTOP byl změněn na {email}. Od teď se přihlašujte novou adresou.\n\nPokud jste to nebyli vy, hned nám napište: support@mmotop.com\n\n—\nTým MMOTOP\nhttps://mmotop.com · Dotazy: support@mmotop.com"
   },
   "da": {
     "subject": "Din kode til at tilføje en e-mail på MMOTOP",
-    "text": "Din kode: {code}\n\nIndtast den på din MMOTOP-konto for at tilføje denne e-mail. Den gælder i 30 minutter.\n\nHvis du ikke har bedt om det, så ignorer denne mail.\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Spørgsmål: support@mmotop.com"
+    "text": "Din kode: {code}\n\nIndtast den på din MMOTOP-konto for at tilføje denne e-mail. Den gælder i 30 minutter.\n\nHvis du ikke har bedt om det, så ignorer denne mail.\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Spørgsmål: support@mmotop.com",
+    "changeSubject": "Din kode til at skifte e-mail på MMOTOP",
+    "changeText": "Din kode: {code}\n\nIndtast den på din MMOTOP-konto for at gøre denne adresse til din nye e-mail. Den gælder i 30 minutter.\n\nHvis du ikke har bedt om det, så ignorer denne mail.\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Spørgsmål: support@mmotop.com",
+    "noticeSubject": "Din MMOTOP-e-mail er ændret",
+    "noticeText": "E-mailen på din MMOTOP-konto er ændret til {email}. Log fremover ind med den nye adresse.\n\nHvis det ikke var dig, så skriv til os med det samme: support@mmotop.com\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Spørgsmål: support@mmotop.com"
   },
   "sv": {
     "subject": "Din kod för att lägga till e-post på MMOTOP",
-    "text": "Din kod: {code}\n\nAnge den i ditt MMOTOP-konto för att lägga till den här e-posten. Den gäller i 30 minuter.\n\nOm du inte bett om detta kan du ignorera mejlet.\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Frågor: support@mmotop.com"
+    "text": "Din kod: {code}\n\nAnge den i ditt MMOTOP-konto för att lägga till den här e-posten. Den gäller i 30 minuter.\n\nOm du inte bett om detta kan du ignorera mejlet.\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Frågor: support@mmotop.com",
+    "changeSubject": "Din kod för att byta e-post på MMOTOP",
+    "changeText": "Din kod: {code}\n\nAnge den i ditt MMOTOP-konto för att göra den här adressen till din nya e-post. Den gäller i 30 minuter.\n\nOm du inte bett om detta kan du ignorera mejlet.\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Frågor: support@mmotop.com",
+    "noticeSubject": "Din e-post på MMOTOP har ändrats",
+    "noticeText": "E-posten för ditt MMOTOP-konto har ändrats till {email}. Logga in med den nya adressen från och med nu.\n\nOm det inte var du, skriv till oss direkt: support@mmotop.com\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Frågor: support@mmotop.com"
   },
   "no": {
     "subject": "Koden din for å legge til e-post på MMOTOP",
-    "text": "Koden din: {code}\n\nSkriv den inn på MMOTOP-kontoen din for å legge til denne e-posten. Den gjelder i 30 minutter.\n\nHvis du ikke ba om dette, kan du se bort fra e-posten.\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Spørsmål: support@mmotop.com"
+    "text": "Koden din: {code}\n\nSkriv den inn på MMOTOP-kontoen din for å legge til denne e-posten. Den gjelder i 30 minutter.\n\nHvis du ikke ba om dette, kan du se bort fra e-posten.\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Spørsmål: support@mmotop.com",
+    "changeSubject": "Koden din for å bytte e-post på MMOTOP",
+    "changeText": "Koden din: {code}\n\nSkriv den inn på MMOTOP-kontoen din for å gjøre denne adressen til den nye e-posten din. Den gjelder i 30 minutter.\n\nHvis du ikke ba om dette, kan du se bort fra e-posten.\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Spørsmål: support@mmotop.com",
+    "noticeSubject": "E-posten på MMOTOP-kontoen din er endret",
+    "noticeText": "E-posten på MMOTOP-kontoen din er endret til {email}. Logg inn med den nye adressen fra nå av.\n\nHvis det ikke var deg, skriv til oss med en gang: support@mmotop.com\n\n—\nMMOTOP-teamet\nhttps://mmotop.com · Spørsmål: support@mmotop.com"
   },
   "et": {
     "subject": "Sinu kood e-posti lisamiseks MMOTOP-is",
-    "text": "Sinu kood: {code}\n\nSisesta see oma MMOTOP-i kontol, et see e-post lisada. Kood kehtib 30 minutit.\n\nKui sa seda ei küsinud, jäta kiri tähelepanuta.\n\n—\nMMOTOP-i meeskond\nhttps://mmotop.com · Küsimused: support@mmotop.com"
+    "text": "Sinu kood: {code}\n\nSisesta see oma MMOTOP-i kontol, et see e-post lisada. Kood kehtib 30 minutit.\n\nKui sa seda ei küsinud, jäta kiri tähelepanuta.\n\n—\nMMOTOP-i meeskond\nhttps://mmotop.com · Küsimused: support@mmotop.com",
+    "changeSubject": "Sinu kood e-posti vahetamiseks MMOTOP-is",
+    "changeText": "Sinu kood: {code}\n\nSisesta see oma MMOTOP-i kontol, et see aadress saaks sinu uueks e-postiks. Kood kehtib 30 minutit.\n\nKui sa seda ei küsinud, jäta kiri tähelepanuta.\n\n—\nMMOTOP-i meeskond\nhttps://mmotop.com · Küsimused: support@mmotop.com",
+    "noticeSubject": "Sinu MMOTOP-i e-post on muudetud",
+    "noticeText": "Sinu MMOTOP-i konto e-post on muudetud aadressiks {email}. Logi nüüdsest sisse uue aadressiga.\n\nKui see polnud sina, kirjuta meile kohe: support@mmotop.com\n\n—\nMMOTOP-i meeskond\nhttps://mmotop.com · Küsimused: support@mmotop.com"
   },
   "lv": {
     "subject": "Jūsu kods e-pasta piesaistei MMOTOP",
-    "text": "Jūsu kods: {code}\n\nIevadiet to savā MMOTOP kontā, lai piesaistītu šo e-pastu. Kods derīgs 30 minūtes.\n\nJa neko nepieprasījāt, ignorējiet šo vēstuli.\n\n—\nMMOTOP komanda\nhttps://mmotop.com · Jautājumi: support@mmotop.com"
+    "text": "Jūsu kods: {code}\n\nIevadiet to savā MMOTOP kontā, lai piesaistītu šo e-pastu. Kods derīgs 30 minūtes.\n\nJa neko nepieprasījāt, ignorējiet šo vēstuli.\n\n—\nMMOTOP komanda\nhttps://mmotop.com · Jautājumi: support@mmotop.com",
+    "changeSubject": "Jūsu kods e-pasta maiņai MMOTOP",
+    "changeText": "Jūsu kods: {code}\n\nIevadiet to savā MMOTOP kontā, lai šī adrese kļūtu par jūsu jauno e-pastu. Kods derīgs 30 minūtes.\n\nJa neko nepieprasījāt, ignorējiet šo vēstuli.\n\n—\nMMOTOP komanda\nhttps://mmotop.com · Jautājumi: support@mmotop.com",
+    "noticeSubject": "Jūsu MMOTOP e-pasts ir nomainīts",
+    "noticeText": "Jūsu MMOTOP konta e-pasts ir nomainīts uz {email}. Turpmāk piesakieties ar jauno adresi.\n\nJa tas nebijāt jūs, nekavējoties rakstiet mums: support@mmotop.com\n\n—\nMMOTOP komanda\nhttps://mmotop.com · Jautājumi: support@mmotop.com"
   },
   "lt": {
     "subject": "Jūsų kodas el. paštui susieti su MMOTOP",
-    "text": "Jūsų kodas: {code}\n\nĮveskite jį savo MMOTOP paskyroje, kad susietumėte šį el. paštą. Kodas galioja 30 minučių.\n\nJei nieko neprašėte, nekreipkite dėmesio į šį laišką.\n\n—\nMMOTOP komanda\nhttps://mmotop.com · Klausimai: support@mmotop.com"
+    "text": "Jūsų kodas: {code}\n\nĮveskite jį savo MMOTOP paskyroje, kad susietumėte šį el. paštą. Kodas galioja 30 minučių.\n\nJei nieko neprašėte, nekreipkite dėmesio į šį laišką.\n\n—\nMMOTOP komanda\nhttps://mmotop.com · Klausimai: support@mmotop.com",
+    "changeSubject": "Jūsų kodas el. paštui pakeisti MMOTOP",
+    "changeText": "Jūsų kodas: {code}\n\nĮveskite jį savo MMOTOP paskyroje, kad šis adresas taptų jūsų nauju el. paštu. Kodas galioja 30 minučių.\n\nJei nieko neprašėte, nekreipkite dėmesio į šį laišką.\n\n—\nMMOTOP komanda\nhttps://mmotop.com · Klausimai: support@mmotop.com",
+    "noticeSubject": "Jūsų MMOTOP el. paštas pakeistas",
+    "noticeText": "Jūsų MMOTOP paskyros el. paštas pakeistas į {email}. Nuo šiol prisijunkite nauju adresu.\n\nJei tai buvote ne jūs, nedelsdami parašykite mums: support@mmotop.com\n\n—\nMMOTOP komanda\nhttps://mmotop.com · Klausimai: support@mmotop.com"
   },
   "tr": {
     "subject": "MMOTOP’a e-posta eklemek için kodunuz",
-    "text": "Kodunuz: {code}\n\nBu e-postayı eklemek için MMOTOP hesabınıza girin. Kod 30 dakika geçerlidir.\n\nBunu siz istemediyseniz bu e-postayı yok sayın.\n\n—\nMMOTOP ekibi\nhttps://mmotop.com · Sorular: support@mmotop.com"
+    "text": "Kodunuz: {code}\n\nBu e-postayı eklemek için MMOTOP hesabınıza girin. Kod 30 dakika geçerlidir.\n\nBunu siz istemediyseniz bu e-postayı yok sayın.\n\n—\nMMOTOP ekibi\nhttps://mmotop.com · Sorular: support@mmotop.com",
+    "changeSubject": "MMOTOP’ta e-postanızı değiştirmek için kodunuz",
+    "changeText": "Kodunuz: {code}\n\nBu adresi yeni e-postanız yapmak için kodu MMOTOP hesabınıza girin. Kod 30 dakika geçerlidir.\n\nBunu siz istemediyseniz bu e-postayı yok sayın.\n\n—\nMMOTOP ekibi\nhttps://mmotop.com · Sorular: support@mmotop.com",
+    "noticeSubject": "MMOTOP e-postanız değiştirildi",
+    "noticeText": "MMOTOP hesabınızın e-postası {email} olarak değiştirildi. Bundan sonra yeni adresle giriş yapın.\n\nBunu siz yapmadıysanız hemen bize yazın: support@mmotop.com\n\n—\nMMOTOP ekibi\nhttps://mmotop.com · Sorular: support@mmotop.com"
   },
   "az": {
     "subject": "MMOTOP-a poçt bağlamaq üçün kodunuz",
-    "text": "Kodunuz: {code}\n\nBu poçtu bağlamaq üçün onu MMOTOP kabinetinə daxil edin. Kod 30 dəqiqə etibarlıdır.\n\nBunu siz istəməmisinizsə, məktuba fikir verməyin.\n\n—\nMMOTOP komandası\nhttps://mmotop.com · Suallar: support@mmotop.com"
+    "text": "Kodunuz: {code}\n\nBu poçtu bağlamaq üçün onu MMOTOP kabinetinə daxil edin. Kod 30 dəqiqə etibarlıdır.\n\nBunu siz istəməmisinizsə, məktuba fikir verməyin.\n\n—\nMMOTOP komandası\nhttps://mmotop.com · Suallar: support@mmotop.com",
+    "changeSubject": "MMOTOP-da poçtu dəyişmək üçün kodunuz",
+    "changeText": "Kodunuz: {code}\n\nBu ünvanı yeni poçtunuz etmək üçün kodu MMOTOP kabinetinə daxil edin. Kod 30 dəqiqə etibarlıdır.\n\nBunu siz istəməmisinizsə, məktuba fikir verməyin.\n\n—\nMMOTOP komandası\nhttps://mmotop.com · Suallar: support@mmotop.com",
+    "noticeSubject": "MMOTOP hesabınızın poçtu dəyişdirildi",
+    "noticeText": "MMOTOP hesabınızın poçtu {email} ünvanına dəyişdirildi. Bundan sonra yeni ünvanla daxil olun.\n\nBunu siz etməmisinizsə, dərhal bizə yazın: support@mmotop.com\n\n—\nMMOTOP komandası\nhttps://mmotop.com · Suallar: support@mmotop.com"
   },
   "el": {
     "subject": "Ο κωδικός σας για προσθήκη email στο MMOTOP",
-    "text": "Ο κωδικός σας: {code}\n\nΠληκτρολογήστε τον στον λογαριασμό σας στο MMOTOP για να προσθέσετε αυτό το email. Ισχύει 30 λεπτά.\n\nΑν δεν το ζητήσατε, αγνοήστε αυτό το email.\n\n—\nΗ ομάδα του MMOTOP\nhttps://mmotop.com · Ερωτήσεις: support@mmotop.com"
+    "text": "Ο κωδικός σας: {code}\n\nΠληκτρολογήστε τον στον λογαριασμό σας στο MMOTOP για να προσθέσετε αυτό το email. Ισχύει 30 λεπτά.\n\nΑν δεν το ζητήσατε, αγνοήστε αυτό το email.\n\n—\nΗ ομάδα του MMOTOP\nhttps://mmotop.com · Ερωτήσεις: support@mmotop.com",
+    "changeSubject": "Ο κωδικός σας για αλλαγή email στο MMOTOP",
+    "changeText": "Ο κωδικός σας: {code}\n\nΠληκτρολογήστε τον στον λογαριασμό σας στο MMOTOP ώστε αυτή η διεύθυνση να γίνει το νέο σας email. Ισχύει 30 λεπτά.\n\nΑν δεν το ζητήσατε, αγνοήστε αυτό το email.\n\n—\nΗ ομάδα του MMOTOP\nhttps://mmotop.com · Ερωτήσεις: support@mmotop.com",
+    "noticeSubject": "Το email σας στο MMOTOP άλλαξε",
+    "noticeText": "Το email του λογαριασμού σας στο MMOTOP άλλαξε σε {email}. Από τώρα συνδεθείτε με τη νέα διεύθυνση.\n\nΑν δεν ήσασταν εσείς, γράψτε μας αμέσως: support@mmotop.com\n\n—\nΗ ομάδα του MMOTOP\nhttps://mmotop.com · Ερωτήσεις: support@mmotop.com"
   },
   "hy": {
     "subject": "MMOTOP-ին փոստ կապելու ձեր կոդը",
-    "text": "Ձեր կոդը՝ {code}\n\nՄուտքագրեք այն MMOTOP-ի ձեր հաշվում՝ այս փոստը կապելու համար։ Կոդը գործում է 30 րոպե։\n\nԵթե դուք դա չեք խնդրել, անտեսեք նամակը։\n\n—\nMMOTOP-ի թիմ\nhttps://mmotop.com · Հարցեր: support@mmotop.com"
+    "text": "Ձեր կոդը՝ {code}\n\nՄուտքագրեք այն MMOTOP-ի ձեր հաշվում՝ այս փոստը կապելու համար։ Կոդը գործում է 30 րոպե։\n\nԵթե դուք դա չեք խնդրել, անտեսեք նամակը։\n\n—\nMMOTOP-ի թիմ\nhttps://mmotop.com · Հարցեր: support@mmotop.com",
+    "changeSubject": "MMOTOP-ում փոստը փոխելու ձեր կոդը",
+    "changeText": "Ձեր կոդը՝ {code}\n\nՄուտքագրեք այն MMOTOP-ի ձեր հաշվում, որպեսզի այս հասցեն դառնա ձեր նոր փոստը։ Կոդը գործում է 30 րոպե։\n\nԵթե դուք դա չեք խնդրել, անտեսեք նամակը։\n\n—\nMMOTOP-ի թիմ\nhttps://mmotop.com · Հարցեր: support@mmotop.com",
+    "noticeSubject": "MMOTOP-ի ձեր փոստը փոխվել է",
+    "noticeText": "MMOTOP-ի ձեր հաշվի փոստը փոխվել է {email}-ի։ Այսուհետ մուտք գործեք նոր հասցեով։\n\nԵթե դա դուք չեք արել, անմիջապես գրեք մեզ՝ support@mmotop.com\n\n—\nMMOTOP-ի թիմ\nhttps://mmotop.com · Հարցեր: support@mmotop.com"
   },
   "ar": {
     "subject": "رمزك لربط بريد بـ MMOTOP",
-    "text": "رمزك: {code}\n\nأدخله في حسابك على MMOTOP لربط هذا البريد. صالح لمدة 30 دقيقة.\n\nإن لم تطلب ذلك، فتجاهل هذه الرسالة.\n\n—\nفريق MMOTOP\nhttps://mmotop.com · للاستفسارات: support@mmotop.com"
+    "text": "رمزك: {code}\n\nأدخله في حسابك على MMOTOP لربط هذا البريد. صالح لمدة 30 دقيقة.\n\nإن لم تطلب ذلك، فتجاهل هذه الرسالة.\n\n—\nفريق MMOTOP\nhttps://mmotop.com · للاستفسارات: support@mmotop.com",
+    "changeSubject": "رمزك لتغيير البريد في MMOTOP",
+    "changeText": "رمزك: {code}\n\nأدخله في حسابك على MMOTOP ليصبح هذا العنوان بريدك الجديد. صالح لمدة 30 دقيقة.\n\nإن لم تطلب ذلك، فتجاهل هذه الرسالة.\n\n—\nفريق MMOTOP\nhttps://mmotop.com · للاستفسارات: support@mmotop.com",
+    "noticeSubject": "تم تغيير بريد حسابك في MMOTOP",
+    "noticeText": "تم تغيير بريد حسابك في MMOTOP إلى {email}. سجّل الدخول من الآن بالعنوان الجديد.\n\nإن لم تكن أنت، فراسلنا فورًا: support@mmotop.com\n\n—\nفريق MMOTOP\nhttps://mmotop.com · للاستفسارات: support@mmotop.com"
   },
   "he": {
     "subject": "הקוד שלכם לקישור מייל ל-MMOTOP",
-    "text": "הקוד שלכם: {code}\n\nהזינו אותו בחשבון MMOTOP כדי לקשר את המייל הזה. הקוד בתוקף 30 דקות.\n\nאם לא ביקשתם זאת, התעלמו מהמייל.\n\n—\nצוות MMOTOP\nhttps://mmotop.com · שאלות: support@mmotop.com"
+    "text": "הקוד שלכם: {code}\n\nהזינו אותו בחשבון MMOTOP כדי לקשר את המייל הזה. הקוד בתוקף 30 דקות.\n\nאם לא ביקשתם זאת, התעלמו מהמייל.\n\n—\nצוות MMOTOP\nhttps://mmotop.com · שאלות: support@mmotop.com",
+    "changeSubject": "הקוד שלכם להחלפת המייל ב-MMOTOP",
+    "changeText": "הקוד שלכם: {code}\n\nהזינו אותו בחשבון MMOTOP כדי שהכתובת הזו תהיה המייל החדש שלכם. הקוד בתוקף 30 דקות.\n\nאם לא ביקשתם זאת, התעלמו מהמייל.\n\n—\nצוות MMOTOP\nhttps://mmotop.com · שאלות: support@mmotop.com",
+    "noticeSubject": "המייל בחשבון MMOTOP שלכם הוחלף",
+    "noticeText": "המייל של חשבון MMOTOP שלכם הוחלף ל-{email}. מעכשיו התחברו עם הכתובת החדשה.\n\nאם זה לא הייתם אתם, כתבו לנו מיד: support@mmotop.com\n\n—\nצוות MMOTOP\nhttps://mmotop.com · שאלות: support@mmotop.com"
   },
   "zh": {
     "subject": "绑定邮箱到 MMOTOP 的验证码",
-    "text": "你的验证码：{code}\n\n在 MMOTOP 账户中输入它即可绑定此邮箱。30 分钟内有效。\n\n如果不是你本人操作，请忽略此邮件。\n\n—\nMMOTOP 团队\nhttps://mmotop.com · 问题咨询: support@mmotop.com"
+    "text": "你的验证码：{code}\n\n在 MMOTOP 账户中输入它即可绑定此邮箱。30 分钟内有效。\n\n如果不是你本人操作，请忽略此邮件。\n\n—\nMMOTOP 团队\nhttps://mmotop.com · 问题咨询: support@mmotop.com",
+    "changeSubject": "更换 MMOTOP 邮箱的验证码",
+    "changeText": "你的验证码：{code}\n\n在 MMOTOP 账户中输入它，即可将此地址设为新邮箱。30 分钟内有效。\n\n如果不是你本人操作，请忽略此邮件。\n\n—\nMMOTOP 团队\nhttps://mmotop.com · 问题咨询: support@mmotop.com",
+    "noticeSubject": "你的 MMOTOP 邮箱已更换",
+    "noticeText": "你的 MMOTOP 账户邮箱已更换为 {email}。今后请使用新地址登录。\n\n如果不是你本人操作，请立即联系我们：support@mmotop.com\n\n—\nMMOTOP 团队\nhttps://mmotop.com · 问题咨询: support@mmotop.com"
   },
   "ja": {
     "subject": "MMOTOPにメールを追加するためのコード",
-    "text": "コード：{code}\n\nMMOTOPのアカウントで入力すると、このメールアドレスが追加されます。有効期限は30分です。\n\n心当たりがない場合は、このメールを無視してください。\n\n—\nMMOTOPチーム\nhttps://mmotop.com · お問い合わせ: support@mmotop.com"
+    "text": "コード：{code}\n\nMMOTOPのアカウントで入力すると、このメールアドレスが追加されます。有効期限は30分です。\n\n心当たりがない場合は、このメールを無視してください。\n\n—\nMMOTOPチーム\nhttps://mmotop.com · お問い合わせ: support@mmotop.com",
+    "changeSubject": "MMOTOPのメールアドレス変更用コード",
+    "changeText": "コード：{code}\n\nMMOTOPのアカウントで入力すると、このアドレスが新しいメールアドレスになります。有効期限は30分です。\n\n心当たりがない場合は、このメールを無視してください。\n\n—\nMMOTOPチーム\nhttps://mmotop.com · お問い合わせ: support@mmotop.com",
+    "noticeSubject": "MMOTOPのメールアドレスが変更されました",
+    "noticeText": "MMOTOPアカウントのメールアドレスが {email} に変更されました。今後は新しいアドレスでログインしてください。\n\n心当たりがない場合は、すぐにご連絡ください：support@mmotop.com\n\n—\nMMOTOPチーム\nhttps://mmotop.com · お問い合わせ: support@mmotop.com"
   },
   "ko": {
     "subject": "MMOTOP에 이메일을 연결하는 코드",
-    "text": "코드: {code}\n\nMMOTOP 계정에 입력하면 이 이메일이 연결됩니다. 30분간 유효합니다.\n\n요청하지 않았다면 이 메일을 무시하세요.\n\n—\nMMOTOP 팀\nhttps://mmotop.com · 문의: support@mmotop.com"
+    "text": "코드: {code}\n\nMMOTOP 계정에 입력하면 이 이메일이 연결됩니다. 30분간 유효합니다.\n\n요청하지 않았다면 이 메일을 무시하세요.\n\n—\nMMOTOP 팀\nhttps://mmotop.com · 문의: support@mmotop.com",
+    "changeSubject": "MMOTOP 이메일 변경 코드",
+    "changeText": "코드: {code}\n\nMMOTOP 계정에 입력하면 이 주소가 새 이메일이 됩니다. 30분간 유효합니다.\n\n요청하지 않았다면 이 메일을 무시하세요.\n\n—\nMMOTOP 팀\nhttps://mmotop.com · 문의: support@mmotop.com",
+    "noticeSubject": "MMOTOP 이메일이 변경되었습니다",
+    "noticeText": "MMOTOP 계정의 이메일이 {email}(으)로 변경되었습니다. 앞으로는 새 주소로 로그인하세요.\n\n본인이 아니라면 즉시 문의하세요: support@mmotop.com\n\n—\nMMOTOP 팀\nhttps://mmotop.com · 문의: support@mmotop.com"
   },
   "en-us": {
     "subject": "Your code to add an email to MMOTOP",
-    "text": "Your code: {code}\n\nEnter it in your MMOTOP account to add this email. It is valid for 30 minutes.\n\nIf you did not ask for this, ignore this email.\n\n—\nThe MMOTOP team\nhttps://mmotop.com · Questions: support@mmotop.com"
+    "text": "Your code: {code}\n\nEnter it in your MMOTOP account to add this email. It is valid for 30 minutes.\n\nIf you did not ask for this, ignore this email.\n\n—\nThe MMOTOP team\nhttps://mmotop.com · Questions: support@mmotop.com",
+    "changeSubject": "Your code to change your MMOTOP email",
+    "changeText": "Your code: {code}\n\nEnter it in your MMOTOP account to make this your new email. It is valid for 30 minutes.\n\nIf you did not ask for this, ignore this email.\n\n—\nThe MMOTOP team\nhttps://mmotop.com · Questions: support@mmotop.com",
+    "noticeSubject": "Your MMOTOP email was changed",
+    "noticeText": "The email of your MMOTOP account was changed to {email}. From now on, sign in with the new address.\n\nIf it was not you, write to us right away: support@mmotop.com\n\n—\nThe MMOTOP team\nhttps://mmotop.com · Questions: support@mmotop.com"
   },
   "vi": {
     "subject": "Mã để thêm email vào MMOTOP",
-    "text": "Mã của bạn: {code}\n\nNhập mã này trong tài khoản MMOTOP để thêm email này. Mã có hiệu lực trong 30 phút.\n\nNếu bạn không yêu cầu, hãy bỏ qua email này.\n\n—\nĐội ngũ MMOTOP\nhttps://mmotop.com · Câu hỏi: support@mmotop.com"
+    "text": "Mã của bạn: {code}\n\nNhập mã này trong tài khoản MMOTOP để thêm email này. Mã có hiệu lực trong 30 phút.\n\nNếu bạn không yêu cầu, hãy bỏ qua email này.\n\n—\nĐội ngũ MMOTOP\nhttps://mmotop.com · Câu hỏi: support@mmotop.com",
+    "changeSubject": "Mã để đổi email trên MMOTOP",
+    "changeText": "Mã của bạn: {code}\n\nNhập mã này trong tài khoản MMOTOP để địa chỉ này trở thành email mới của bạn. Mã có hiệu lực trong 30 phút.\n\nNếu bạn không yêu cầu, hãy bỏ qua email này.\n\n—\nĐội ngũ MMOTOP\nhttps://mmotop.com · Câu hỏi: support@mmotop.com",
+    "noticeSubject": "Email tài khoản MMOTOP của bạn đã được đổi",
+    "noticeText": "Email của tài khoản MMOTOP đã được đổi thành {email}. Từ nay hãy đăng nhập bằng địa chỉ mới.\n\nNếu không phải bạn, hãy viết cho chúng tôi ngay: support@mmotop.com\n\n—\nĐội ngũ MMOTOP\nhttps://mmotop.com · Câu hỏi: support@mmotop.com"
   }
 }

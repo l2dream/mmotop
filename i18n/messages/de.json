@@ -308,7 +308,7 @@
       "title": "Konto",
       "changeEmail": "E-Mail ändern",
       "newEmail": "Neue E-Mail",
-      "emailSent": "Wir haben Bestätigungs-E-Mails an die alte und die neue Adresse geschickt. Die Adresse ändert sich, sobald Sie beide bestätigen.",
+      "changed": "E-Mail geändert. Melden Sie sich ab jetzt mit der neuen Adresse an; die alte haben wir benachrichtigt.",
       "delete": "Konto löschen",
       "deleteConfirm": "Ihr Konto und alle Ihre Server ({n}) löschen? Ihre Stimmen verschwinden ebenfalls. Das lässt sich nicht rückgängig machen.",
       "deleteLastAdmin": "Der einzige Admin kann nicht gelöscht werden: Ernennen Sie zuerst einen anderen.",

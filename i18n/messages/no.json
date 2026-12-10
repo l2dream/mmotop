@@ -308,7 +308,7 @@
       "title": "Konto",
       "changeEmail": "Bytt e-post",
       "newEmail": "Ny e-post",
-      "emailSent": "Vi har sendt bekreftelser til den gamle og den nye adressen. E-posten byttes når du bekrefter begge.",
+      "changed": "E-posten er endret. Logg inn med den nye adressen fra nå av; vi har varslet den gamle.",
       "delete": "Slett konto",
       "deleteConfirm": "Slette kontoen og alle serverne dine ({n})? Stemmene deres forsvinner også. Dette kan ikke angres.",
       "deleteLastAdmin": "Den eneste administratoren kan ikke slettes: utnevn en annen først.",
