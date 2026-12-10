@@ -38,7 +38,10 @@ onMounted(() => {
   backTo.value = typeof back === 'string' ? back : null
 })
 
+const ACCOUNT = /\/account\/?$/
 const label = computed(() => {
+  // Back to the account page: from a server's preview (?preview=).
+  if (ACCOUNT.test(router.resolve(backTo.value ?? href.value).path)) return t('account.title')
   if (!backTo.value) return t('notFound.home')
   const { params } = router.resolve(backTo.value)
   if (isSection(params.section)) return t(`panels.${params.section}`)

@@ -41,6 +41,7 @@ interface QueueServer {
 }
 
 const props = defineProps<{ supabase: SupabaseClient }>()
+const localePath = useLocalePath()
 
 /**
  * The text the server's page makes from its data (useServerAbout), above the
@@ -449,6 +450,8 @@ const ACTIONS: { status: Status, label: string }[] = [
           <a v-for="l in s.links ?? []" :key="l.url" class="account-note admin-url" :href="l.url" target="_blank" rel="noopener nofollow" dir="ltr">{{ l.kind }}: {{ l.url }}</a>
           <span v-if="s.language" class="account-note">Язык: {{ languagesLabel(s) }}</span>
           <span v-if="s.game !== 'other'" class="account-note" dir="ltr">{{ serverPath(s) }}/</span>
+          <!-- The server's page as it is or will be: the real one once listed, a preview before. -->
+          <NuxtLink class="account-note admin-url" :to="s.status === 'approved' && s.game !== 'other' ? localePath(`${serverPath(s)}/`) : { path: localePath('/account').replace(/\/?$/, '/'), query: { preview: s.id } }">Открыть страницу сервера</NuxtLink>
           <span class="account-note">Награда за голос: {{ s.reward ? 'включена' : 'выключена' }}</span>
         </div>
         <span class="account-status" :class="`status-${s.status}`">{{ STATUS_LABEL[s.status] }}</span>

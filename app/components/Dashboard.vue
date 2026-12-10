@@ -44,7 +44,14 @@ const hiddenCategories = computed(() => categories.slice(VISIBLE_CATEGORIES))
 const activeHidden = computed(() => hiddenCategories.value.includes(activeCategory.value))
 
 const SERVER_BY_ID = new Map(SERVERS.map((server) => [server.id, server]))
-const server = computed(() => (props.serverId ? SERVER_BY_ID.get(props.serverId) : undefined))
+/**
+ * A server not on the site yet, shown on the account page as its own page
+ * would show it (/account/?preview=<id>, from the moderation queue): read
+ * from the database, which lets only an admin or the server's owner see a
+ * server that is not approved.
+ */
+const previewServer = ref<Server | null>(null)
+const server = computed(() => previewServer.value ?? (props.serverId ? SERVER_BY_ID.get(props.serverId) : undefined))
 /**
  * A page that is not a list: a server's, or the account page. The header's
  * search and filters lead from it to the home page rather than narrowing
@@ -604,6 +611,45 @@ function afterFilterStep() {
   }), 0)
 }
 onMounted(() => window.addEventListener('popstate', onFilterPopState))
+
+async function loadPreview() {
+  const id = props.account && typeof route.query.preview === 'string' ? route.query.preview : ''
+  if (!id) {
+    previewServer.value = null
+    return
+  }
+  const client = await useSupabase()
+  const { data: r } = await client.from('servers')
+    .select('id, name, game, requested_game, chronicle, rate, rate_text, url, open_date, listed_at, description, language, language_text, links, logo, logo_pending, reward')
+    .eq('id', id).maybeSingle()
+  if (!r) {
+    previewServer.value = null
+    return
+  }
+  // The shape the build makes of a listed server (scripts/fetch-servers.mjs);
+  // a logo waiting for review shown as it will be.
+  const logo = r.logo_pending ?? r.logo
+  previewServer.value = {
+    id: r.id,
+    name: r.name,
+    game: r.game,
+    chronicle: r.chronicle ?? '',
+    ...(r.rate == null ? {} : { rate: Number(r.rate) }),
+    ...(r.rate_text ? { rateText: r.rate_text } : {}),
+    url: r.url,
+    openDate: r.open_date,
+    listedAt: (r.listed_at ?? new Date().toISOString()).slice(0, 10),
+    votes: 0,
+    ...(r.description ? { description: r.description } : {}),
+    ...(r.language ? { language: r.language } : {}),
+    ...(r.language_text ? { languageText: r.language_text } : {}),
+    ...(logo ? { logo } : {}),
+    ...(r.reward ? { reward: true } : {}),
+    ...(r.links?.length ? { links: r.links } : {})
+  } as Server
+}
+onMounted(loadPreview)
+watch(() => route.query.preview, loadPreview)
 // Not taken back on unmount: by then a new page is standing, and Back from
 // it would leave that page instead.
 onBeforeUnmount(() => window.removeEventListener('popstate', onFilterPopState))
@@ -1783,6 +1829,12 @@ function clearSearch() {
         <p v-else class="no-results-text">{{ $t('panels.empty') }}</p>
         <button v-if="searchText" type="button" class="no-results-action" @click="clearSearch">{{ $t('search.clear') }}</button>
         <button v-else type="button" class="no-results-action" @click="resetFilters">{{ $t('filter.reset') }}</button>
+      </div>
+
+      <div v-else-if="account && previewServer" class="section-view">
+        <BackLink :to="withSlash(localePath('/account'))" />
+        <p class="preview-note" role="status">Предпросмотр: так страница будет выглядеть на сайте после одобрения.</p>
+        <ServerDetail :server="previewServer" :rank="0" :today="today" :others="serverOthers!" @shuffle="shuffleOthers" @more="moreOthers" />
       </div>
 
       <div v-else-if="account" class="section-view account-view">
