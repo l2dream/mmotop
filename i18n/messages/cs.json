@@ -308,7 +308,7 @@
       "title": "Účet",
       "changeEmail": "Změnit e-mail",
       "newEmail": "Nový e-mail",
-      "emailSent": "Poslali jsme potvrzovací e-maily na starou i novou adresu. E-mail se změní, až potvrdíte oba.",
+      "changed": "E-mail změněn. Od teď se přihlašujte novou adresou; na starou jsme poslali upozornění.",
       "delete": "Smazat účet",
       "deleteConfirm": "Smazat účet a všechny vaše servery ({n})? Jejich hlasy zmizí také. Nelze to vrátit.",
       "deleteLastAdmin": "Jediného administrátora nelze smazat: nejdřív jmenujte jiného.",

@@ -308,7 +308,7 @@
       "title": "Konts",
       "changeEmail": "Mainīt e-pastu",
       "newEmail": "Jaunais e-pasts",
-      "emailSent": "Nosūtījām apstiprinājuma vēstules uz veco un jauno adresi. E-pasts mainīsies, kad apstiprināsiet abas.",
+      "changed": "E-pasts nomainīts. Turpmāk piesakieties ar jauno adresi; vecajai nosūtījām paziņojumu.",
       "delete": "Dzēst kontu",
       "deleteConfirm": "Dzēst kontu un visus jūsu serverus ({n})? Arī to balsis pazudīs. To nevar atsaukt.",
       "deleteLastAdmin": "Vienīgo administratoru nevar dzēst: vispirms ieceliet citu.",

@@ -308,7 +308,7 @@
       "title": "Hesab",
       "changeEmail": "Poçtu dəyiş",
       "newEmail": "Yeni poçt",
-      "emailSent": "Köhnə və yeni ünvana təsdiq məktubları göndərdik. Hər ikisini təsdiqləyəndə poçt dəyişəcək.",
+      "changed": "Poçt dəyişdirildi. Bundan sonra yeni ünvanla daxil olun; köhnə ünvana bildiriş göndərdik.",
       "delete": "Hesabı sil",
       "deleteConfirm": "Hesabınız və bütün serverləriniz ({n}) silinsin? Onların səsləri də itəcək. Bunu geri qaytarmaq olmaz.",
       "deleteLastAdmin": "Yeganə administratoru silmək olmaz: əvvəlcə başqasını təyin edin.",

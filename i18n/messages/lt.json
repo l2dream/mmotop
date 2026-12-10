@@ -308,7 +308,7 @@
       "title": "Paskyra",
       "changeEmail": "Keisti el. paštą",
       "newEmail": "Naujas el. paštas",
-      "emailSent": "Išsiuntėme patvirtinimo laiškus senu ir nauju adresu. El. paštas pasikeis, kai patvirtinsite abu.",
+      "changed": "El. paštas pakeistas. Nuo šiol prisijunkite nauju adresu; senuoju išsiuntėme pranešimą.",
       "delete": "Ištrinti paskyrą",
       "deleteConfirm": "Ištrinti paskyrą ir visus jūsų serverius ({n})? Jų balsai taip pat dings. To atšaukti negalima.",
       "deleteLastAdmin": "Vienintelio administratoriaus ištrinti negalima: pirmiausia paskirkite kitą.",

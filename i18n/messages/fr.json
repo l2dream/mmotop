@@ -308,7 +308,7 @@
       "title": "Compte",
       "changeEmail": "Changer d’e-mail",
       "newEmail": "Nouvel e-mail",
-      "emailSent": "Nous avons envoyé des e-mails de confirmation à l’ancienne et à la nouvelle adresse. L’e-mail change une fois les deux confirmées.",
+      "changed": "E-mail modifié. Connectez-vous désormais avec la nouvelle adresse ; nous avons prévenu l’ancienne.",
       "delete": "Supprimer le compte",
       "deleteConfirm": "Supprimer votre compte et tous vos serveurs ({n}) ? Leurs votes disparaîtront aussi. C’est irréversible.",
       "deleteLastAdmin": "Le seul administrateur ne peut pas être supprimé : nommez-en un autre d’abord.",

@@ -308,7 +308,7 @@
       "title": "Konto",
       "changeEmail": "Byt e-post",
       "newEmail": "Ny e-post",
-      "emailSent": "Vi har skickat bekräftelsemejl till den gamla och den nya adressen. E-posten byts när du bekräftat båda.",
+      "changed": "E-posten är ändrad. Logga in med den nya adressen från och med nu; vi har meddelat den gamla.",
       "delete": "Radera konto",
       "deleteConfirm": "Radera ditt konto och alla dina servrar ({n})? Deras röster försvinner också. Det går inte att ångra.",
       "deleteLastAdmin": "Den enda administratören kan inte raderas: utse en annan först.",
