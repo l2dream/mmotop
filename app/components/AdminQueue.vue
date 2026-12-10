@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { GAMES, RATE_WORDS, gameById, type CatalogEntry } from '~/data/games'
 import { SERVER_LANGUAGES, serverLanguageName } from '~/i18n/locales'
 import { idFollowsName, serverIdFrom, serverIdWithNumber } from '~/utils/serverId'
-import { serverPath } from '~/data/servers'
+import { serverPath, type Server } from '~/data/servers'
 import { NETWORKS } from '~/data/networks'
 
 /**
@@ -41,6 +41,30 @@ interface QueueServer {
 }
 
 const props = defineProps<{ supabase: SupabaseClient }>()
+
+/**
+ * The text the server's page makes from its data (useServerAbout), above the
+ * owner's own description: the page always starts with it, so the moderator
+ * sees what the page will say, not only what the owner wrote.
+ */
+const { aboutText } = useServerAbout()
+const today = new Date().toISOString().slice(0, 10)
+function about(s: QueueServer) {
+  if (!s.chronicle) return ''
+  const rate = s.rate == null ? undefined : Number(s.rate)
+  return aboutText({
+    id: s.id,
+    name: s.name,
+    game: s.game as Server['game'],
+    chronicle: s.chronicle,
+    ...(rate ? { rate } : {}),
+    ...(s.rate_text ? { rateText: s.rate_text } : {}),
+    url: s.url,
+    openDate: s.open_date,
+    listedAt: today,
+    votes: 0
+  }, today, { game: s.game === 'other' ? s.requested_game || '…' : undefined })
+}
 
 const STATUS_LABEL: Record<Status, string> = {
   pending: 'На проверке',
@@ -515,6 +539,7 @@ const ACTIONS: { status: Status, label: string }[] = [
             <button type="button" class="account-link account-danger" :disabled="busyId === s.id" @click="decideLogo(s, false)">Отклонить логотип</button>
           </div>
         </div>
+        <p v-if="about(s)" class="admin-description admin-about">{{ about(s) }}</p>
         <p v-if="s.description" class="admin-description">{{ s.description }}</p>
         <!-- The reward notifications, opened on demand. -->
         <div v-if="openLog === s.id" class="admin-description admin-log">
