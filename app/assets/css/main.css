@@ -1195,7 +1195,7 @@ html { overflow-anchor: none; }
 .theme-light .panel-head {
   border-bottom-color: #eceef4;
   /* The section's colour lives only here, as a light tint in the head. */
-  background: linear-gradient(135deg, color-mix(in srgb, var(--panel-glow, #7c3aed) 12%, #fff), #fff 60%);
+  background: color-mix(in srgb, var(--panel-glow, #7c3aed) 9%, #fff);
 }
 .theme-light .panel-icon { color: #7c3aed; }
 .theme-light .panel-icon::before {
@@ -1753,12 +1753,12 @@ html { overflow-anchor: none; }
 
 .theme-light .panel-footer {
   color: #4c1d95;
-  border-top-color: color-mix(in srgb, var(--panel-glow, #7c3aed) 30%, transparent);
-  background: color-mix(in srgb, var(--panel-glow, #7c3aed) 7%, #ffffff);
+  border-top-color: #eceef4;
+  background: #fff;
 }
 .theme-light .panel-footer:hover {
   color: #2e1065;
-  background: color-mix(in srgb, var(--panel-glow, #7c3aed) 15%, #ffffff);
+  background: color-mix(in srgb, var(--panel-glow, #7c3aed) 7%, #ffffff);
 }
 
 /* The round arrow buttons — in a panel's header, on View more, on the More
