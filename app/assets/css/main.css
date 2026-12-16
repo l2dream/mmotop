@@ -4798,3 +4798,24 @@ a.account-address:hover { text-decoration: underline; }
 /* The game strip scrolls, so it clips: the tab's glow was cut off square at
    the strip's lower edge. The chosen tab keeps its rim, without the glow. */
 .theme-light .category.active { box-shadow: 0 0 0 1.5px #8442f6; }
+
+/* Light theme, version badges (16 Dec 2026, owner's choice 4в): filled with
+   the version's colour in a deep tone, white letters, the arc of light
+   inside (white glint, dark along the rest) and a rim of the same colour,
+   darker — like the medals and Log in, without the glow. A server's own
+   uploaded logo keeps its neutral frame. */
+.theme-light .game-logo:not(.has-logo) {
+  --v-ring: rgba(255, 255, 255, .85);
+  --v-spark: #fff;
+  --v-ring-dim: rgba(0, 0, 0, .28);
+  --v-ring-low: rgba(0, 0, 0, .32);
+  --v-tail: rgba(0, 0, 0, .28);
+  --v-frame: 1.5px;
+  background:
+    linear-gradient(#fff, #fff),
+    linear-gradient(180deg, hsl(var(--vh, 265) 55% 46%), hsl(var(--vh, 265) 60% 32%));
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+  box-shadow: 0 0 0 1.5px hsl(var(--vh, 265) 60% 28%);
+}
+.theme-light .game-logo:not(.has-logo)::before { --v-frame: 1.5px; --v-tail: rgba(0, 0, 0, .28); }
