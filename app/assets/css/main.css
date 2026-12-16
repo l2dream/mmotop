@@ -1585,7 +1585,8 @@ html { overflow-anchor: none; }
   font-size: 13px;
 }
 
-.theme-light .game-name small { color: #464a60; }
+.theme-light .game-name strong { color: #0d0f1c; }
+.theme-light .game-name small { color: #3a3e55; }
 
 /* Every panel stacks the rate under its chronicle, so this is a column rather
    than a line of text and the ellipsis lives on .version-name. */
@@ -1603,7 +1604,7 @@ html { overflow-anchor: none; }
   overflow: hidden;
 }
 
-.theme-light .version { color: #3c3f55; }
+.theme-light .version { color: #1f2236; }
 
 /* max-width, or the ellipsis never happens: as a centred flex item the name
    grew past its column and was clipped on both sides instead. */
@@ -1623,7 +1624,7 @@ html { overflow-anchor: none; }
   font-weight: 400;
 }
 
-.theme-light .version-rate { color: #464a60; }
+.theme-light .version-rate { color: #3a3e55; }
 
 /* Pinned to the right edge of its column so the votes end the same distance
    from the card edge as the rank or logo begins on the left. */
@@ -1681,7 +1682,7 @@ html { overflow-anchor: none; }
    (voteGradLight in Dashboard.vue). */
 .theme-light .vote-icon path { stroke: url(#voteGradLight); }
 .theme-light .rating-value,
-.theme-light .server-tile-votes { background-image: linear-gradient(180deg, #b07a08 15%, #5c3c00 90%); }
+.theme-light .server-tile-votes { background-image: linear-gradient(180deg, #c2850a 10%, #8a5a00 90%); }
 
 .date {
   color: #dfe2ef;
@@ -2811,7 +2812,7 @@ a.account-address:hover { text-decoration: underline; }
   background: rgba(255, 255, 255, .6);
 }
 .theme-light .server-facts small { color: #6d28d9; }
-.theme-light .server-votes { color: #a16207; background-image: linear-gradient(180deg, #b07a08 15%, #5c3c00 90%); }
+.theme-light .server-votes { color: #a16207; background-image: linear-gradient(180deg, #c2850a 10%, #8a5a00 90%); }
 .theme-light .server-status.is-soon { color: #0369a1; background: rgba(14, 165, 233, .12); }
 .theme-light .server-status.is-started { color: #854d0e; background: rgba(245, 158, 11, .14); }
 
