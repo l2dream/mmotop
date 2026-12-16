@@ -5227,3 +5227,24 @@ html.theme-light .admin-moderators .account-secret-row .account-link {
   box-shadow: 0 0 0 1.5px #6d28d9, 0 4px 12px rgba(124, 58, 237, .35);
 }
 html.theme-light .admin-moderators .account-secret-row .account-link:hover { text-decoration: none; background: linear-gradient(180deg, #8338f5, #6d28d9); }
+
+/* Moderation, votes (16 Dec 2026): each suspect server is a card — its
+   name, the number of checks at the end, the reasons as yellow chips below.
+   Yellow, as elsewhere in moderation, means "needs a look". */
+.admin-votes-suspects ul { gap: 8px; }
+.admin-votes-suspects li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 10px;
+}
+.admin-votes-suspects li .account-link { padding: 0; font-weight: 700; }
+.admin-votes-count { margin-inline-start: auto; font-weight: 800; color: #fbbf24; }
+.admin-votes-reasons { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+.admin-votes-chip { padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(255, 210, 63, .45); background: rgba(255, 210, 63, .1); color: #ffd75e; font-size: 12px; font-weight: 600; }
+.theme-light .admin-votes-suspects li { border-color: #e1e3ec; background: #fff; }
+.theme-light .admin-votes-count { color: #b45309; }
+.theme-light .admin-votes-chip { border-color: #e0a800; background: #fff4cc; color: #5c3d00; }
