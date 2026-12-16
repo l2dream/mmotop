@@ -5143,3 +5143,12 @@ html.theme-light .admin-new-game .account-server-tools .account-danger:hover { t
   font-size: 14px;
 }
 .theme-light .admin-queue .admin-own { color: #16182b; }
+
+/* Light theme, moderation (16 Dec 2026): the moderator's edit form is a pale
+   lilac box with a violet frame, so edit mode is seen at once. */
+.theme-light .admin-queue .admin-edit {
+  padding: 12px;
+  border: 1.5px solid #8442f6;
+  border-radius: 12px;
+  background: #f5f0ff;
+}
