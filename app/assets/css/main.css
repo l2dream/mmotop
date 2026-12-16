@@ -1085,6 +1085,9 @@ html { overflow-anchor: none; }
 .theme-light .legal-body p { color: #3a3e58; }
 .theme-light .footer-popular a { text-decoration-color: rgba(70, 74, 96, .35); }
 .theme-light .footer-popular a:hover { color: #16182b; }
+/* On white the footer is parted from the panels by a thin line above it,
+   with no plate of its own. Owner's choice 3, 2026-12-16. */
+.theme-light .site-footer { border-top: 1.5px solid #d5d8e3; padding-top: 18px; }
 
 .top-grid {
   display: grid;
