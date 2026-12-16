@@ -4881,3 +4881,24 @@ html.theme-light[dir="rtl"] .account-server { box-shadow: inset -4px 0 0 #d97706
 html.theme-light[dir="rtl"] .account-server:has(.status-approved) { box-shadow: inset -4px 0 0 #059669; }
 html.theme-light[dir="rtl"] .account-server:has(.status-rejected) { box-shadow: inset -4px 0 0 #dc2626; }
 html.theme-light[dir="rtl"] .account-server:has(.status-hidden) { box-shadow: inset -4px 0 0 #6b7280; }
+
+/* Light theme, cabinet (16 Dec 2026): Edit and Delete on a server card are
+   grey plates framed by an ink arc, like the other quiet buttons; Delete
+   keeps red letters. Moderation is left for its own step. */
+.theme-light .account-servers:not(.admin-queue *) .account-server-tools { gap: 10px; }
+.theme-light .account-servers:not(.admin-queue *) .account-server-tools .account-link {
+  padding: 7px 16px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(#e9ebf2, #e9ebf2) padding-box,
+    conic-gradient(from 200deg, rgba(22, 24, 43, .2) 0deg, rgba(22, 24, 43, .55) 70deg, #16182b 110deg, rgba(22, 24, 43, .55) 150deg, rgba(22, 24, 43, .3) 205deg, rgba(22, 24, 43, .2) 290deg, rgba(22, 24, 43, .2) 360deg) border-box;
+  color: #5b21c4;
+}
+.theme-light .account-servers:not(.admin-queue *) .account-server-tools .account-link:hover {
+  text-decoration: none;
+  background:
+    linear-gradient(#dfe2eb, #dfe2eb) padding-box,
+    conic-gradient(from 200deg, rgba(22, 24, 43, .2) 0deg, rgba(22, 24, 43, .55) 70deg, #16182b 110deg, rgba(22, 24, 43, .55) 150deg, rgba(22, 24, 43, .3) 205deg, rgba(22, 24, 43, .2) 290deg, rgba(22, 24, 43, .2) 360deg) border-box;
+}
+.theme-light .account-servers:not(.admin-queue *) .account-server-tools .account-danger { color: #b91c1c; }
