@@ -53,6 +53,8 @@ const props = defineProps<{
   multiple?: boolean
   /** With `multiple`: lines that can only be chosen alone. */
   exclusive?: string[]
+  /** No search line: a short list (the sort orders) has nothing to search. */
+  searchless?: boolean
 }>()
 const emit = defineEmits<{
   'update:modelValue': [value: string]
@@ -114,8 +116,11 @@ function place() {
   const room = window.innerHeight - r.bottom - 16
   const width = Math.max(r.width, props.variant === 'bare' ? 280 : 240)
   // Kept on the screen: a small button near the edge (the globe) would hang
-  // its panel off it; then it ends at the button's far edge instead.
-  const left = Math.max(10, r.left + width > window.innerWidth - 10 ? r.right - width : r.left)
+  // its panel off it; then it ends at the button's far edge instead. A small
+  // button in the right half (the sort in a panel's head) ends it there too,
+  // so the panel stays over the section rather than past its edge.
+  const toEnd = r.left + width > window.innerWidth - 10 || (props.variant === 'bare' && r.left + r.width / 2 > window.innerWidth / 2)
+  const left = Math.max(10, toEnd ? r.right - width : r.left)
   pos.value = { top: r.bottom + 6, left, width, maxHeight: Math.max(220, Math.min(420, room)) }
 }
 
@@ -147,7 +152,8 @@ async function show() {
   listEl.value?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'center' })
   // On a phone the keyboard would cover half the sheet before anyone asked
   // for it; on a computer typing straight away is the point.
-  if (!sheet.value) searchEl.value?.focus()
+  if (!sheet.value && !props.searchless) searchEl.value?.focus()
+  else if (props.searchless) panelEl.value?.focus()
   else panelEl.value?.focus()
 }
 
@@ -322,7 +328,7 @@ const panelStyle = computed(() => sheet.value
         role="dialog"
         :aria-label="title"
         tabindex="-1"
-        :class="{ 'is-dragging': dragging }"
+        :class="{ 'is-dragging': dragging, 'is-short': searchless }"
         :style="panelStyle"
         @keydown="onKey"
         @touchstart="onTouchStart"
@@ -339,7 +345,7 @@ const panelStyle = computed(() => sheet.value
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
         </div>
-        <label class="pick-search">
+        <label v-if="!searchless" class="pick-search">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
           <input
             ref="searchEl"
