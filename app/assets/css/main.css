@@ -4682,31 +4682,18 @@ a.account-address:hover { text-decoration: underline; }
     linear-gradient(#fff, #fff) padding-box,
     conic-gradient(from 200deg, rgba(22, 24, 43, .2) 0deg, rgba(22, 24, 43, .55) 70deg, #16182b 96deg, #16182b 124deg, rgba(22, 24, 43, .55) 150deg, rgba(22, 24, 43, .35) 205deg, rgba(22, 24, 43, .2) 290deg, rgba(22, 24, 43, .2) 360deg) border-box;
 }
-/* The game bar and the bottom bar are framed like Log in (owner, 16 Dec
-   2026): three layers — a violet rim (the button's own colour, showing
-   round the edge), inside it the arc of light (a white glint at the upper
-   left, deep violet along the rest), and a violet glow under the bar. */
+/* The game bar and the bottom bar: white, framed by a soft neutral arc —
+   a little darker at the upper left, fading towards the bottom — and a
+   light shadow (owner's choice 4, 16 Dec 2026). The violet rim belongs to
+   the chosen item inside, not to the bar. */
 .theme-light :is(.category-bar, .bottom-nav) {
-  border: 1.5px solid transparent;
+  border: 1px solid transparent;
   background:
     linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(180deg, #9048ff, #7c3aed) border-box;
-  box-shadow: 0 4px 14px rgba(124, 58, 237, .28);
+    conic-gradient(from 200deg, rgba(22, 24, 43, .08) 0deg, rgba(22, 24, 43, .28) 70deg, rgba(22, 24, 43, .4) 110deg, rgba(22, 24, 43, .28) 150deg, rgba(22, 24, 43, .14) 205deg, rgba(22, 24, 43, .08) 290deg, rgba(22, 24, 43, .08) 360deg) border-box;
+  box-shadow: 0 2px 8px rgba(20, 22, 40, .06);
 }
-.theme-light .category-bar { position: relative; }
-.theme-light :is(.category-bar, .bottom-nav)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1.5px;
-  border-radius: inherit;
-  background: conic-gradient(from 200deg, rgba(76, 29, 149, .6) 0deg, rgba(255, 255, 255, .85) 70deg, #fff 96deg, #fff 124deg, rgba(255, 255, 255, .85) 150deg, rgba(76, 29, 149, .7) 205deg, rgba(76, 29, 149, .6) 290deg, rgba(76, 29, 149, .6) 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  pointer-events: none;
-  z-index: 1;
-}
+.theme-light .bottom-nav { box-shadow: 0 6px 22px rgba(20, 22, 40, .12); }
 .theme-light .lang-hint { color: #363a52; }
 .theme-light .lang-hint::before { display: none; }
 .theme-light .lang-button {
