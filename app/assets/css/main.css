@@ -5263,3 +5263,25 @@ html.theme-light .admin-moderators .account-secret-row .account-link:hover { tex
 .theme-light .admin-votes-legend { color: #3a3e55; }
 .theme-light .admin-votes-legend .is-votes { background: #7c3aed; }
 .theme-light .admin-votes-legend .is-annulled { background: #dc2626; }
+
+/* Moderation, votes (16 Dec 2026): Annul votes takes away votes, so it is
+   red — solid red with a glint and a dark rim in the light theme, red glass
+   in the dark one. Faded, as before, until both times are picked. */
+.admin-votes-annul .account-button {
+  --arc-a: rgba(255, 160, 160, .9);
+  --arc-dim: rgba(239, 68, 68, .25);
+  --arc-low: rgba(239, 68, 68, .5);
+  background: linear-gradient(145deg, rgba(239, 68, 68, .34), rgba(239, 68, 68, .08) 75%);
+  color: #ffe4e4;
+}
+.admin-votes-annul .account-button:hover { background: linear-gradient(145deg, rgba(239, 68, 68, .48), rgba(239, 68, 68, .14) 75%); color: #fff; }
+html.theme-light .admin-votes-annul .account-button {
+  --arc-a: rgba(255, 255, 255, .85);
+  --arc-dim: rgba(127, 29, 29, .6);
+  --arc-low: rgba(127, 29, 29, .7);
+  --arc-tail: rgba(127, 29, 29, .6);
+  background: linear-gradient(180deg, #dc2626, #b91c1c);
+  color: #fff;
+  box-shadow: 0 0 0 1.5px #991b1b, 0 4px 12px rgba(220, 38, 38, .3);
+}
+html.theme-light .admin-votes-annul .account-button:hover { background: linear-gradient(180deg, #b91c1c, #991b1b); }
