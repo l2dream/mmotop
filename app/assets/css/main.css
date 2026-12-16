@@ -5013,3 +5013,8 @@ html.theme-light .account-check input:checked {
     linear-gradient(180deg, #9048ff, #7c3aed) padding-box,
     conic-gradient(from 200deg, #4c1d95 0deg, #6d28d9 70deg, #fff 110deg, #6d28d9 150deg, #4c1d95 205deg, #4c1d95 360deg) border-box;
 }
+
+/* Light theme, right-to-left: the drop-down chevron on the left, as in the
+   dark theme (the light rule above had put it back on the right, under the
+   text). */
+html.theme-light[dir="rtl"] :is(.filter-select, .account-field :is(select, .pick-select)) { background-position: left 12px center, 0 0, 0 0; }
