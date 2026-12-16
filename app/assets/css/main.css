@@ -5102,3 +5102,27 @@ html.theme-light .admin-queue .account-server > .account-server-tools > .account
    moderator ("Not in the site's lists", "New logo") get an amber frame and
    darker text, crisp in sunlight. */
 .theme-light .admin-new-game { border: 1.5px solid #e0a800; color: #5c3d00; }
+
+/* Light theme, moderation (16 Dec 2026): in the yellow boxes, Apply and
+   Accept logo are solid green like Approve; Reject logo is a grey plate with
+   an ink arc and red letters, like Reject and Hide on the card. */
+html.theme-light .admin-new-game .account-server-tools { gap: 10px; align-items: center; }
+html.theme-light .admin-new-game .account-server-tools .account-button {
+  --arc-dim: rgba(6, 95, 70, .6);
+  --arc-low: rgba(6, 95, 70, .7);
+  --arc-tail: rgba(6, 95, 70, .6);
+  background: linear-gradient(180deg, #059669, #047857);
+  box-shadow: 0 0 0 1.5px #065f46, 0 3px 10px rgba(5, 150, 105, .35);
+}
+html.theme-light .admin-new-game .account-server-tools .account-button:hover { background: linear-gradient(180deg, #047857, #065f46); }
+html.theme-light .admin-new-game .account-server-tools .account-danger {
+  align-self: center;
+  padding: 9px 16px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--plate, #e9ebf2), var(--plate, #e9ebf2)) padding-box,
+    conic-gradient(from 200deg, rgba(22, 24, 43, .2) 0deg, rgba(22, 24, 43, .55) 70deg, #16182b 110deg, rgba(22, 24, 43, .55) 150deg, rgba(22, 24, 43, .3) 205deg, rgba(22, 24, 43, .2) 290deg, rgba(22, 24, 43, .2) 360deg) border-box;
+  color: #b91c1c;
+}
+html.theme-light .admin-new-game .account-server-tools .account-danger:hover { text-decoration: none; --plate: #dfe2eb; }
