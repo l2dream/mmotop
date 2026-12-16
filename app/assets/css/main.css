@@ -4670,3 +4670,57 @@ a.account-address:hover { text-decoration: underline; }
 .account-reward-steps ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; color: #dfe1f2; font-size: 14px; line-height: 1.5; }
 .account-reward-steps li .account-link { display: inline; margin-inline-start: 4px; }
 .theme-light .account-reward-steps ol { color: #3a3e58; }
+
+/* Light theme, step 6 (16 Dec 2026): the header, the language offer, the game
+   bar and the bottom bar, readable in bright sunlight. The bars are white
+   with the ink arc of the fields; what is chosen (the current tab, the
+   current bottom-bar item, Log in, Switch language) is the solid violet of
+   the main buttons with a white glint; the language button a grey plate. */
+.theme-light :is(.category-bar, .bottom-nav, .lang-hint) {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from 200deg, rgba(22, 24, 43, .2) 0deg, rgba(22, 24, 43, .55) 70deg, #16182b 96deg, #16182b 124deg, rgba(22, 24, 43, .55) 150deg, rgba(22, 24, 43, .35) 205deg, rgba(22, 24, 43, .2) 290deg, rgba(22, 24, 43, .2) 360deg) border-box;
+}
+.theme-light .category-bar { box-shadow: 0 2px 8px rgba(20, 22, 40, .07); }
+.theme-light .lang-hint { color: #363a52; }
+.theme-light .lang-hint::before { display: none; }
+.theme-light .lang-button {
+  --arc-a: rgba(22, 24, 43, .55);
+  --arc-dim: rgba(22, 24, 43, .2);
+  --arc-low: rgba(22, 24, 43, .35);
+  --arc-spark: #16182b;
+  --arc-tail: rgba(22, 24, 43, .2);
+  background: #e9ebf2;
+  box-shadow: none;
+}
+.theme-light .lang-button:hover { background: #dfe2eb; }
+.theme-light :is(.login-button, .lang-hint-action, .lang-hint-action:hover, .bottom-nav-item.on, .bottom-nav-item.is-lit) {
+  --arc-a: rgba(255, 255, 255, .85);
+  --arc-dim: rgba(76, 29, 149, .6);
+  --arc-low: rgba(76, 29, 149, .7);
+  --arc-spark: #fff;
+  --arc-tail: rgba(76, 29, 149, .6);
+  background: linear-gradient(180deg, #9048ff, #7c3aed);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(124, 58, 237, .3);
+}
+.theme-light :is(.login-button, .lang-hint-action):hover { background: linear-gradient(180deg, #8338f5, #6d28d9); color: #fff; }
+.theme-light :is(.bottom-nav-item.on, .bottom-nav-item.is-lit) .bottom-nav-label {
+  background: none;
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+}
+.theme-light .category.active {
+  --tab-ring: rgba(255, 255, 255, .85);
+  --tab-ring-dim: rgba(76, 29, 149, .6);
+  --tab-ring-low: rgba(76, 29, 149, .7);
+  --tab-spark: #fff;
+  --tab-tail: rgba(76, 29, 149, .6);
+  background: linear-gradient(180deg, #9048ff, #7c3aed);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(124, 58, 237, .3);
+}
