@@ -4953,3 +4953,27 @@ html.theme-light[dir="rtl"] .account-who > .account-link::before { transform: sc
   background: #fff;
 }
 .theme-light .account-settings > summary { font-size: 14px; color: #16182b; }
+
+/* Light theme, sign-in (16 Dec 2026): each way in keeps its own colour,
+   made crisp for sunlight. Google is white with an ink arc; Discord is deep
+   blurple with a glint and a darker rim; the QR button is a grey plate with
+   an ink arc and violet letters. */
+html.theme-light .account-button.account-oauth.is-google,
+html.theme-light .account-signin .account-button.account-button-quiet {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--plate, #fff), var(--plate, #fff)) padding-box,
+    conic-gradient(from 200deg, rgba(22, 24, 43, .2) 0deg, rgba(22, 24, 43, .55) 70deg, #16182b 110deg, rgba(22, 24, 43, .55) 150deg, rgba(22, 24, 43, .3) 205deg, rgba(22, 24, 43, .2) 290deg, rgba(22, 24, 43, .2) 360deg) border-box;
+  color: #16182b;
+  box-shadow: none;
+}
+html.theme-light .account-button.account-oauth.is-google:hover { --plate: #f3f4f8; }
+html.theme-light .account-signin .account-button.account-button-quiet { --plate: #e9ebf2; color: #4c1d95; }
+html.theme-light .account-signin .account-button.account-button-quiet:hover { --plate: #dfe2eb; }
+html.theme-light .account-signin .account-button.account-button-quiet::before { display: none; }
+html.theme-light .account-button.account-oauth.is-discord {
+  border-color: transparent;
+  background: linear-gradient(180deg, #5865f2, #4752c4);
+  box-shadow: 0 0 0 1.5px #3c45a5, inset 1px 1px 0 rgba(255, 255, 255, .45), inset -1px -1px 0 rgba(0, 0, 0, .18);
+}
+html.theme-light .account-button.account-oauth.is-discord:hover { background: linear-gradient(180deg, #4f5bea, #3f49b5); }
