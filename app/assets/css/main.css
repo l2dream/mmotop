@@ -1088,6 +1088,21 @@ html { overflow-anchor: none; }
 /* On white the footer is parted from the panels by a thin line above it,
    with no plate of its own. Owner's choice 3, 2026-12-16. */
 .theme-light .site-footer { border-top: 1.5px solid #d5d8e3; padding-top: 18px; }
+/* On white the popular links are small white cards with a frame and violet
+   type: plainly links, and easy to hit with a thumb. Owner's choice 4,
+   2026-12-16. */
+.theme-light .footer-popular { align-items: center; gap: 8px; }
+.theme-light .footer-popular a {
+  padding: 5px 10px;
+  border: 1px solid #e1e3ec;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(20, 22, 40, .06);
+  color: #5b21c4;
+  font-weight: 600;
+  text-decoration: none;
+}
+.theme-light .footer-popular a:hover { color: #4c1d95; border-color: #c9b5f5; background: #f5f0ff; }
 
 .top-grid {
   display: grid;
