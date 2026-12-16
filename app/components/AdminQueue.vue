@@ -436,9 +436,11 @@ const ACTIONS: { status: Status, label: string }[] = [
   <section class="admin-queue">
     <div class="account-who">
       <h3 class="account-heading">Модерация</h3>
-      <button type="button" class="account-link" @click="showAll = !showAll">
-        {{ showAll ? 'Только на проверке' : 'Показать все' }}
-      </button>
+      <!-- Which list is shown, as a two-part switch: the chosen part lit. -->
+      <div class="admin-switch" role="group" aria-label="Какие серверы показать">
+        <button type="button" :class="{ on: !showAll }" :aria-pressed="!showAll" @click="showAll = false">На проверке</button>
+        <button type="button" :class="{ on: showAll }" :aria-pressed="showAll" @click="showAll = true">Все</button>
+      </div>
     </div>
 
     <p v-if="checks" class="account-note">

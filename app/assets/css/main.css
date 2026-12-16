@@ -5065,3 +5065,35 @@ html.theme-light .admin-queue .account-server > .account-server-tools > .account
   box-shadow: 0 0 0 1.5px #065f46, 0 3px 10px rgba(5, 150, 105, .35);
 }
 html.theme-light .admin-queue .account-server > .account-server-tools > .account-link.is-approve:hover { background: linear-gradient(180deg, #047857, #065f46); }
+
+/* Moderation (16 Dec 2026): which list is shown, as a two-part switch —
+   "Pending | All", the chosen part solid violet like a chosen game tab. */
+.admin-switch {
+  display: inline-flex;
+  align-self: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .05);
+}
+.admin-switch button {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #c9cce0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.admin-switch button.on { background: linear-gradient(180deg, #9048ff, #7c3aed); color: #fff; }
+.theme-light .admin-switch {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#e9ebf2, #e9ebf2) padding-box,
+    conic-gradient(from 200deg, rgba(22, 24, 43, .2) 0deg, rgba(22, 24, 43, .55) 70deg, #16182b 110deg, rgba(22, 24, 43, .55) 150deg, rgba(22, 24, 43, .3) 205deg, rgba(22, 24, 43, .2) 290deg, rgba(22, 24, 43, .2) 360deg) border-box;
+}
+.theme-light .admin-switch button { color: #3a3e55; }
+.theme-light .admin-switch button.on { color: #fff; box-shadow: 0 0 0 1.5px #8442f6; }
+.admin-queue > .account-who { align-items: center; }
