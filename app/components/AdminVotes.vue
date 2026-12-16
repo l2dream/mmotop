@@ -15,12 +15,13 @@ interface Hour { hour: string, votes: number, annulled: number, nets: number }
 interface Suspect { server_id: string, name: string, checks: number, reasons: Record<string, number> }
 interface Annulment { id: number, from_at: string, to_at: string, votes: number, reason: string | null, created_at: string, by_name: string | null }
 
-/** "14 проверок", "2 проверки", "1 проверка". */
-function checksLabel(n: number) {
+/** The Russian word for a count: one, few, many ("1 голос", "2 голоса", "5 голосов"). */
+function counted(n: number, one: string, few: string, many: string) {
   const t = n % 10, h = n % 100
-  const word = t === 1 && h !== 11 ? 'проверка' : t >= 2 && t <= 4 && (h < 12 || h > 14) ? 'проверки' : 'проверок'
-  return `${n} ${word}`
+  return `${n} ${t === 1 && h !== 11 ? one : t >= 2 && t <= 4 && (h < 12 || h > 14) ? few : many}`
 }
+const checksLabel = (n: number) => counted(n, 'проверка', 'проверки', 'проверок')
+const votesLabel = (n: number) => counted(n, 'голос', 'голоса', 'голосов')
 const REASON: Record<string, string> = {
   datacenter: 'дата-центр / VPN',
   subnet: 'одна подсеть',
@@ -200,7 +201,10 @@ async function restore(a: Annulment) {
         <p class="account-note">Аннулировано раньше:</p>
         <ul class="admin-votes-list">
           <li v-for="a in annulments" :key="a.id">
-            <span>{{ fmt(a.from_at) }} — {{ fmt(a.to_at) }}: <b>{{ a.votes }}</b><template v-if="a.reason"> · {{ a.reason }}</template><template v-if="a.by_name"> · {{ a.by_name }}</template></span>
+            <span class="admin-votes-done">
+              <span class="admin-votes-range">{{ fmt(a.from_at) }} — {{ fmt(a.to_at) }}</span>
+              <span class="admin-votes-meta"><b>{{ votesLabel(a.votes) }}</b><template v-if="a.reason"> · {{ a.reason }}</template><template v-if="a.by_name"> · {{ a.by_name }}</template></span>
+            </span>
             <button type="button" class="account-link" @click="restore(a)">Вернуть</button>
           </li>
         </ul>

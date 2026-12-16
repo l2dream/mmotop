@@ -5285,3 +5285,26 @@ html.theme-light .admin-votes-annul .account-button {
   box-shadow: 0 0 0 1.5px #991b1b, 0 4px 12px rgba(220, 38, 38, .3);
 }
 html.theme-light .admin-votes-annul .account-button:hover { background: linear-gradient(180deg, #b91c1c, #991b1b); }
+
+/* Moderation, votes (16 Dec 2026): each past annulment is a card with a red
+   stripe (the colour of annulled votes on the chart): the time span in bold,
+   below it the votes in red, the reason and who did it; Restore on the right. */
+.admin-votes-list { gap: 8px; }
+.admin-votes-list li {
+  flex-wrap: nowrap;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 10px;
+  box-shadow: inset 4px 0 0 #f87171;
+}
+.admin-votes-done { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.admin-votes-range { font-size: 14px; font-weight: 700; }
+.admin-votes-meta { color: #9a9fb8; }
+.admin-votes-meta b { color: #f87171; }
+html[dir="rtl"] .admin-votes-list li { box-shadow: inset -4px 0 0 #f87171; }
+.theme-light .admin-votes-list li { border-color: #e1e3ec; background: #fff; box-shadow: inset 4px 0 0 #dc2626; }
+html.theme-light[dir="rtl"] .admin-votes-list li { box-shadow: inset -4px 0 0 #dc2626; }
+.theme-light .admin-votes-range { color: #16182b; }
+.theme-light .admin-votes-meta { color: #5b5f78; }
+.theme-light .admin-votes-meta b { color: #b91c1c; }
