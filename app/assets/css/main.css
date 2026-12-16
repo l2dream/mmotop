@@ -3790,6 +3790,29 @@ a.account-address:hover { text-decoration: underline; }
 }
 .theme-light .section-back-arrow { background: linear-gradient(145deg, rgba(124, 58, 237, .14), transparent 70%); color: #5b21c4; }
 .theme-light .section-back { border-color: transparent; }
+/* Light theme, step 4 (16 Dec 2026): buttons are fills, not arcs. Quiet ones
+   are soft grey plates; the main ones are the solid violet the site started
+   with (#9048ff → #7c3aed). Apply is grey until a filter changes. */
+.theme-light :is(.filter-chip, .section-back, .server-visit, .account-button:not(.account-oauth, .account-button-quiet), .filter-apply, .not-found-home)::before { display: none; }
+.theme-light :is(.filter-chip:not(.active), .section-back, .filter-apply:not(.is-ready)) {
+  border-color: transparent;
+  background: #eef0f5;
+  box-shadow: none;
+}
+.theme-light .filter-chip:not(.active):hover,
+.theme-light .section-back:hover { background: #e4e6ee; }
+.theme-light .filter-apply:not(.is-ready) { color: #5b21c4; }
+.theme-light :is(.server-visit, .account-button:not(.account-oauth, .account-button-quiet), .filter-apply.is-ready, .not-found-home, .filter-chip.active) {
+  border-color: transparent;
+  background: linear-gradient(180deg, #9048ff, #7c3aed);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, .35), inset 0 1px 0 rgba(255, 255, 255, .15);
+}
+.theme-light .filter-chip.active { box-shadow: 0 3px 10px rgba(124, 58, 237, .3), inset 0 1px 0 rgba(255, 255, 255, .15); }
+.theme-light :is(.server-visit, .account-button:not(.account-oauth, .account-button-quiet), .filter-apply.is-ready, .not-found-home, .filter-chip.active):hover {
+  background: linear-gradient(180deg, #8338f5, #6d28d9);
+  color: #fff;
+}
 .theme-light .server-status.is-started { --status: #d97706; color: #854d0e; }
 .theme-light .server-status.is-soon { --status: #0284c7; color: #0369a1; }
 .theme-light .server-status.is-started,
