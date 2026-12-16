@@ -5248,3 +5248,18 @@ html.theme-light .admin-moderators .account-secret-row .account-link:hover { tex
 .theme-light .admin-votes-suspects li { border-color: #e1e3ec; background: #fff; }
 .theme-light .admin-votes-count { color: #b45309; }
 .theme-light .admin-votes-chip { border-color: #e0a800; background: #fff4cc; color: #5c3d00; }
+
+/* Moderation, votes chart (16 Dec 2026): annulled votes in red, a legend for
+   the two colours, and a taller chart, easier to tap an hour on. In the
+   light theme it sits on a white card. The cabinet's chart is not changed. */
+.admin-votes .server-stats-chart svg { height: 96px; }
+.admin-votes .admin-votes-annulled { fill: #f87171; }
+.admin-votes-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: 12px; font-weight: 600; color: #c9cce0; }
+.admin-votes-legend i { display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; border-radius: 3px; vertical-align: -1px; }
+.admin-votes-legend .is-votes { background: #8a5cf0; }
+.admin-votes-legend .is-annulled { background: #f87171; }
+.theme-light .admin-votes .server-stats-chart { padding: 12px; border: 1px solid #e1e3ec; border-radius: 12px; background: #fff; }
+.theme-light .admin-votes .admin-votes-annulled { fill: #dc2626; }
+.theme-light .admin-votes-legend { color: #3a3e55; }
+.theme-light .admin-votes-legend .is-votes { background: #7c3aed; }
+.theme-light .admin-votes-legend .is-annulled { background: #dc2626; }
