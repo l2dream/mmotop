@@ -5152,3 +5152,19 @@ html.theme-light .admin-new-game .account-server-tools .account-danger:hover { t
   border-radius: 12px;
   background: #f5f0ff;
 }
+
+/* Light theme, moderation (16 Dec 2026): in the edit form, Save stays the
+   violet main button (it does not change the status, so not green); Cancel
+   is a white plate with an ink arc, crisp on the lilac box. */
+html.theme-light .admin-queue .admin-edit .account-server-tools { gap: 10px; align-items: center; }
+html.theme-light .admin-queue .admin-edit .account-server-tools .account-link {
+  align-self: center;
+  padding: 9px 16px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--plate, #fff), var(--plate, #fff)) padding-box,
+    conic-gradient(from 200deg, rgba(22, 24, 43, .2) 0deg, rgba(22, 24, 43, .55) 70deg, #16182b 110deg, rgba(22, 24, 43, .55) 150deg, rgba(22, 24, 43, .3) 205deg, rgba(22, 24, 43, .2) 290deg, rgba(22, 24, 43, .2) 360deg) border-box;
+  color: #5b21c4;
+}
+html.theme-light .admin-queue .admin-edit .account-server-tools .account-link:hover { text-decoration: none; --plate: #f3f4f8; }
