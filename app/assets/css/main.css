@@ -4755,3 +4755,38 @@ a.account-address:hover { text-decoration: underline; }
 .theme-light :is(.category.active, .bottom-nav-item.on, .bottom-nav-item.is-lit) {
   box-shadow: 0 0 0 1.5px #8442f6, 0 3px 10px rgba(124, 58, 237, .3);
 }
+
+/* Light theme, medals (16 Dec 2026, owner's choice 4): places 1–3 are solid
+   gold, silver and bronze discs with a white digit, the arc of light inside
+   (white glint at the upper left, dark along the rest), a rim in the
+   metal's colour outside it and a soft glow, like Log in. */
+.theme-light :is(.rank-1, .rank-2, .rank-3) {
+  --ring-a: rgba(255, 255, 255, .85);
+  --ring-spark: #fff;
+  --ring-b: rgba(0, 0, 0, .3);
+  --ring-c: rgba(0, 0, 0, .35);
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+  -webkit-text-fill-color: transparent;
+}
+.theme-light :is(.rank-1, .rank-2, .rank-3)::before {
+  --ring-in: calc(100% - 1.8px);
+  --ring-out: calc(100% - .2px);
+}
+.theme-light .rank-1 {
+  background: linear-gradient(#fff, #fff), linear-gradient(180deg, #f2b632, #c98a06);
+  box-shadow: 0 0 0 1.5px #b77d05, 0 2px 6px rgba(201, 138, 6, .35);
+}
+.theme-light .rank-2 {
+  background: linear-gradient(#fff, #fff), linear-gradient(180deg, #a3adc2, #6b7690);
+  box-shadow: 0 0 0 1.5px #5f6a84, 0 2px 6px rgba(95, 106, 132, .35);
+}
+.theme-light .rank-3 {
+  background: linear-gradient(#fff, #fff), linear-gradient(180deg, #df9659, #a85f24);
+  box-shadow: 0 0 0 1.5px #96521c, 0 2px 6px rgba(168, 95, 36, .35);
+}
+/* After the shorthands above, which reset the clip: digit, then disc. */
+.theme-light :is(.rank-1, .rank-2, .rank-3) {
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+}
