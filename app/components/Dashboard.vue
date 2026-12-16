@@ -1885,10 +1885,10 @@ function clearSearch() {
         <BackLink :to="homeLocation()" />
         <GamePanel class="section-panel" :title="$t(`panels.${section}`)" :class="ACCENT[section]">
           <template #icon><PanelIcon :id="section" /></template>
-          <template v-if="section === 'all'" #actions>
-            <ShuffleButton :turns="shuffleTurns" @shuffle="shuffleGames" />
+          <template v-if="section === 'all' || sectionSort" #actions>
+            <ShuffleButton v-if="section === 'all'" :turns="shuffleTurns" @shuffle="shuffleGames" />
+            <SortBar v-if="sectionSort" :section="section" :choice="sectionSort" @pick="pickSort" />
           </template>
-          <SortBar v-if="sectionSort" :section="section" :choice="sectionSort" @pick="pickSort" />
           <ServerRow
             v-for="row in sectionList.slice(0, sectionShown)"
             :key="row.server.id"

@@ -569,68 +569,6 @@ html.theme-light::-webkit-scrollbar-thumb:hover {
 
 .theme-light .filter-popup-actions { border-top-color: rgba(103, 104, 173, .14); background: #ffffff; }
 
-/* A section page's orders, between the panel's head and its rows: the same
-   chips as the filters', a little smaller, the chosen one with its arrow. */
-.sort-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 17px;
-  border-bottom: 1px solid rgba(89, 94, 143, .13);
-}
-
-.sort-label {
-  margin-inline-end: 4px;
-  color: #b9bdd0;
-  font-size: 13px;
-}
-
-.sort-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 28px;
-  padding: 4px 10px;
-  border: 1px solid #6f73a8;
-  border-radius: 8px;
-  background: transparent;
-  color: #d3d6e6;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.sort-chip:hover { border-color: #b48cff; color: #fff; }
-
-.sort-chip.active {
-  color: #fff;
-  border-color: transparent;
-  background: linear-gradient(180deg, rgba(94, 47, 180, .55), rgba(72, 35, 147, .4));
-  box-shadow: inset 0 -2px 0 #a453ff;
-}
-
-.sort-arrow { display: block; transition: transform .2s ease; }
-.sort-arrow.up { transform: rotate(180deg); }
-
-.theme-light .sort-bar { border-bottom-color: rgba(103, 104, 173, .12); }
-.theme-light .sort-label { color: #464a60; }
-.theme-light .sort-chip { color: #363a52; border-color: #9295b5; }
-.theme-light .sort-chip:hover { color: #16182b; }
-.theme-light .sort-chip.active {
-  color: #fff;
-  background: linear-gradient(180deg, #9048ff, #7c3aed);
-  box-shadow: inset 0 -2px 0 #6d28d9;
-}
-
-/* On a phone the chips alone, on one line; the group still names itself to
-   screen readers. Wider than the screen (a long language) it scrolls. */
-@media (max-width: 700px) {
-  .sort-bar { padding-inline: 10px; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .sort-label { display: none; }
-  .sort-chip { flex: 0 0 auto; padding-inline: 8px; font-size: 12.5px; }
-}
-
 .empty-state {
   padding: 30px 17px;
   text-align: center;
@@ -4059,7 +3997,8 @@ a.account-address:hover { text-decoration: underline; }
 :root:not(.theme-light) .filter-button.is-lit,
 :root:not(.theme-light) .filter-button.active,
 :root:not(.theme-light) .category.more.active .more-chevron,
-:root:not(.theme-light) .more-chevron.open {
+:root:not(.theme-light) .more-chevron.open,
+:root:not(.theme-light) .sort-button[aria-expanded="true"] {
   background: linear-gradient(145deg, color-mix(in srgb, var(--arc, #9c5cff) 22%, transparent), transparent 70%);
   color: color-mix(in srgb, var(--arc, #9c5cff) 45%, #fff);
 }
@@ -4076,7 +4015,7 @@ a.account-address:hover { text-decoration: underline; }
   :root:not(.theme-light) .filter-button:hover { --arc: #a453ff; color: #e3d1ff; }
 }
 /* The shuffle glyph was set white on its own; it follows the rule now. */
-:root:not(.theme-light) .panel-tools .shuffle-button:not(:hover):not(.is-lit) { color: #e6e8f8; }
+:root:not(.theme-light) .panel-tools .shuffle-button:not(:hover):not(.is-lit):not([aria-expanded="true"]) { color: #e6e8f8; }
 
 /* The way back: neutral; violet under the pointer. */
 @media (hover: hover) {
@@ -4300,6 +4239,8 @@ a.account-address:hover { text-decoration: underline; }
   border-radius: var(--r-outer, 16px) var(--r-outer, 16px) 0 0;
   animation: pick-rise .22s cubic-bezier(.2, .8, .2, 1);
 }
+/* No search to narrow it (the sort orders): as tall as its few lines. */
+.pick-layer.is-sheet .pick-panel.is-short { height: auto; }
 @keyframes pick-rise { from { transform: translateY(100%); } }
 @keyframes pick-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
