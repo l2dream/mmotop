@@ -5097,3 +5097,8 @@ html.theme-light .admin-queue .account-server > .account-server-tools > .account
 .theme-light .admin-switch button { color: #3a3e55; }
 .theme-light .admin-switch button.on { color: #fff; box-shadow: 0 0 0 1.5px #8442f6; }
 .admin-queue > .account-who { align-items: center; }
+
+/* Light theme, moderation (16 Dec 2026): the yellow boxes that wait on the
+   moderator ("Not in the site's lists", "New logo") get an amber frame and
+   darker text, crisp in sunlight. */
+.theme-light .admin-new-game { border: 1.5px solid #e0a800; color: #5c3d00; }
