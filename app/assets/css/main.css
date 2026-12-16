@@ -4840,3 +4840,28 @@ a.account-address:hover { text-decoration: underline; }
   background: linear-gradient(180deg, #0284c7, #0369a1);
   box-shadow: 0 0 0 1.5px #075985;
 }
+
+/* Light theme, the cabinet's server status (16 Dec 2026, owner's choice 3):
+   solid in the deep tone of the status badges — green published, orange
+   under review, red rejected, grey hidden — white letters, a glint at the
+   upper left, a shade at the lower right and a darker rim. */
+.theme-light .account-status {
+  background: linear-gradient(180deg, #d97706, #b45309);
+  color: #fff;
+  box-shadow: 0 0 0 1.5px #92400e, inset 1px 1px 0 rgba(255, 255, 255, .45), inset -1px -1px 0 rgba(0, 0, 0, .18);
+}
+.theme-light .account-status.status-approved {
+  background: linear-gradient(180deg, #059669, #047857);
+  color: #fff;
+  box-shadow: 0 0 0 1.5px #065f46, inset 1px 1px 0 rgba(255, 255, 255, .45), inset -1px -1px 0 rgba(0, 0, 0, .18);
+}
+.theme-light .account-status.status-rejected {
+  background: linear-gradient(180deg, #dc2626, #b91c1c);
+  color: #fff;
+  box-shadow: 0 0 0 1.5px #991b1b, inset 1px 1px 0 rgba(255, 255, 255, .45), inset -1px -1px 0 rgba(0, 0, 0, .18);
+}
+.theme-light .account-status.status-hidden {
+  background: linear-gradient(180deg, #6b7280, #4b5563);
+  color: #fff;
+  box-shadow: 0 0 0 1.5px #374151, inset 1px 1px 0 rgba(255, 255, 255, .45), inset -1px -1px 0 rgba(0, 0, 0, .18);
+}
