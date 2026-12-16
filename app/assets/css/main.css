@@ -5168,3 +5168,27 @@ html.theme-light .admin-queue .admin-edit .account-server-tools .account-link {
   color: #5b21c4;
 }
 html.theme-light .admin-queue .admin-edit .account-server-tools .account-link:hover { text-decoration: none; --plate: #f3f4f8; }
+
+/* Moderation, the moderators (16 Dec 2026): who, then Remove at the end of
+   the same line, the who wrapping on its own when long. In the light theme
+   each moderator is a white card with a grey frame and a person sign. */
+.admin-moderator-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.admin-moderators .account-postback-log li { flex-wrap: nowrap; align-items: center; }
+.theme-light .admin-moderators .account-postback-log { gap: 8px; }
+.theme-light .admin-moderators .account-postback-log > li {
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid #e1e3ec;
+  border-radius: 10px;
+  background: #fff;
+}
+.theme-light .admin-moderators .account-postback-log > li::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: #5b21c4;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.theme-light .admin-moderators .admin-moderator-remove { padding: 0; }
