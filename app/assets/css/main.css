@@ -4777,3 +4777,17 @@ a.account-address:hover { text-decoration: underline; }
   -webkit-background-clip: text, border-box;
   background-clip: text, border-box;
 }
+
+/* Light theme, places 4 and on (16 Dec 2026, owner's choice 2): the same
+   ring, thicker and in a darker ink, so it reads in sunlight; the medals
+   stay the stars. */
+.theme-light .rank:not(.rank-1, .rank-2, .rank-3) {
+  --ring-a: rgba(22, 24, 43, .6);
+  --ring-b: rgba(22, 24, 43, .22);
+  --ring-c: rgba(22, 24, 43, .38);
+  --ring-spark: #16182b;
+}
+.theme-light .rank:not(.rank-1, .rank-2, .rank-3)::before {
+  --ring-in: calc(100% - 1.8px);
+  --ring-out: calc(100% - .2px);
+}
