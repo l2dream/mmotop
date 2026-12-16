@@ -2066,16 +2066,35 @@ html[data-carousel~="all"] .panel-all .panel-carousel { display: block; }
   color: #fff;
 }
 [dir="rtl"] .carousel-toggle.pressed .carousel-toggle-knob { translate: -20px 0; }
-/* On white the arcs go deeper and the spark is the darkest point. */
+/* On white: a grey plate with the ink arc and a white knob; on, the track
+   fills with the panel's colour and the knob stays white, as a phone's
+   switch. Owner's choice 2, 2026-12-16. */
 .theme-light .carousel-toggle {
   --arc: var(--panel-glow, #7c3aed);
-  --arc-a: color-mix(in srgb, var(--arc) 80%, #000);
-  --arc-spark: color-mix(in srgb, var(--arc) 55%, #000);
+  --toggle-rim: color-mix(in srgb, var(--arc) 50%, #000);
+  background: var(--plate, #e9ebf2);
 }
-.theme-light .carousel-toggle-knob { color: color-mix(in srgb, var(--arc) 65%, #000); }
-.theme-light .carousel-toggle:hover .carousel-toggle-knob { color: color-mix(in srgb, var(--arc) 40%, #000); }
-.theme-light .carousel-toggle.pressed { background: linear-gradient(145deg, color-mix(in srgb, var(--arc) 28%, transparent), color-mix(in srgb, var(--arc) 10%, transparent)); }
-.theme-light .carousel-toggle.pressed .carousel-toggle-knob { background: color-mix(in srgb, var(--arc) 30%, transparent); color: color-mix(in srgb, var(--arc) 50%, #000); }
+.theme-light .carousel-toggle:hover { --plate: #dfe2eb; }
+.theme-light .carousel-toggle::before {
+  background: conic-gradient(from 200deg, rgba(22, 24, 43, .2) 0deg, rgba(22, 24, 43, .55) 70deg, #16182b 110deg, rgba(22, 24, 43, .55) 150deg, rgba(22, 24, 43, .3) 205deg, rgba(22, 24, 43, .2) 290deg, rgba(22, 24, 43, .2) 360deg);
+}
+.theme-light .carousel-toggle-knob,
+.theme-light .carousel-toggle:hover .carousel-toggle-knob {
+  background: #fff;
+  color: #16182b;
+  box-shadow: 0 0 0 1px rgba(22, 24, 43, .35), 0 1px 3px rgba(22, 24, 43, .35);
+}
+.theme-light .carousel-toggle-knob::before { display: none; }
+.theme-light .carousel-toggle.pressed {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--arc) 88%, #000), color-mix(in srgb, var(--arc) 62%, #000));
+  box-shadow: 0 0 0 1.5px var(--toggle-rim), inset 0 1px 2px rgba(0, 0, 0, .25);
+}
+.theme-light .carousel-toggle.pressed::before { display: none; }
+.theme-light .carousel-toggle.pressed .carousel-toggle-knob {
+  background: #fff;
+  color: var(--toggle-rim);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .4);
+}
 
 /* With a mouse the arrows get gutters of their own beside the strip, so a
    card never slides under one and loses its first letters. */
