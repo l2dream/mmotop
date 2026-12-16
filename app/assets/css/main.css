@@ -4977,3 +4977,20 @@ html.theme-light .account-button.account-oauth.is-discord {
   box-shadow: 0 0 0 1.5px #3c45a5, inset 1px 1px 0 rgba(255, 255, 255, .45), inset -1px -1px 0 rgba(0, 0, 0, .18);
 }
 html.theme-light .account-button.account-oauth.is-discord:hover { background: linear-gradient(180deg, #4f5bea, #3f49b5); }
+
+/* Light theme, cabinet (16 Dec 2026): − and + in the rate field are solid
+   violet discs with a white glint, like the main buttons. */
+.theme-light .account-rate-pm button {
+  --arc-a: rgba(255, 255, 255, .85);
+  --arc-dim: rgba(76, 29, 149, .6);
+  --arc-low: rgba(76, 29, 149, .7);
+  --arc-spark: #fff;
+  --arc-tail: rgba(76, 29, 149, .6);
+  --arc-frame: 1.5px;
+  background: linear-gradient(180deg, #9048ff, #7c3aed);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(124, 58, 237, .35);
+}
+.theme-light .account-rate-pm button:active,
+.theme-light .account-rate-pm button.is-lit { background: linear-gradient(180deg, #7c3aed, #5b21b6); color: #fff; }
+@media (hover: hover) { .theme-light .account-rate-pm button:hover { background: linear-gradient(180deg, #8338f5, #6d28d9); color: #fff; } }
