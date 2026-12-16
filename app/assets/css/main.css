@@ -4942,3 +4942,14 @@ html.theme-light[dir="rtl"] .account-who > .account-link::before { transform: sc
   border: 1px solid #9fd0ef;
   background: linear-gradient(180deg, #eef7fd, #e3f1fb);
 }
+
+/* Light theme, cabinet (16 Dec 2026): the folding Account block is a white
+   card with a thin grey frame, like the server cards; open, its contents
+   stay inside the frame. */
+.theme-light .account-settings {
+  padding: 12px 14px;
+  border: 1px solid #e1e3ec;
+  border-radius: 12px;
+  background: #fff;
+}
+.theme-light .account-settings > summary { font-size: 14px; color: #16182b; }
