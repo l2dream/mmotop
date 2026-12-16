@@ -5308,3 +5308,33 @@ html.theme-light[dir="rtl"] .admin-votes-list li { box-shadow: inset -4px 0 0 #d
 .theme-light .admin-votes-range { color: #16182b; }
 .theme-light .admin-votes-meta { color: #5b5f78; }
 .theme-light .admin-votes-meta b { color: #b91c1c; }
+
+/* Light theme, moderation votes (16 Dec 2026): Restore is a grey plate with
+   an ink arc and an undo arrow. When the card is too narrow for it beside the
+   text, it moves under the text rather than splitting the time span. */
+.theme-light .admin-votes-list li { flex-wrap: wrap; gap: 8px 12px; }
+.theme-light .admin-votes-done { flex: 1 1 auto; }
+.theme-light .admin-votes-range { white-space: nowrap; }
+.theme-light .admin-votes-list .account-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--plate, #e9ebf2), var(--plate, #e9ebf2)) padding-box,
+    conic-gradient(from 200deg, rgba(22, 24, 43, .2) 0deg, rgba(22, 24, 43, .55) 70deg, #16182b 110deg, rgba(22, 24, 43, .55) 150deg, rgba(22, 24, 43, .3) 205deg, rgba(22, 24, 43, .2) 290deg, rgba(22, 24, 43, .2) 360deg) border-box;
+  color: #5b21c4;
+}
+.theme-light .admin-votes-list .account-link:hover { text-decoration: none; --plate: #dfe2eb; }
+.theme-light .admin-votes-list .account-link::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5'/%3E%3Cpath d='M4 9h10a6 6 0 0 1 0 12h-3'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5'/%3E%3Cpath d='M4 9h10a6 6 0 0 1 0 12h-3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+html.theme-light[dir="rtl"] .admin-votes-list .account-link::before { transform: scaleX(-1); }
