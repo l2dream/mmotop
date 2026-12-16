@@ -4819,3 +4819,24 @@ a.account-address:hover { text-decoration: underline; }
   box-shadow: 0 0 0 1.5px hsl(var(--vh, 265) 60% 28%);
 }
 .theme-light .game-logo:not(.has-logo)::before { --v-frame: 1.5px; --v-tail: rgba(0, 0, 0, .28); }
+
+/* Light theme, status badges (16 Dec 2026, owner's choice 4): solid, in the
+   same deep tone as the version badges — burnt orange for Already started,
+   deep blue for Coming soon — white letters, the arc of light inside and a
+   darker rim. */
+.theme-light .server-status:is(.is-started, .is-soon) {
+  color: #fff;
+  --arc-a: rgba(255, 255, 255, .85);
+  --arc-dim: rgba(0, 0, 0, .28);
+  --arc-low: rgba(0, 0, 0, .32);
+  --arc-spark: #fff;
+  --arc-tail: rgba(0, 0, 0, .28);
+}
+.theme-light .server-status.is-started {
+  background: linear-gradient(180deg, #d97706, #b45309);
+  box-shadow: 0 0 0 1.5px #92400e;
+}
+.theme-light .server-status.is-soon {
+  background: linear-gradient(180deg, #0284c7, #0369a1);
+  box-shadow: 0 0 0 1.5px #075985;
+}
