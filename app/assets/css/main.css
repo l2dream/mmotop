@@ -5192,3 +5192,17 @@ html.theme-light .admin-queue .admin-edit .account-server-tools .account-link:ho
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .theme-light .admin-moderators .admin-moderator-remove { padding: 0; }
+
+/* Light theme, moderators (16 Dec 2026): Remove is a grey plate with an ink
+   arc and red letters, like Reject and Hide on the cards. */
+html.theme-light .admin-moderators .admin-moderator-remove {
+  flex: none;
+  padding: 6px 14px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--plate, #e9ebf2), var(--plate, #e9ebf2)) padding-box,
+    conic-gradient(from 200deg, rgba(22, 24, 43, .2) 0deg, rgba(22, 24, 43, .55) 70deg, #16182b 110deg, rgba(22, 24, 43, .55) 150deg, rgba(22, 24, 43, .3) 205deg, rgba(22, 24, 43, .2) 290deg, rgba(22, 24, 43, .2) 360deg) border-box;
+  color: #b91c1c;
+}
+html.theme-light .admin-moderators .admin-moderator-remove:hover { text-decoration: none; --plate: #dfe2eb; }
