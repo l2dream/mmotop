@@ -15,6 +15,12 @@ interface Hour { hour: string, votes: number, annulled: number, nets: number }
 interface Suspect { server_id: string, name: string, checks: number, reasons: Record<string, number> }
 interface Annulment { id: number, from_at: string, to_at: string, votes: number, reason: string | null, created_at: string, by_name: string | null }
 
+/** "14 проверок", "2 проверки", "1 проверка". */
+function checksLabel(n: number) {
+  const t = n % 10, h = n % 100
+  const word = t === 1 && h !== 11 ? 'проверка' : t >= 2 && t <= 4 && (h < 12 || h > 14) ? 'проверки' : 'проверок'
+  return `${n} ${word}`
+}
 const REASON: Record<string, string> = {
   datacenter: 'дата-центр / VPN',
   subnet: 'одна подсеть',
@@ -121,8 +127,9 @@ async function restore(a: Annulment) {
       <ul>
         <li v-for="s in suspects" :key="s.server_id">
           <button type="button" class="account-link" @click="serverId = s.server_id">{{ s.name }}</button>
-          <span class="account-note">
-            — {{ s.checks }} ({{ Object.entries(s.reasons).map(([k, n]) => `${REASON[k] ?? k}: ${n}`).join(', ') }})
+          <span class="admin-votes-count">{{ checksLabel(s.checks) }}</span>
+          <span class="admin-votes-reasons">
+            <span v-for="[k, n] in Object.entries(s.reasons)" :key="k" class="admin-votes-chip">{{ REASON[k] ?? k }}: {{ n }}</span>
           </span>
         </li>
       </ul>
