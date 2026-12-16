@@ -4676,12 +4676,22 @@ a.account-address:hover { text-decoration: underline; }
    with the ink arc of the fields; what is chosen (the current tab, the
    current bottom-bar item, Log in, Switch language) is the solid violet of
    the main buttons with a white glint; the language button a grey plate. */
-.theme-light :is(.category-bar, .bottom-nav, .lang-hint) {
+.theme-light .lang-hint {
   border: 1px solid transparent;
   background:
     linear-gradient(#fff, #fff) padding-box,
     conic-gradient(from 200deg, rgba(22, 24, 43, .2) 0deg, rgba(22, 24, 43, .55) 70deg, #16182b 96deg, #16182b 124deg, rgba(22, 24, 43, .55) 150deg, rgba(22, 24, 43, .35) 205deg, rgba(22, 24, 43, .2) 290deg, rgba(22, 24, 43, .2) 360deg) border-box;
 }
+/* The game bar and the bottom bar: framed like Log in — a violet arc with a
+   deep-violet spark, and a violet glow behind it fading into white (owner,
+   16 Dec 2026). */
+.theme-light :is(.category-bar, .bottom-nav) {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(145deg, #ece2ff, #fff 45%, #faf7ff) padding-box,
+    conic-gradient(from 200deg, rgba(124, 58, 237, .35) 0deg, #8b5cf6 70deg, #4c1d95 96deg, #4c1d95 124deg, #8b5cf6 150deg, rgba(124, 58, 237, .6) 205deg, rgba(124, 58, 237, .35) 290deg, rgba(124, 58, 237, .35) 360deg) border-box;
+}
+.theme-light .bottom-nav { box-shadow: 0 8px 28px rgba(76, 29, 149, .18); }
 .theme-light .category-bar { box-shadow: 0 2px 8px rgba(20, 22, 40, .07); }
 .theme-light .lang-hint { color: #363a52; }
 .theme-light .lang-hint::before { display: none; }
