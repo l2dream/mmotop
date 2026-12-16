@@ -47,9 +47,11 @@ async function set(address: string, on: boolean) {
     <p class="account-note">Модераторы видят этот же блок модерации: одобряют и отклоняют серверы, добавляют игры и версии, назначают других модераторов.</p>
     <ul class="account-postback-log">
       <li v-for="r in rows" :key="r.id">
-        <bdi class="account-strong">{{ r.email }}</bdi>
-        <span v-if="r.id === me" class="account-note">(вы)</span>
-        <span v-if="r.telegram" class="account-note">Telegram</span>
+        <span class="admin-moderator-who">
+          <bdi class="account-strong">{{ r.email }}</bdi>
+          <span v-if="r.id === me" class="account-note">(вы)</span>
+          <span v-if="r.telegram" class="account-note">Telegram</span>
+        </span>
         <button v-if="r.id !== me" type="button" class="account-link account-danger admin-moderator-remove" :disabled="busy" @click="set(r.email, false)">Снять</button>
       </li>
     </ul>
