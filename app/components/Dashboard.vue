@@ -1622,14 +1622,7 @@ function clearSearch() {
           :class="{ active: filterOpen || activeFilterCount > 0 }"
           @click="toggleFilterFrom($event)"
         >
-          <svg class="filter-icon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-            <line x1="3" y1="5" x2="17" y2="5" />
-            <circle cx="7" cy="5" r="1.6" fill="currentColor" stroke="none" />
-            <line x1="3" y1="10" x2="17" y2="10" />
-            <circle cx="13" cy="10" r="1.6" fill="currentColor" stroke="none" />
-            <line x1="3" y1="15" x2="17" y2="15" />
-            <circle cx="9" cy="15" r="1.6" fill="currentColor" stroke="none" />
-          </svg>
+          <svg class="filter-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M6.5 12h11M10 18h4" /></svg>
           <!-- The count is in the button's name above; the badge is for eyes. -->
           <span v-if="activeFilterCount > 0" class="filter-badge" aria-hidden="true">{{ activeFilterCount }}</span>
         </button>
@@ -1936,7 +1929,7 @@ function clearSearch() {
         :aria-expanded="filterOpen"
         @click="filterFromNavToggle"
       >
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M6.5 12h11M10 18h4" /></svg>
         <span class="bottom-nav-label" aria-hidden="true">{{ $t('filter.open') }}</span>
         <span v-if="activeFilterCount > 0" class="bottom-nav-badge" aria-hidden="true">{{ activeFilterCount }}</span>
       </button>
