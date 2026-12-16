@@ -552,8 +552,8 @@ const ACTIONS: { status: Status, label: string }[] = [
             <button type="button" class="account-link account-danger" :disabled="busyId === s.id" @click="decideLogo(s, false)">Отклонить логотип</button>
           </div>
         </div>
-        <p v-if="about(s)" class="admin-description admin-about">{{ about(s) }}</p>
-        <p v-if="s.description" class="admin-description">{{ s.description }}</p>
+        <p v-if="about(s)" class="admin-description admin-about"><span class="admin-label">Текст сайта (по умолчанию)</span>{{ about(s) }}</p>
+        <p v-if="s.description" class="admin-description admin-own"><span class="admin-label">Описание владельца</span>{{ s.description }}</p>
         <!-- The reward notifications, opened on demand. -->
         <div v-if="openLog === s.id" class="admin-description admin-log">
           <p v-if="logLoading" class="account-note" role="status">Загрузка…</p>
