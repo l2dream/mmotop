@@ -3574,8 +3574,9 @@ a.account-address:hover { text-decoration: underline; }
 .theme-light .login-button:hover { border-color: transparent; }
 .theme-light .filter-popup,
 .theme-light .more-dropdown {
-  border-color: rgba(255, 255, 255, .95);
-  background: linear-gradient(180deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .84));
+  /* Solid: a translucent popup let the rows show through it. */
+  border-color: #e4e5ee;
+  background: #fff;
   box-shadow: inset 0 1px 0 #fff, 0 18px 50px rgba(31, 41, 102, .16);
 }
 @media (min-resolution: 2dppx) {
@@ -3790,29 +3791,48 @@ a.account-address:hover { text-decoration: underline; }
 }
 .theme-light .section-back-arrow { background: linear-gradient(145deg, rgba(124, 58, 237, .14), transparent 70%); color: #5b21c4; }
 .theme-light .section-back { border-color: transparent; }
-/* Light theme, step 4 (16 Dec 2026): buttons are fills, not arcs. Quiet ones
-   are soft grey plates; the main ones are the solid violet the site started
-   with (#9048ff → #7c3aed). Apply is grey until a filter changes. */
-.theme-light :is(.filter-chip, .section-back, .server-visit, .account-button:not(.account-oauth, .account-button-quiet), .filter-apply, .not-found-home)::before { display: none; }
+/* Light theme, steps 4–5 (16 Dec 2026): buttons are fills framed by an arc
+   of light, strong enough to read in bright sunlight. Quiet ones are grey
+   plates with an ink arc; the main ones are the solid violet the site
+   started with (#9048ff → #7c3aed) with a white glint fading to deep violet.
+   Apply is grey until a filter changes. */
 .theme-light :is(.filter-chip:not(.active), .section-back, .filter-apply:not(.is-ready)) {
+  --arc-a: rgba(22, 24, 43, .55);
+  --arc-dim: rgba(22, 24, 43, .2);
+  --arc-low: rgba(22, 24, 43, .35);
+  --arc-spark: #16182b;
+  --arc-tail: rgba(22, 24, 43, .2);
   border-color: transparent;
-  background: #eef0f5;
+  background: #e9ebf2;
   box-shadow: none;
 }
 .theme-light .filter-chip:not(.active):hover,
-.theme-light .section-back:hover { background: #e4e6ee; }
+.theme-light .section-back:hover { background: #dfe2eb; }
 .theme-light .filter-apply:not(.is-ready) { color: #5b21c4; }
 .theme-light :is(.server-visit, .account-button:not(.account-oauth, .account-button-quiet), .filter-apply.is-ready, .not-found-home, .filter-chip.active) {
+  --arc-a: rgba(255, 255, 255, .85);
+  --arc-dim: rgba(76, 29, 149, .6);
+  --arc-low: rgba(76, 29, 149, .7);
+  --arc-spark: #fff;
+  --arc-tail: rgba(76, 29, 149, .6);
   border-color: transparent;
   background: linear-gradient(180deg, #9048ff, #7c3aed);
   color: #fff;
-  box-shadow: 0 6px 20px rgba(124, 58, 237, .35), inset 0 1px 0 rgba(255, 255, 255, .15);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, .35);
 }
-.theme-light .filter-chip.active { box-shadow: 0 3px 10px rgba(124, 58, 237, .3), inset 0 1px 0 rgba(255, 255, 255, .15); }
+.theme-light .filter-chip.active { box-shadow: 0 3px 10px rgba(124, 58, 237, .3); }
 .theme-light :is(.server-visit, .account-button:not(.account-oauth, .account-button-quiet), .filter-apply.is-ready, .not-found-home, .filter-chip.active):hover {
   background: linear-gradient(180deg, #8338f5, #6d28d9);
   color: #fff;
 }
+/* Fields: white, with the same ink arc as the quiet buttons. */
+.theme-light .search-box {
+  --arc-a: rgba(22, 24, 43, .55);
+  --arc-dim: rgba(22, 24, 43, .2);
+  --arc-low: rgba(22, 24, 43, .35);
+  --arc-spark: #16182b;
+}
+.theme-light .search-box input { background: #fff; }
 .theme-light .server-status.is-started { --status: #d97706; color: #854d0e; }
 .theme-light .server-status.is-soon { --status: #0284c7; color: #0369a1; }
 .theme-light .server-status.is-started,
@@ -3824,17 +3844,17 @@ a.account-address:hover { text-decoration: underline; }
 }
 .theme-light :is(.filter-select, .filter-custom-input, .account-field input:not([type="checkbox"]), .account-field :is(select, .pick-select), .account-field textarea) {
   --field-fill: #ffffff;
-  --field-arc: conic-gradient(from 200deg, rgba(22, 24, 43, .14) 0deg, rgba(22, 24, 43, .42) 70deg, rgba(22, 24, 43, .62) 96deg, rgba(22, 24, 43, .62) 124deg, rgba(22, 24, 43, .42) 150deg, rgba(22, 24, 43, .26) 205deg, rgba(22, 24, 43, .14) 290deg, rgba(22, 24, 43, .14) 360deg);
+  --field-arc: conic-gradient(from 200deg, rgba(22, 24, 43, .2) 0deg, rgba(22, 24, 43, .55) 70deg, #16182b 96deg, #16182b 124deg, rgba(22, 24, 43, .55) 150deg, rgba(22, 24, 43, .35) 205deg, rgba(22, 24, 43, .2) 290deg, rgba(22, 24, 43, .2) 360deg);
   border-color: transparent;
   box-shadow: 0 4px 14px rgba(31, 41, 102, .07);
 }
 .theme-light :is(.account-field input:not([type="checkbox"]), .account-field textarea, .filter-custom-input) {
-  background: linear-gradient(145deg, #fff, #f8f8fd 70%) padding-box, var(--field-arc) border-box;
+  background: linear-gradient(#fff, #fff) padding-box, var(--field-arc) border-box;
 }
 .theme-light :is(.filter-select, .account-field :is(select, .pick-select)) {
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a4e66' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 12px padding-box,
-    linear-gradient(145deg, #fff, #f8f8fd 70%) padding-box,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f3348' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 12px padding-box,
+    linear-gradient(#fff, #fff) padding-box,
     var(--field-arc) border-box;
 }
 .theme-light .account-check input {
