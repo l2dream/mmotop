@@ -833,7 +833,10 @@ a.login-button { text-decoration: none; }
 
 .category-bar {
   max-width: 1480px;
-  height: 48px;
+  /* Matryoshka, as the bottom bar: 12px corners, the chosen tab (42px high,
+     9px corners) 3px inside the border on every side (16 Dec 2026: it was
+     2px above and below, 5px at the sides). */
+  height: 50px;
   margin: 0 auto 21px;
   border-radius: 12px;
   background: linear-gradient(90deg, rgba(22, 25, 52, .82), rgba(15, 19, 42, .76));
@@ -853,7 +856,7 @@ a.login-button { text-decoration: none; }
   display: flex;
   align-items: center;
   gap: 3px;
-  padding: 0 5px;
+  padding: 0 3px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -941,6 +944,7 @@ a.login-button { text-decoration: none; }
   position: relative;
   margin-inline-start: auto;
   flex: 0 0 auto;
+  padding-inline-end: 3px;
 }
 
 .category.more { display: flex; align-items: center; }
@@ -4791,3 +4795,6 @@ a.account-address:hover { text-decoration: underline; }
   --ring-in: calc(100% - 1.8px);
   --ring-out: calc(100% - .2px);
 }
+/* The game strip scrolls, so it clips: the tab's glow was cut off square at
+   the strip's lower edge. The chosen tab keeps its rim, without the glow. */
+.theme-light .category.active { box-shadow: 0 0 0 1.5px #8442f6; }
