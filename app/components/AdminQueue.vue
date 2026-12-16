@@ -574,7 +574,7 @@ const ACTIONS: { status: Status, label: string }[] = [
             :key="a.status"
             type="button"
             class="account-link"
-            :class="{ 'account-danger': a.status !== 'approved' }"
+            :class="{ 'account-danger': a.status !== 'approved', 'is-approve': a.status === 'approved' }"
             :disabled="busyId === s.id"
             @click="decide(s, a.status)"
           >
