@@ -5042,3 +5042,26 @@ html.theme-light .account-settings > .account-field > .account-link.account-dang
   color: #b91c1c;
 }
 html.theme-light .account-settings > .account-field > .account-link.account-danger:hover { text-decoration: none; --plate: #dfe2eb; }
+
+/* Light theme, moderation (16 Dec 2026): the actions under a queued server
+   are grey plates with an ink arc (Reject and Hide in red letters); Approve
+   is solid green, the colour of "Published", which it leads to. */
+html.theme-light .admin-queue .account-server > .account-server-tools { gap: 10px; }
+html.theme-light .admin-queue .account-server > .account-server-tools > .account-link {
+  padding: 7px 16px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--plate, #e9ebf2), var(--plate, #e9ebf2)) padding-box,
+    conic-gradient(from 200deg, rgba(22, 24, 43, .2) 0deg, rgba(22, 24, 43, .55) 70deg, #16182b 110deg, rgba(22, 24, 43, .55) 150deg, rgba(22, 24, 43, .3) 205deg, rgba(22, 24, 43, .2) 290deg, rgba(22, 24, 43, .2) 360deg) border-box;
+  color: #5b21c4;
+}
+html.theme-light .admin-queue .account-server > .account-server-tools > .account-link:hover { text-decoration: none; --plate: #dfe2eb; }
+html.theme-light .admin-queue .account-server > .account-server-tools > .account-danger { color: #b91c1c; }
+html.theme-light .admin-queue .account-server > .account-server-tools > .account-link.is-approve {
+  border-color: transparent;
+  background: linear-gradient(180deg, #059669, #047857);
+  color: #fff;
+  box-shadow: 0 0 0 1.5px #065f46, 0 3px 10px rgba(5, 150, 105, .35);
+}
+html.theme-light .admin-queue .account-server > .account-server-tools > .account-link.is-approve:hover { background: linear-gradient(180deg, #047857, #065f46); }
