@@ -4748,3 +4748,10 @@ a.account-address:hover { text-decoration: underline; }
   color: #fff;
   box-shadow: 0 3px 10px rgba(124, 58, 237, .3);
 }
+/* The chosen tab and bottom-bar item: a violet rim round the arc, as on
+   Log in — there the button's own violet shows outside the white glint and
+   sets it off; on the white bar the glint ran into the white (owner, 16 Dec
+   2026). Drawn as a shadow, so the size does not change. */
+.theme-light :is(.category.active, .bottom-nav-item.on, .bottom-nav-item.is-lit) {
+  box-shadow: 0 0 0 1.5px #8442f6, 0 3px 10px rgba(124, 58, 237, .3);
+}
