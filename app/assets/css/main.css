@@ -4865,3 +4865,19 @@ a.account-address:hover { text-decoration: underline; }
   color: #fff;
   box-shadow: 0 0 0 1.5px #374151, inset 1px 1px 0 rgba(255, 255, 255, .45), inset -1px -1px 0 rgba(0, 0, 0, .18);
 }
+
+/* Light theme, the cabinet's server card (16 Dec 2026, owner's choice 4):
+   white with a thin grey frame and a stripe down the left in the status's
+   colour — orange under review, green published, red rejected, grey hidden. */
+.theme-light .account-server {
+  background: #fff;
+  border-color: #e1e3ec;
+  box-shadow: inset 4px 0 0 #d97706;
+}
+.theme-light .account-server:has(.status-approved) { box-shadow: inset 4px 0 0 #059669; }
+.theme-light .account-server:has(.status-rejected) { box-shadow: inset 4px 0 0 #dc2626; }
+.theme-light .account-server:has(.status-hidden) { box-shadow: inset 4px 0 0 #6b7280; }
+html.theme-light[dir="rtl"] .account-server { box-shadow: inset -4px 0 0 #d97706; }
+html.theme-light[dir="rtl"] .account-server:has(.status-approved) { box-shadow: inset -4px 0 0 #059669; }
+html.theme-light[dir="rtl"] .account-server:has(.status-rejected) { box-shadow: inset -4px 0 0 #dc2626; }
+html.theme-light[dir="rtl"] .account-server:has(.status-hidden) { box-shadow: inset -4px 0 0 #6b7280; }
