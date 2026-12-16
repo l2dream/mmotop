@@ -172,6 +172,11 @@ async function restore(a: Annulment) {
         <p class="server-stats-tip" aria-hidden="true">
           {{ hovered !== null && hours[hovered] ? hourLine(hours[hovered]!) : `${fmt(hours[0]!.hour)} — ${fmt(hours[hours.length - 1]!.hour)}` }}
         </p>
+        <!-- What the two colours are. -->
+        <p class="admin-votes-legend">
+          <span><i class="is-votes" />Голоса</span>
+          <span><i class="is-annulled" />Аннулировано</span>
+        </p>
       </div>
 
       <div class="admin-votes-annul">
