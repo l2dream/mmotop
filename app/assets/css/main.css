@@ -5497,3 +5497,25 @@ html.theme-light[dir="rtl"] .admin-votes-list li { box-shadow: inset -4px 0 0 #d
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5'/%3E%3Cpath d='M4 9h10a6 6 0 0 1 0 12h-3'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 html.theme-light[dir="rtl"] .admin-votes-list .account-link::before { transform: scaleX(-1); }
+
+/* Light theme (17 Dec 2026): the round arrows the first pass missed — the
+   way back and back to top — take the look the owner chose for the panel
+   arrows (choice 4): a solid violet disc with a darker rim and a white
+   arrow, instead of a pale ring. */
+html.theme-light .section-back-arrow,
+html.theme-light .scroll-top,
+html.theme-light .scroll-top:hover {
+  --disc-top: color-mix(in srgb, #7c3aed 88%, #000);
+  --disc-bottom: color-mix(in srgb, #7c3aed 62%, #000);
+  background: linear-gradient(180deg, var(--disc-top), var(--disc-bottom));
+  color: #fff;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, #7c3aed 50%, #000), inset 1px 1px 0 rgba(255, 255, 255, .4), 0 1px 3px rgba(22, 24, 43, .3);
+}
+html.theme-light .scroll-top { box-shadow: 0 0 0 1.5px color-mix(in srgb, #7c3aed 50%, #000), inset 1px 1px 0 rgba(255, 255, 255, .4), 0 8px 22px rgba(31, 41, 102, .25); }
+html.theme-light :is(.section-back-arrow, .scroll-top)::before { display: none; }
+html.theme-light .section-back:hover .section-back-arrow,
+html.theme-light .scroll-top:hover {
+  --disc-top: color-mix(in srgb, #7c3aed 75%, #000);
+  --disc-bottom: color-mix(in srgb, #7c3aed 52%, #000);
+  color: #fff;
+}
