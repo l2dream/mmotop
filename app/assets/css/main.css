@@ -1083,6 +1083,10 @@ html { overflow-anchor: none; }
 .legal-body h2 { margin: 0 0 6px; font-size: 16px; }
 .legal-body p { margin: 0 0 8px; color: #c9cce0; }
 .theme-light .legal-body p { color: #3a3e58; }
+/* On white each section's heading has a violet bar on its leading side,
+   so the eye finds where a section starts in the long text. Owner's
+   choice 3, 2026-12-17. */
+.theme-light .legal-body h2 { padding-inline-start: 10px; border-inline-start: 3px solid #7c3aed; line-height: 1.3; }
 .theme-light .footer-popular a { text-decoration-color: rgba(70, 74, 96, .35); }
 .theme-light .footer-popular a:hover { color: #16182b; }
 /* On white the footer is parted from the panels by a thin line above it,
