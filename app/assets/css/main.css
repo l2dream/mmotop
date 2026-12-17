@@ -3471,7 +3471,16 @@ a.account-address:hover { text-decoration: underline; }
   background: #fff;
   box-shadow: 0 14px 38px rgba(31, 41, 102, .1);
 }
-.theme-light .not-found-code { color: #7c3aed; }
+/* On white the code is larger, filled with a violet that deepens downward.
+   Owner's choice 2, 2026-12-17. */
+.theme-light .not-found-code {
+  font-size: 72px;
+  color: #7c3aed;
+  background: linear-gradient(180deg, #9048ff, #4c1d95);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 .theme-light .not-found-text { color: #464a60; }
 
 /* Each server's row is a card of its own: frosted glass a little apart from
