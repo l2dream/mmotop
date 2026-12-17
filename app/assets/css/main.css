@@ -6011,3 +6011,10 @@ html.theme-light .account-reward-how {
     radial-gradient(65% 45% at 35% 98%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
     linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
 }
+/* The code block in How it works is white with a thin line, crisp on the
+   glow tray. */
+html.theme-light .account-reward-how pre {
+  background: #fff;
+  border: 1px solid #e1e3ec;
+  box-shadow: 0 2px 8px rgba(31, 41, 102, .06);
+}
