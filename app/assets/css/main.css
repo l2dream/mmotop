@@ -5900,3 +5900,28 @@ html.theme-light .admin-queue .admin-log .account-postback-log > li {
   border: .5px solid color-mix(in srgb, var(--panel-glow) 45%, transparent);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 4px 14px rgba(31, 41, 102, .08);
 }
+
+/* Light theme, cabinet reward settings (17 Dec 2026): Latest notifications
+   lie on the same glow tray, heading above it, each notification a pane of
+   the same glass, as the reward log in moderation. */
+html.theme-light .account-reward:not(.account-settings) .account-field > .account-postback-log {
+  gap: 8px;
+  margin-inline: -10px;
+  padding: 10px;
+  border-radius: 16px;
+  background:
+    radial-gradient(60% 45% at 10% 8%, color-mix(in srgb, var(--panel-glow) 36%, transparent), transparent 70%),
+    radial-gradient(55% 40% at 95% 45%, rgba(167, 139, 250, .28), transparent 70%),
+    radial-gradient(65% 45% at 35% 98%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
+    linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
+}
+html.theme-light .account-reward:not(.account-settings) .account-field > .account-postback-log > li {
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .8) 0%, color-mix(in srgb, var(--panel-glow) 14%, rgba(255, 255, 255, .42)) 40%, rgba(255, 255, 255, .72) 75%, rgba(124, 58, 237, .1) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border: .5px solid color-mix(in srgb, var(--panel-glow) 45%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 4px 14px rgba(31, 41, 102, .08);
+}
