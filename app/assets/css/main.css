@@ -5632,6 +5632,9 @@ html.theme-light .panel-body:has(.game-row) {
     radial-gradient(65% 45% at 30% 95%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
     linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
 }
+/* The first row's top margin used to fall through the body, leaving an 8px
+   white band under the head (17 Dec 2026); flow-root keeps it inside. */
+html.theme-light .panel-body:has(.game-row) { display: flow-root; }
 html.theme-light .panel-body:has(.game-row) .panel-footer { background: transparent; }
 html.theme-light .game-row,
 html.theme-light .game-row:nth-of-type(even) {
