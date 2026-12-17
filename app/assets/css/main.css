@@ -5977,8 +5977,8 @@ html[dir="rtl"] :is(.admin-queue, .admin-moderators) :is(p, small, label > span,
 /* Light theme, moderation (17 Dec 2026): the form for adding a game, version,
    rate or language the site lacks lies on the same glow tray, in place of the
    yellow box; a thin amber line keeps it marked as something to do. Its
-   text turns from brown to the usual ink. The New logo box stays yellow. */
-html.theme-light .admin-queue .admin-new-game.admin-fix {
+   text turns from brown to the usual ink. The New logo box is the same. */
+html.theme-light .admin-queue .admin-new-game {
   padding: 12px;
   border: 1px solid color-mix(in srgb, #d97706 55%, transparent);
   border-radius: 16px;
@@ -5989,4 +5989,13 @@ html.theme-light .admin-queue .admin-new-game.admin-fix {
     radial-gradient(65% 25% at 35% 99%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
     linear-gradient(170deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 20%, #fff 80%, rgba(124, 58, 237, .13) 100%);
 }
-html.theme-light .admin-queue .admin-new-game.admin-fix .admin-fix-title { color: #16182b; }
+html.theme-light .admin-queue .admin-new-game .admin-fix-title { color: #16182b; }
+/* The New logo box is short, so it takes the glow of the short trays
+   (the tall-form glow would leave it almost white). */
+html.theme-light .admin-queue .admin-new-game:has(.admin-logo-pair) {
+  background:
+    radial-gradient(60% 45% at 10% 8%, color-mix(in srgb, var(--panel-glow) 36%, transparent), transparent 70%),
+    radial-gradient(55% 40% at 95% 45%, rgba(167, 139, 250, .28), transparent 70%),
+    radial-gradient(65% 45% at 35% 98%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
+    linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
+}
