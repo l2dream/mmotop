@@ -3777,7 +3777,7 @@ a.account-address:hover { text-decoration: underline; }
 .account-button:not(.account-oauth, .account-button-quiet),
 .filter-apply,
 .not-found-home {
-  background: linear-gradient(145deg, rgba(144, 72, 255, .34), rgba(144, 72, 255, .08) 75%);
+  background: linear-gradient(145deg, rgb(144, 72, 255), rgb(124, 58, 237) 75%);
   box-shadow: none;
   color: #efe4ff;
 }
@@ -3787,7 +3787,7 @@ a.account-address:hover { text-decoration: underline; }
 .filter-apply:hover,
 .not-found-home:hover,
 .not-found-home:focus-visible {
-  background: linear-gradient(145deg, rgba(144, 72, 255, .48), rgba(144, 72, 255, .14) 75%);
+  background: linear-gradient(145deg, rgb(131, 56, 245), rgb(109, 40, 217) 75%);
   color: #fff;
 }
 .server-vote,
@@ -4007,12 +4007,12 @@ a.account-address:hover { text-decoration: underline; }
   --arc-a: rgba(214, 180, 255, .95);
   --arc-dim: rgba(144, 72, 255, .45);
   --arc-low: rgba(180, 120, 255, .7);
-  background: linear-gradient(145deg, rgba(144, 72, 255, .58), rgba(124, 58, 237, .26) 80%);
+  background: linear-gradient(145deg, rgb(144, 72, 255), rgb(124, 58, 237) 80%);
   color: #fff;
   white-space: nowrap;
 }
 .server-visit:hover,
-.server-visit:focus-visible { background: linear-gradient(145deg, rgba(144, 72, 255, .72), rgba(124, 58, 237, .36) 80%); }
+.server-visit:focus-visible { background: linear-gradient(145deg, rgb(131, 56, 245), rgb(109, 40, 217) 80%); }
 .theme-light .server-visit {
   background: linear-gradient(145deg, rgba(124, 58, 237, .32), rgba(124, 58, 237, .1) 80%);
   color: #4c1d95;
@@ -4783,7 +4783,7 @@ a.account-address:hover { text-decoration: underline; }
   padding: 0 14px;
   border: 0;
   border-radius: var(--r-min, 8px);
-  background: linear-gradient(145deg, rgba(144, 72, 255, .34), rgba(144, 72, 255, .08) 75%);
+  background: linear-gradient(145deg, rgb(144, 72, 255), rgb(124, 58, 237) 75%);
   color: #efe4ff;
   font: inherit;
   font-size: 14px;
