@@ -1109,6 +1109,32 @@ html { overflow-anchor: none; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+/* The contact address at the end of the legal pages: a solid violet button
+   with an envelope, as the site's main buttons. Owner's choice 4,
+   2026-12-17. */
+.theme-light .legal-body a[href^="mailto:"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #9048ff, #7c3aed);
+  box-shadow: 0 0 0 1.5px #6d28d9, inset 1px 1px 0 rgba(255, 255, 255, .4), 0 4px 12px rgba(124, 58, 237, .35);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.theme-light .legal-body a[href^="mailto:"]:hover { background: linear-gradient(180deg, #7c3aed, #6d28d9); }
+.theme-light .legal-body a[href^="mailto:"]::before {
+  content: "";
+  flex: none;
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .theme-light .footer-popular a { text-decoration-color: rgba(70, 74, 96, .35); }
 .theme-light .footer-popular a:hover { color: #16182b; }
 /* On white the footer is parted from the panels by a thin line above it,
