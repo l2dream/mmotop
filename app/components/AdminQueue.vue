@@ -560,7 +560,7 @@ const ACTIONS: { status: Status, label: string }[] = [
           <p v-else-if="!logRows.length" class="account-note">Уведомлений о голосах не было.</p>
           <ul v-else class="account-postback-log">
             <li v-for="row in logRows" :key="row.id">
-              <span class="account-note">{{ logTime(row.sent_at) }}</span>
+              <span class="account-note"><bdi>{{ logTime(row.sent_at) }}</bdi></span>
               <bdi class="account-strong">{{ row.nickname }}</bdi>
               <span v-if="row.test" class="account-note">(проверка)</span>
               <span v-else-if="row.attempt > 1" class="account-note">(повтор {{ row.attempt - 1 }})</span>
