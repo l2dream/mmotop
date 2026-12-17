@@ -145,7 +145,7 @@ async function restore(a: Annulment) {
     <template v-if="serverId">
       <p v-if="loading && !hours.length" class="account-note" role="status">Загрузка…</p>
       <div v-else-if="hours.length" class="server-stats-chart">
-        <span class="account-note">По часам за 3 дня: {{ total }} голос. Нажмите на час, чтобы выбрать его для аннулирования.</span>
+        <span class="account-note"><bdi>По часам за 3 дня: {{ total }} голос. Нажмите на час, чтобы выбрать его для аннулирования.</bdi></span>
         <svg :viewBox="`0 0 ${W} ${H + 2}`" preserveAspectRatio="none" role="img" aria-label="Голоса по часам" @mouseleave="hovered = null">
           <line x1="0" :y1="H + 1" :x2="W" :y2="H + 1" class="server-stats-base" />
           <g v-for="(h, i) in hours" :key="h.hour" class="admin-votes-hour" @mouseenter="hovered = i" @click="pickHour(h)">
@@ -171,7 +171,7 @@ async function restore(a: Annulment) {
           </g>
         </svg>
         <p class="server-stats-tip" aria-hidden="true">
-          {{ hovered !== null && hours[hovered] ? hourLine(hours[hovered]!) : `${fmt(hours[0]!.hour)} — ${fmt(hours[hours.length - 1]!.hour)}` }}
+          <bdi>{{ hovered !== null && hours[hovered] ? hourLine(hours[hovered]!) : `${fmt(hours[0]!.hour)} — ${fmt(hours[hours.length - 1]!.hour)}` }}</bdi>
         </p>
         <!-- What the two colours are. -->
         <p class="admin-votes-legend">
