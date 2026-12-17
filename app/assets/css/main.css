@@ -5538,3 +5538,30 @@ html.theme-light .filter-button:hover {
 }
 html.theme-light .filter-button::before { display: none; }
 html.theme-light .filter-button .filter-badge { box-shadow: 0 0 0 2px #fff; }
+
+/* Light theme (17 Dec 2026): the rate chips in the filter are larger with
+   bold dark type, and the chosen one carries a tick as well as the violet,
+   so it shows without telling colours apart. Owner's choice 4. */
+html.theme-light .filter-popup .filter-chip-row { gap: 8px; }
+html.theme-light .filter-popup .filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+html.theme-light .filter-popup .filter-chip:not(.active) { color: #16182b; }
+html.theme-light .filter-popup .filter-chip.active { padding-inline-start: 10px; }
+html.theme-light .filter-popup .filter-chip.active::after {
+  content: "";
+  order: -1;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
