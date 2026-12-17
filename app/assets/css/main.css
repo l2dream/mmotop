@@ -5973,3 +5973,20 @@ html[dir="rtl"] :is(.admin-queue, .admin-moderators) :is(p, small, label > span,
   unicode-bidi: plaintext;
   text-align: right;
 }
+
+/* Light theme, moderation (17 Dec 2026): the form for adding a game, version,
+   rate or language the site lacks lies on the same glow tray, in place of the
+   yellow box; a thin amber line keeps it marked as something to do. Its
+   text turns from brown to the usual ink. The New logo box stays yellow. */
+html.theme-light .admin-queue .admin-new-game.admin-fix {
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, #d97706 55%, transparent);
+  border-radius: 16px;
+  color: #3a3e58;
+  background:
+    radial-gradient(60% 25% at 10% 3%, color-mix(in srgb, var(--panel-glow) 36%, transparent), transparent 70%),
+    radial-gradient(55% 20% at 95% 40%, rgba(167, 139, 250, .28), transparent 70%),
+    radial-gradient(65% 25% at 35% 99%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
+    linear-gradient(170deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 20%, #fff 80%, rgba(124, 58, 237, .13) 100%);
+}
+html.theme-light .admin-queue .admin-new-game.admin-fix .admin-fix-title { color: #16182b; }
