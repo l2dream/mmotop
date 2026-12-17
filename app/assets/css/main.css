@@ -5606,3 +5606,29 @@ html.theme-light[dir="rtl"] .filter-popup .filter-reset::before { transform: sca
   line-height: 1.2;
 }
 html.theme-light .filter-popup .filter-reset { min-height: 40px; box-sizing: border-box; }
+
+/* Light theme (17 Dec 2026): the server rows are frosted glass, as in the
+   dark theme. Under them the panel's body glows: three soft spots (two in the
+   panel's colour, one lilac) over a corner-to-corner wash; each row carries
+   its own diagonal sheen, a hairline edge in the panel's colour and a light
+   line along its top. Owner's choice: 14 + 15 + 16, the middle strength. */
+html.theme-light .panel-body:has(.game-row) {
+  background:
+    radial-gradient(60% 45% at 12% 8%, color-mix(in srgb, var(--panel-glow) 36%, transparent), transparent 70%),
+    radial-gradient(55% 40% at 95% 45%, rgba(167, 139, 250, .28), transparent 70%),
+    radial-gradient(65% 45% at 30% 95%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
+    linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
+}
+html.theme-light .panel-body:has(.game-row) .panel-footer { background: transparent; }
+html.theme-light .game-row,
+html.theme-light .game-row:nth-of-type(even) {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .8) 0%, color-mix(in srgb, var(--panel-glow) 14%, rgba(255, 255, 255, .42)) 40%, rgba(255, 255, 255, .72) 75%, rgba(124, 58, 237, .1) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border: .5px solid color-mix(in srgb, var(--panel-glow) 45%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 4px 14px rgba(31, 41, 102, .08);
+}
+html.theme-light .game-row:hover {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .85) 0%, color-mix(in srgb, var(--panel-glow) 26%, rgba(255, 255, 255, .5)) 40%, rgba(255, 255, 255, .75) 75%, rgba(124, 58, 237, .14) 100%);
+  border-color: color-mix(in srgb, var(--panel-glow) 70%, transparent);
+}
