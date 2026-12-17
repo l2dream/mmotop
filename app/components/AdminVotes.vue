@@ -198,12 +198,12 @@ async function restore(a: Annulment) {
       <p v-if="message" class="account-note" role="status">{{ message }}</p>
 
       <div v-if="annulments.length">
-        <p class="account-note">Аннулировано раньше:</p>
+        <p class="account-note"><bdi>Аннулировано раньше:</bdi></p>
         <ul class="admin-votes-list">
           <li v-for="a in annulments" :key="a.id">
             <span class="admin-votes-done">
-              <span class="admin-votes-range">{{ fmt(a.from_at) }} — {{ fmt(a.to_at) }}</span>
-              <span class="admin-votes-meta"><b>{{ votesLabel(a.votes) }}</b><template v-if="a.reason"> · {{ a.reason }}</template><template v-if="a.by_name"> · {{ a.by_name }}</template></span>
+              <span class="admin-votes-range"><bdi>{{ fmt(a.from_at) }} — {{ fmt(a.to_at) }}</bdi></span>
+              <span class="admin-votes-meta"><bdi><b>{{ votesLabel(a.votes) }}</b><template v-if="a.reason"> · {{ a.reason }}</template><template v-if="a.by_name"> · {{ a.by_name }}</template></bdi></span>
             </span>
             <button type="button" class="account-link" @click="restore(a)">Вернуть</button>
           </li>
