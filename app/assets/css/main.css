@@ -60,7 +60,7 @@ button:focus-visible, input:focus-visible, a:focus-visible {
      with low vision moving by keyboard can always find where they are. */
   outline: 3px solid #c4a1ff;
   outline-offset: 2px;
-  box-shadow: 0 0 0 6px rgba(144, 72, 255, .22);
+  box-shadow: 0 0 0 6px rgba(156, 92, 255, .22);
 }
 .theme-light button:focus-visible,
 .theme-light input:focus-visible,
@@ -71,17 +71,17 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 
 html {
   scrollbar-width: thin;
-  scrollbar-color: rgba(144, 72, 255, .4) transparent;
+  scrollbar-color: rgba(156, 92, 255, .4) transparent;
 }
 html::-webkit-scrollbar { width: 10px; height: 10px; }
 html::-webkit-scrollbar-track { background: transparent; }
 html::-webkit-scrollbar-thumb {
-  background: rgba(144, 72, 255, .35);
+  background: rgba(156, 92, 255, .35);
   border-radius: 10px;
   border: 2px solid #070a1b;
   background-clip: padding-box;
 }
-html::-webkit-scrollbar-thumb:hover { background: rgba(144, 72, 255, .55); }
+html::-webkit-scrollbar-thumb:hover { background: rgba(156, 92, 255, .55); }
 
 html.theme-light {
   scrollbar-color: rgba(124, 58, 237, .3) transparent;
@@ -445,7 +445,7 @@ html.theme-light::-webkit-scrollbar-thumb:hover {
   color: #fff;
   border-color: transparent;
   background: linear-gradient(180deg, rgba(94, 47, 180, .55), rgba(72, 35, 147, .4));
-  box-shadow: inset 0 -2px 0 #9048ff;
+  box-shadow: inset 0 -2px 0 #a453ff;
 }
 
 .filter-custom-rate {
@@ -614,7 +614,7 @@ html.theme-light::-webkit-scrollbar-thumb:hover {
 }
 
 .no-results-action:hover,
-.no-results-action:focus-visible { background: linear-gradient(180deg, #9048ff, #7c3aed); }
+.no-results-action:focus-visible { background: linear-gradient(180deg, #9c5cff, #8645f0); }
 
 .theme-light .no-results {
   border-color: rgba(103, 104, 173, .14);
@@ -798,7 +798,7 @@ a.login-button { text-decoration: none; }
   white-space: nowrap;
 }
 
-.lang-hint-action:hover { border-color: rgba(144, 72, 255, .65); color: #fff; }
+.lang-hint-action:hover { border-color: rgba(164, 83, 255, .65); color: #fff; }
 
 .theme-light .lang-hint-action { color: #5b21c4; border-color: rgba(142, 76, 255, .3); }
 .theme-light .lang-hint-action:hover { color: #3f1191; border-color: rgba(142, 76, 255, .5); }
@@ -817,7 +817,7 @@ a.login-button { text-decoration: none; }
   cursor: pointer;
 }
 
-.lang-hint-close:hover { color: #e8e9f8; background: rgba(144, 72, 255, .14); }
+.lang-hint-close:hover { color: #e8e9f8; background: rgba(148, 92, 255, .14); }
 
 /* Darker than the dark theme's equivalent, because the light strip is nearly
    white and the grey that reads as "quiet" against #1c1f3e reads as "barely
@@ -904,12 +904,12 @@ a.login-button { text-decoration: none; }
   color: #fff;
   font-weight: 600;
   --tab-ring: rgba(196, 150, 255, .9);
-  --tab-ring-dim: rgba(144, 72, 255, .25);
-  --tab-ring-low: rgba(144, 72, 255, .5);
+  --tab-ring-dim: rgba(164, 83, 255, .25);
+  --tab-ring-low: rgba(164, 83, 255, .5);
   --tab-spark: #fff;
   background:
     linear-gradient(180deg, #fff 20%, #c9a6ff 95%),
-    linear-gradient(145deg, rgba(144, 72, 255, .16), transparent 70%);
+    linear-gradient(145deg, rgba(164, 83, 255, .16), transparent 70%);
   -webkit-background-clip: text, border-box;
   background-clip: text, border-box;
   -webkit-text-fill-color: transparent;
@@ -976,15 +976,15 @@ a.login-button { text-decoration: none; }
   background: linear-gradient(180deg, rgba(22, 25, 52, .98), rgba(15, 19, 42, .97));
   box-shadow: 0 14px 45px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.02);
   scrollbar-width: thin;
-  scrollbar-color: rgba(144, 72, 255, .45) transparent;
+  scrollbar-color: rgba(156, 92, 255, .45) transparent;
 }
 .more-dropdown::-webkit-scrollbar { width: 8px; }
 .more-dropdown::-webkit-scrollbar-track { background: transparent; }
 .more-dropdown::-webkit-scrollbar-thumb {
-  background: rgba(144, 72, 255, .4);
+  background: rgba(156, 92, 255, .4);
   border-radius: 8px;
 }
-.more-dropdown::-webkit-scrollbar-thumb:hover { background: rgba(144, 72, 255, .6); }
+.more-dropdown::-webkit-scrollbar-thumb:hover { background: rgba(156, 92, 255, .6); }
 
 .more-dropdown-item {
   flex: 0 0 auto;
@@ -1000,7 +1000,7 @@ a.login-button { text-decoration: none; }
   cursor: pointer;
 }
 
-.more-dropdown-item:not(.active):hover { background: rgba(144, 72, 255, .14); color: #fff; }
+.more-dropdown-item:not(.active):hover { background: rgba(148, 92, 255, .14); color: #fff; }
 
 .theme-light .more-dropdown {
   background: #ffffff;
@@ -1222,7 +1222,7 @@ html { overflow-anchor: none; }
   left: 0;
   right: 0;
   height: 1px;
-  background: var(--panel-accent, linear-gradient(90deg, #9048ff, #7c3aed));
+  background: var(--panel-accent, linear-gradient(90deg, #9c5cff, #7c3aed));
   opacity: .75;
   mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
@@ -1259,7 +1259,7 @@ html { overflow-anchor: none; }
   justify-content: center;
   border-radius: 50%;
   /* A faint tint of the panel's accent from the upper left. */
-  background: linear-gradient(145deg, color-mix(in srgb, var(--panel-glow, #9048ff) 14%, transparent), transparent 70%);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--panel-glow, #9c5cff) 14%, transparent), transparent 70%);
   color: #ae5cff;
   font-size: 20px;
   text-align: center;
@@ -1273,7 +1273,7 @@ html { overflow-anchor: none; }
   inset: 0;
   padding: 1.5px;
   border-radius: 50%;
-  --glint: color-mix(in srgb, var(--panel-glow, #9048ff) 70%, #fff);
+  --glint: color-mix(in srgb, var(--panel-glow, #9c5cff) 70%, #fff);
   --glint-spark: #fff;
   background: conic-gradient(from 200deg, transparent 0deg, var(--glint) 60deg, var(--glint-spark) 96deg, var(--glint-spark) 124deg, var(--glint) 160deg, transparent 215deg, transparent 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -1312,7 +1312,7 @@ html { overflow-anchor: none; }
   font-weight: 800;
   /* White running into a pale tint of the panel's own accent. Even the
      tinted end stays above 10:1. No glow: nothing on the page glows now. */
-  background: linear-gradient(90deg, #ffffff 30%, color-mix(in srgb, var(--panel-glow, #9048ff) 45%, #ffffff));
+  background: linear-gradient(90deg, #ffffff 30%, color-mix(in srgb, var(--panel-glow, #9c5cff) 45%, #ffffff));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1396,7 +1396,7 @@ html { overflow-anchor: none; }
 
 .game-row:nth-of-type(even) {
   background:
-    linear-gradient(color-mix(in srgb, var(--panel-glow, #9048ff) 5%, transparent), color-mix(in srgb, var(--panel-glow, #9048ff) 5%, transparent)),
+    linear-gradient(color-mix(in srgb, var(--panel-glow, #9c5cff) 5%, transparent), color-mix(in srgb, var(--panel-glow, #9c5cff) 5%, transparent)),
     rgba(255, 255, 255, .025);
 }
 
@@ -1408,7 +1408,7 @@ html { overflow-anchor: none; }
 
 .game-row:hover {
   background:
-    linear-gradient(color-mix(in srgb, var(--panel-glow, #9048ff) 12%, transparent), color-mix(in srgb, var(--panel-glow, #9048ff) 12%, transparent)),
+    linear-gradient(color-mix(in srgb, var(--panel-glow, #9c5cff) 12%, transparent), color-mix(in srgb, var(--panel-glow, #9c5cff) 12%, transparent)),
     rgba(255, 255, 255, .025);
 }
 
@@ -1799,7 +1799,7 @@ html { overflow-anchor: none; }
    it. The carousel cards' date gets the same. */
 .date-day,
 .server-tile-date {
-  background: linear-gradient(180deg, #fff 15%, color-mix(in srgb, var(--panel-glow, #9048ff) 60%, #fff) 90%);
+  background: linear-gradient(180deg, #fff 15%, color-mix(in srgb, var(--panel-glow, #9c5cff) 60%, #fff) 90%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1818,10 +1818,10 @@ html { overflow-anchor: none; }
   gap: 10px;
   padding: 0;
   border: 0;
-  border-top: 1px solid color-mix(in srgb, var(--panel-glow, #9048ff) 30%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--panel-glow, #9c5cff) 30%, transparent);
   /* A band in the panel's own accent, so the way to more reads as a
      control, not as a stray line of text under the last row. */
-  background: color-mix(in srgb, var(--panel-glow, #9048ff) 8%, transparent);
+  background: color-mix(in srgb, var(--panel-glow, #9c5cff) 8%, transparent);
   color: #e6d4ff;
   font-size: 14px;
   font-weight: 600;
@@ -1833,7 +1833,7 @@ html { overflow-anchor: none; }
 
 .panel-footer:hover {
   color: #fff;
-  background: color-mix(in srgb, var(--panel-glow, #9048ff) 18%, transparent);
+  background: color-mix(in srgb, var(--panel-glow, #9c5cff) 18%, transparent);
 }
 .panel-footer:focus-visible { outline-offset: -3px; box-shadow: none; }
 
@@ -1871,7 +1871,7 @@ html { overflow-anchor: none; }
 .more-chevron,
 .shuffle-button {
   position: relative;
-  --arc: var(--panel-glow, #9048ff);
+  --arc: var(--panel-glow, #9c5cff);
   --arc-a: color-mix(in srgb, color-mix(in srgb, var(--arc) 70%, #fff) 95%, transparent);
   --arc-dim: color-mix(in srgb, var(--arc) 25%, transparent);
   --arc-low: color-mix(in srgb, color-mix(in srgb, var(--arc) 85%, #fff) 55%, transparent);
@@ -2003,16 +2003,16 @@ html[data-carousel~="all"] .panel-all .panel-carousel { display: block; }
   display: flex;
   flex-direction: column;
   padding: 14px;
-  border: 1px solid color-mix(in srgb, var(--panel-glow, #9048ff) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--panel-glow, #9c5cff) 24%, transparent);
   border-radius: 12px;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--panel-glow, #9048ff) 11%, transparent), rgba(255, 255, 255, .02));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--panel-glow, #9c5cff) 11%, transparent), rgba(255, 255, 255, .02));
   color: inherit;
   text-decoration: none;
   transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease, translate .18s ease;
 }
 .server-tile:hover {
-  border-color: color-mix(in srgb, var(--panel-glow, #9048ff) 60%, transparent);
-  box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--panel-glow, #9048ff) 55%, transparent);
+  border-color: color-mix(in srgb, var(--panel-glow, #9c5cff) 60%, transparent);
+  box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--panel-glow, #9c5cff) 55%, transparent);
   translate: 0 -2px;
 }
 .server-tile:focus-visible { outline-offset: 2px; }
@@ -2085,14 +2085,14 @@ html[data-carousel~="all"] .panel-all .panel-carousel { display: block; }
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--panel-glow, #9048ff) 50%, #0b0e22);
+  background: color-mix(in srgb, var(--panel-glow, #9c5cff) 50%, #0b0e22);
   color: #fff;
   box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
   cursor: pointer;
   translate: 0 -50%;
   transition: background-color .18s ease;
 }
-.carousel-nav:hover { background: color-mix(in srgb, var(--panel-glow, #9048ff) 75%, #0b0e22); }
+.carousel-nav:hover { background: color-mix(in srgb, var(--panel-glow, #9c5cff) 75%, #0b0e22); }
 .carousel-nav svg { display: block; }
 .carousel-nav.is-prev { inset-inline-start: 6px; }
 .carousel-nav.is-next { inset-inline-end: 6px; }
@@ -2118,7 +2118,7 @@ html[data-carousel~="all"] .panel-all .panel-carousel { display: block; }
   border-radius: 999px;
   background: none;
   cursor: pointer;
-  --arc: var(--panel-glow, #9048ff);
+  --arc: var(--panel-glow, #9c5cff);
   --arc-a: color-mix(in srgb, var(--arc) 70%, #fff);
   --arc-dim: color-mix(in srgb, var(--arc) 25%, transparent);
   --arc-low: color-mix(in srgb, var(--arc) 55%, transparent);
@@ -2382,7 +2382,7 @@ html[data-carousel~="all"] .panel-all .panel-carousel { display: block; }
 .account-field textarea:focus-visible {
   outline: 3px solid #c4a1ff;
   outline-offset: 2px;
-  box-shadow: 0 0 0 6px rgba(144, 72, 255, .22);
+  box-shadow: 0 0 0 6px rgba(156, 92, 255, .22);
 }
 .theme-light .account-field :is(select, .pick-select):focus-visible,
 .theme-light .account-field textarea:focus-visible {
@@ -2414,7 +2414,7 @@ html[data-carousel~="all"] .panel-all .panel-carousel { display: block; }
 }
 .account-button:hover {
   border-color: #c4a1ff;
-  background: linear-gradient(180deg, #9048ff, #7c3aed);
+  background: linear-gradient(180deg, #9c5cff, #8645f0);
 }
 .account-button:disabled { opacity: .6; cursor: default; }
 /* A second way in, under the first: framed, not filled. */
@@ -2877,7 +2877,7 @@ a.account-address:hover { text-decoration: underline; }
   box-shadow: 0 6px 20px rgba(124, 58, 237, .35), inset 0 1px 0 rgba(255, 255, 255, .15);
 }
 .server-visit:hover,
-.server-visit:focus-visible { background: linear-gradient(180deg, #9048ff, #7c3aed); }
+.server-visit:focus-visible { background: linear-gradient(180deg, #9c5cff, #8645f0); }
 
 /* Beside "Visit the site": the header login button's violet frame, so the
    filled button stays the one to the server and this one reads second. */
@@ -2992,11 +2992,11 @@ a.account-address:hover { text-decoration: underline; }
   height: 22px;
   padding: 4px;
   border-radius: 50%;
-  background: rgba(144, 72, 255, .32);
+  background: rgba(156, 92, 255, .32);
   color: #fff;
   transition: background-color .18s ease, translate .18s ease;
 }
-.section-back:hover svg { background: rgba(144, 72, 255, .55); translate: -2px 0; }
+.section-back:hover svg { background: rgba(156, 92, 255, .55); translate: -2px 0; }
 [dir="rtl"] .section-back:hover svg { translate: 2px 0; }
 /* A long server name ends in an ellipsis rather than widening the page. */
 .section-back-label {
@@ -3464,7 +3464,7 @@ a.account-address:hover { text-decoration: underline; }
 }
 
 .not-found-home:hover,
-.not-found-home:focus-visible { background: linear-gradient(180deg, #9048ff, #7c3aed); }
+.not-found-home:focus-visible { background: linear-gradient(180deg, #9c5cff, #8645f0); }
 
 .theme-light .not-found-card {
   border-color: rgba(103, 104, 173, .14);
@@ -3502,7 +3502,7 @@ a.account-address:hover { text-decoration: underline; }
 .game-row:first-of-type { margin-top: 10px; }
 .game-row:last-of-type { margin-bottom: 10px; }
 .game-row:hover {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--panel-glow, #9048ff) 16%, rgba(255, 255, 255, .08)), rgba(255, 255, 255, .03));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel-glow, #9c5cff) 16%, rgba(255, 255, 255, .08)), rgba(255, 255, 255, .03));
   border-color: rgba(255, 255, 255, .24);
 }
 .theme-light .game-row,
@@ -3533,8 +3533,8 @@ a.account-address:hover { text-decoration: underline; }
 }
 .server-tile:hover {
   border-color: rgba(255, 255, 255, .24);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--panel-glow, #9048ff) 16%, rgba(255, 255, 255, .08)), rgba(255, 255, 255, .03));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 8px 24px -8px color-mix(in srgb, var(--panel-glow, #9048ff) 45%, rgba(0, 0, 0, .4));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel-glow, #9c5cff) 16%, rgba(255, 255, 255, .08)), rgba(255, 255, 255, .03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 8px 24px -8px color-mix(in srgb, var(--panel-glow, #9c5cff) 45%, rgba(0, 0, 0, .4));
 }
 .theme-light .server-tile,
 .theme-light .server-facts > div {
@@ -3601,9 +3601,9 @@ a.account-address:hover { text-decoration: underline; }
   inset-inline-end: 8px;
   border-radius: 50%;
   --arc-a: rgba(196, 150, 255, .9);
-  --arc-dim: rgba(144, 72, 255, .25);
-  --arc-low: rgba(144, 72, 255, .5);
-  background: linear-gradient(145deg, rgba(144, 72, 255, .2), transparent 70%);
+  --arc-dim: rgba(164, 83, 255, .25);
+  --arc-low: rgba(164, 83, 255, .5);
+  background: linear-gradient(145deg, rgba(164, 83, 255, .2), transparent 70%);
   color: #e3d1ff;
 }
 .filter-button:hover { color: #fff; }
@@ -3625,9 +3625,9 @@ a.account-address:hover { text-decoration: underline; }
 }
 .login-button {
   --arc-a: rgba(196, 150, 255, .9);
-  --arc-dim: rgba(144, 72, 255, .25);
-  --arc-low: rgba(144, 72, 255, .5);
-  background: linear-gradient(145deg, rgba(144, 72, 255, .2), transparent 70%);
+  --arc-dim: rgba(164, 83, 255, .25);
+  --arc-low: rgba(164, 83, 255, .5);
+  background: linear-gradient(145deg, rgba(164, 83, 255, .2), transparent 70%);
   color: #e3d1ff;
 }
 .lang-button::before,
@@ -3770,14 +3770,14 @@ a.account-address:hover { text-decoration: underline; }
 .filter-chip.active,
 .section-back-arrow {
   --arc-a: rgba(196, 150, 255, .9);
-  --arc-dim: rgba(144, 72, 255, .25);
-  --arc-low: rgba(144, 72, 255, .5);
+  --arc-dim: rgba(164, 83, 255, .25);
+  --arc-low: rgba(164, 83, 255, .5);
 }
 .server-visit,
 .account-button:not(.account-oauth, .account-button-quiet),
 .filter-apply,
 .not-found-home {
-  background: linear-gradient(145deg, rgba(144, 72, 255, .34), rgba(144, 72, 255, .08) 75%);
+  background: linear-gradient(145deg, rgba(164, 83, 255, .34), rgba(164, 83, 255, .08) 75%);
   box-shadow: none;
   color: #efe4ff;
 }
@@ -3787,12 +3787,12 @@ a.account-address:hover { text-decoration: underline; }
 .filter-apply:hover,
 .not-found-home:hover,
 .not-found-home:focus-visible {
-  background: linear-gradient(145deg, rgba(144, 72, 255, .48), rgba(144, 72, 255, .14) 75%);
+  background: linear-gradient(145deg, rgba(164, 83, 255, .48), rgba(164, 83, 255, .14) 75%);
   color: #fff;
 }
 .server-vote,
 .filter-chip.active {
-  background: linear-gradient(145deg, rgba(144, 72, 255, .2), transparent 70%);
+  background: linear-gradient(145deg, rgba(164, 83, 255, .2), transparent 70%);
   box-shadow: none;
   color: #efe4ff;
 }
@@ -3818,7 +3818,7 @@ a.account-address:hover { text-decoration: underline; }
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: linear-gradient(145deg, rgba(144, 72, 255, .2), transparent 70%);
+  background: linear-gradient(145deg, rgba(164, 83, 255, .2), transparent 70%);
   color: #e3d1ff;
   transition: translate .18s ease, color .18s ease;
 }
@@ -3889,7 +3889,7 @@ a.account-address:hover { text-decoration: underline; }
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat padding-box,
     linear-gradient(145deg, #6d3fc8, #3b2475 75%) padding-box,
-    conic-gradient(from 200deg, rgba(144, 72, 255, .4) 0deg, rgba(196, 150, 255, .95) 70deg, #fff 110deg, rgba(196, 150, 255, .95) 150deg, rgba(144, 72, 255, .6) 205deg, rgba(144, 72, 255, .4) 360deg) border-box;
+    conic-gradient(from 200deg, rgba(164, 83, 255, .4) 0deg, rgba(196, 150, 255, .95) 70deg, #fff 110deg, rgba(196, 150, 255, .95) 150deg, rgba(164, 83, 255, .6) 205deg, rgba(164, 83, 255, .4) 360deg) border-box;
 }
 
 /* Recommended's thumbs-up, a line like the votes' one. */
@@ -4005,14 +4005,14 @@ a.account-address:hover { text-decoration: underline; }
    never breaks; with no room beside Vote it takes a line of its own. */
 .server-visit {
   --arc-a: rgba(214, 180, 255, .95);
-  --arc-dim: rgba(144, 72, 255, .45);
+  --arc-dim: rgba(164, 83, 255, .45);
   --arc-low: rgba(180, 120, 255, .7);
-  background: linear-gradient(145deg, rgba(144, 72, 255, .58), rgba(124, 58, 237, .26) 80%);
+  background: linear-gradient(145deg, rgba(164, 83, 255, .58), rgba(124, 58, 237, .26) 80%);
   color: #fff;
   white-space: nowrap;
 }
 .server-visit:hover,
-.server-visit:focus-visible { background: linear-gradient(145deg, rgba(144, 72, 255, .72), rgba(124, 58, 237, .36) 80%); }
+.server-visit:focus-visible { background: linear-gradient(145deg, rgba(164, 83, 255, .72), rgba(124, 58, 237, .36) 80%); }
 .theme-light .server-visit {
   background: linear-gradient(145deg, rgba(124, 58, 237, .32), rgba(124, 58, 237, .1) 80%);
   color: #4c1d95;
@@ -4043,11 +4043,11 @@ a.account-address:hover { text-decoration: underline; }
 .lang-hint { background: linear-gradient(145deg, rgba(255, 255, 255, .06), transparent 70%), rgba(20, 23, 50, .6); }
 .lang-hint-action {
   --arc-a: rgba(196, 150, 255, .9);
-  --arc-dim: rgba(144, 72, 255, .25);
-  --arc-low: rgba(144, 72, 255, .5);
-  background: linear-gradient(145deg, rgba(144, 72, 255, .2), transparent 70%);
+  --arc-dim: rgba(164, 83, 255, .25);
+  --arc-low: rgba(164, 83, 255, .5);
+  background: linear-gradient(145deg, rgba(164, 83, 255, .2), transparent 70%);
 }
-.lang-hint-action:hover { border-color: transparent; background: linear-gradient(145deg, rgba(144, 72, 255, .32), transparent 70%); }
+.lang-hint-action:hover { border-color: transparent; background: linear-gradient(145deg, rgba(164, 83, 255, .32), transparent 70%); }
 .lang-hint::before,
 .lang-hint-action::before {
   content: "";
@@ -4088,10 +4088,10 @@ a.account-address:hover { text-decoration: underline; }
 .scroll-top {
   border-color: transparent;
   --arc-a: rgba(196, 150, 255, .9);
-  --arc-dim: rgba(144, 72, 255, .25);
-  --arc-low: rgba(144, 72, 255, .5);
+  --arc-dim: rgba(164, 83, 255, .25);
+  --arc-low: rgba(164, 83, 255, .5);
   --arc-spark: #fff;
-  background: linear-gradient(145deg, rgba(144, 72, 255, .24), rgba(144, 72, 255, .04) 70%), rgba(20, 23, 50, .88);
+  background: linear-gradient(145deg, rgba(164, 83, 255, .24), rgba(164, 83, 255, .04) 70%), rgba(20, 23, 50, .88);
   color: #efe4ff;
 }
 .scroll-top::before {
@@ -4109,7 +4109,7 @@ a.account-address:hover { text-decoration: underline; }
 @media (min-resolution: 2dppx) {
   .scroll-top { --arc-frame: 1px; --arc-tail: transparent; }
 }
-.scroll-top:hover { background: linear-gradient(145deg, rgba(144, 72, 255, .4), rgba(144, 72, 255, .1) 70%), rgba(20, 23, 50, .9); color: #fff; }
+.scroll-top:hover { background: linear-gradient(145deg, rgba(164, 83, 255, .4), rgba(164, 83, 255, .1) 70%), rgba(20, 23, 50, .9); color: #fff; }
 .theme-light .scroll-top,
 .theme-light .scroll-top:hover {
   border-color: transparent;
@@ -4173,20 +4173,20 @@ a.account-address:hover { text-decoration: underline; }
 :root:not(.theme-light) .category.more.active .more-chevron,
 :root:not(.theme-light) .more-chevron.open,
 :root:not(.theme-light) .sort-button[aria-expanded="true"] {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--arc, #9048ff) 22%, transparent), transparent 70%);
-  color: color-mix(in srgb, var(--arc, #9048ff) 45%, #fff);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--arc, #9c5cff) 22%, transparent), transparent 70%);
+  color: color-mix(in srgb, var(--arc, #9c5cff) 45%, #fff);
 }
 :root:not(.theme-light) .filter-button.active,
-:root:not(.theme-light) .filter-button.is-lit { --arc: #9048ff; color: #e3d1ff; }
+:root:not(.theme-light) .filter-button.is-lit { --arc: #a453ff; color: #e3d1ff; }
 @media (hover: hover) {
   :root:not(.theme-light) :is(.panel-head .panel-arrow, .shuffle-button):hover,
   :root:not(.theme-light) .category.more:hover .more-chevron,
   :root:not(.theme-light) .section-back:hover .section-back-arrow,
   :root:not(.theme-light) .filter-button:hover {
-    background: linear-gradient(145deg, color-mix(in srgb, var(--arc, #9048ff) 22%, transparent), transparent 70%);
-    color: color-mix(in srgb, var(--arc, #9048ff) 45%, #fff);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--arc, #9c5cff) 22%, transparent), transparent 70%);
+    color: color-mix(in srgb, var(--arc, #9c5cff) 45%, #fff);
   }
-  :root:not(.theme-light) .filter-button:hover { --arc: #9048ff; color: #e3d1ff; }
+  :root:not(.theme-light) .filter-button:hover { --arc: #a453ff; color: #e3d1ff; }
 }
 /* The shuffle glyph was set white on its own; it follows the rule now. */
 :root:not(.theme-light) .panel-tools .shuffle-button:not(:hover):not(.is-lit):not([aria-expanded="true"]) { color: #e6e8f8; }
@@ -4195,9 +4195,9 @@ a.account-address:hover { text-decoration: underline; }
 @media (hover: hover) {
   :root:not(.theme-light) .section-back:hover {
     --arc-a: rgba(196, 150, 255, .9);
-    --arc-dim: rgba(144, 72, 255, .25);
-    --arc-low: rgba(144, 72, 255, .5);
-    background: linear-gradient(145deg, rgba(144, 72, 255, .16), transparent 70%);
+    --arc-dim: rgba(164, 83, 255, .25);
+    --arc-low: rgba(164, 83, 255, .5);
+    background: linear-gradient(145deg, rgba(164, 83, 255, .16), transparent 70%);
     color: #fff;
   }
 }
@@ -4205,9 +4205,9 @@ a.account-address:hover { text-decoration: underline; }
 /* The language button lights violet while its panel is open. */
 :root:not(.theme-light) .lang-button[aria-expanded="true"] {
   --arc-a: rgba(196, 150, 255, .9);
-  --arc-dim: rgba(144, 72, 255, .25);
-  --arc-low: rgba(144, 72, 255, .5);
-  background: linear-gradient(145deg, rgba(144, 72, 255, .2), transparent 70%);
+  --arc-dim: rgba(164, 83, 255, .25);
+  --arc-low: rgba(164, 83, 255, .5);
+  background: linear-gradient(145deg, rgba(164, 83, 255, .2), transparent 70%);
   color: #efe4ff;
 }
 
@@ -4223,9 +4223,9 @@ a.account-address:hover { text-decoration: underline; }
 @media (hover: hover) {
   :root:not(.theme-light) .scroll-top:hover {
     --arc-a: rgba(196, 150, 255, .9);
-    --arc-dim: rgba(144, 72, 255, .25);
-    --arc-low: rgba(144, 72, 255, .5);
-    background: linear-gradient(145deg, rgba(144, 72, 255, .4), rgba(144, 72, 255, .1) 70%), rgba(20, 23, 50, .9);
+    --arc-dim: rgba(164, 83, 255, .25);
+    --arc-low: rgba(164, 83, 255, .5);
+    background: linear-gradient(145deg, rgba(164, 83, 255, .4), rgba(164, 83, 255, .1) 70%), rgba(20, 23, 50, .9);
     color: #fff;
   }
 }
@@ -4352,8 +4352,8 @@ a.account-address:hover { text-decoration: underline; }
   color: #e6e8f8;
   cursor: pointer;
   --arc-a: rgba(196, 150, 255, .9);
-  --arc-dim: rgba(144, 72, 255, .25);
-  --arc-low: rgba(144, 72, 255, .5);
+  --arc-dim: rgba(164, 83, 255, .25);
+  --arc-low: rgba(164, 83, 255, .5);
   --arc-spark: #fff;
 }
 .account-rate-pm button::before {
@@ -4370,8 +4370,8 @@ a.account-address:hover { text-decoration: underline; }
 }
 @media (min-resolution: 2dppx) { .account-rate-pm button::before { --arc-frame: 1px; --arc-tail: transparent; } }
 .account-rate-pm button:active,
-.account-rate-pm button.is-lit { background: linear-gradient(145deg, rgba(144, 72, 255, .45), rgba(144, 72, 255, .12)); color: #fff; }
-@media (hover: hover) { .account-rate-pm button:hover { background: linear-gradient(145deg, rgba(144, 72, 255, .3), transparent 75%); color: #fff; } }
+.account-rate-pm button.is-lit { background: linear-gradient(145deg, rgba(164, 83, 255, .45), rgba(164, 83, 255, .12)); color: #fff; }
+@media (hover: hover) { .account-rate-pm button:hover { background: linear-gradient(145deg, rgba(164, 83, 255, .3), transparent 75%); color: #fff; } }
 .theme-light .account-rate-pm button { color: #5b21c4; --arc-a: rgba(124, 58, 237, .85); --arc-dim: rgba(124, 58, 237, .22); --arc-low: rgba(124, 58, 237, .5); --arc-spark: #4c1d95; }
 @media (max-width: 380px) { .account-rate-pm { gap: 4px; } }
 .admin-edit .account-field > span { color: inherit; }
@@ -4454,7 +4454,7 @@ a.account-address:hover { text-decoration: underline; }
   background: none;
   color: #e6e8f8;
   cursor: pointer;
-  --arc: #9048ff;
+  --arc: #a453ff;
   --arc-a: color-mix(in srgb, color-mix(in srgb, var(--arc) 70%, #fff) 95%, transparent);
   --arc-dim: color-mix(in srgb, var(--arc) 25%, transparent);
   --arc-low: color-mix(in srgb, color-mix(in srgb, var(--arc) 85%, #fff) 55%, transparent);
@@ -4524,7 +4524,7 @@ a.account-address:hover { text-decoration: underline; }
   flex-direction: column;
   gap: 2px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(144, 72, 255, .45) transparent;
+  scrollbar-color: rgba(156, 92, 255, .45) transparent;
 }
 .pick-group {
   padding: 10px 12px 4px;
@@ -4553,12 +4553,12 @@ a.account-address:hover { text-decoration: underline; }
   cursor: pointer;
 }
 .pick-layer.is-sheet .pick-option { min-height: 46px; font-size: 15px; }
-.pick-option.is-active:not(.is-chosen) { background: rgba(144, 72, 255, .14); color: #fff; }
-@media (hover: hover) { .pick-option:not(.is-chosen):hover { background: rgba(144, 72, 255, .14); color: #fff; } }
+.pick-option.is-active:not(.is-chosen) { background: rgba(148, 92, 255, .14); color: #fff; }
+@media (hover: hover) { .pick-option:not(.is-chosen):hover { background: rgba(148, 92, 255, .14); color: #fff; } }
 .pick-option.is-chosen {
   color: #fff;
   font-weight: 600;
-  background: linear-gradient(145deg, rgba(144, 72, 255, .2), transparent 70%);
+  background: linear-gradient(145deg, rgba(164, 83, 255, .2), transparent 70%);
 }
 /* The arc of light, violet, as on the chosen game in the More menu. */
 .pick-option.is-chosen::before {
@@ -4567,7 +4567,7 @@ a.account-address:hover { text-decoration: underline; }
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  background: conic-gradient(from 200deg, rgba(144, 72, 255, .25) 0deg, rgba(196, 150, 255, .9) 70deg, #fff 96deg, #fff 124deg, rgba(196, 150, 255, .9) 150deg, rgba(144, 72, 255, .5) 205deg, rgba(144, 72, 255, .25) 290deg, rgba(144, 72, 255, .25) 360deg);
+  background: conic-gradient(from 200deg, rgba(164, 83, 255, .25) 0deg, rgba(196, 150, 255, .9) 70deg, #fff 96deg, #fff 124deg, rgba(196, 150, 255, .9) 150deg, rgba(164, 83, 255, .5) 205deg, rgba(164, 83, 255, .25) 290deg, rgba(164, 83, 255, .25) 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -4681,15 +4681,15 @@ a.account-address:hover { text-decoration: underline; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   --arc-a: rgba(196, 150, 255, .9);
-  --arc-dim: rgba(144, 72, 255, .25);
-  --arc-low: rgba(144, 72, 255, .5);
+  --arc-dim: rgba(164, 83, 255, .25);
+  --arc-low: rgba(164, 83, 255, .5);
   --arc-spark: #fff;
 }
 .bottom-nav-item::before { opacity: 0; transition: opacity .18s ease; }
 .bottom-nav-item.on,
 .bottom-nav-item.is-lit {
   /* As the chosen game in the bar above. */
-  background: linear-gradient(145deg, rgba(144, 72, 255, .16), transparent 70%);
+  background: linear-gradient(145deg, rgba(164, 83, 255, .16), transparent 70%);
   color: #efe4ff;
 }
 .bottom-nav-item.on::before,
@@ -4729,7 +4729,7 @@ a.account-address:hover { text-decoration: underline; }
   height: 16px;
   padding: 0 4px;
   border-radius: 8px;
-  background: #9048ff;
+  background: #a453ff;
   color: #fff;
   font-size: 10px;
   font-weight: 700;
@@ -4783,7 +4783,7 @@ a.account-address:hover { text-decoration: underline; }
   padding: 0 14px;
   border: 0;
   border-radius: var(--r-min, 8px);
-  background: linear-gradient(145deg, rgba(144, 72, 255, .34), rgba(144, 72, 255, .08) 75%);
+  background: linear-gradient(145deg, rgba(164, 83, 255, .34), rgba(164, 83, 255, .08) 75%);
   color: #efe4ff;
   font: inherit;
   font-size: 14px;
