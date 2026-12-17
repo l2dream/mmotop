@@ -5708,10 +5708,26 @@ html.theme-light .account-ways li {
 }
 
 /* Light theme, Account block (17 Dec 2026): Change email lies on the same
-   glow tray as the ways in above it. */
+   glow tray as the ways in above it; its heading stays outside the tray, as
+   Ways in does. The tray is an absolute ::before set on the grid from the
+   second row down to the field's padding edge. */
 html.theme-light .account-settings > .account-field:has(.account-secret-row) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  isolation: isolate;
   margin-inline: -10px;
-  padding: 12px 10px;
+  padding: 0 10px 12px;
+}
+html.theme-light .account-settings > .account-field:has(.account-secret-row)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  grid-row: 2 / span 99;
+  top: -12px;
+  bottom: 0;
+  left: 0;
+  right: 0;
   border-radius: 16px;
   background:
     radial-gradient(60% 45% at 10% 8%, color-mix(in srgb, var(--panel-glow) 36%, transparent), transparent 70%),
@@ -5719,3 +5735,4 @@ html.theme-light .account-settings > .account-field:has(.account-secret-row) {
     radial-gradient(65% 45% at 35% 98%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
     linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
 }
+html.theme-light .account-settings > .account-field:has(.account-secret-row) > span { margin-bottom: 12px; }
