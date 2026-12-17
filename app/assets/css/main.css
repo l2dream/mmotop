@@ -6151,3 +6151,14 @@ html.theme-light .vote-box {
     radial-gradient(65% 45% at 35% 98%, color-mix(in srgb, var(--panel-glow, #7c3aed) 24%, transparent), transparent 70%),
     linear-gradient(135deg, color-mix(in srgb, var(--panel-glow, #7c3aed) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
 }
+
+/* Dark theme, version badges (17 Dec 2026): the tint is opaque — the
+   version's colour from the upper left, deepening to a dark shade of it
+   instead of fading out. Frame and letters unchanged (owner's request). */
+:root:not(.theme-light) .game-logo:not(.has-logo) {
+  background:
+    linear-gradient(180deg, var(--v-text-a) 15%, var(--v-text-b) 90%),
+    linear-gradient(145deg, hsl(var(--vh, 265) 45% 30%), hsl(var(--vh, 265) 45% 16%) 70%);
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+}
