@@ -6134,3 +6134,17 @@ html.theme-light .account-server-stats {
     radial-gradient(65% 45% at 35% 98%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
     linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
 }
+
+/* Light theme, server page (17 Dec 2026): the vote box opened by Vote lies
+   on the same glow tray in place of the thin line above it. */
+html.theme-light .vote-box {
+  margin-inline: -10px;
+  padding: 14px 10px;
+  border-top: 0;
+  border-radius: 16px;
+  background:
+    radial-gradient(60% 45% at 10% 8%, color-mix(in srgb, var(--panel-glow, #7c3aed) 36%, transparent), transparent 70%),
+    radial-gradient(55% 40% at 95% 45%, rgba(167, 139, 250, .28), transparent 70%),
+    radial-gradient(65% 45% at 35% 98%, color-mix(in srgb, var(--panel-glow, #7c3aed) 24%, transparent), transparent 70%),
+    linear-gradient(135deg, color-mix(in srgb, var(--panel-glow, #7c3aed) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
+}
