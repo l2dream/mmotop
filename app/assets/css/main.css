@@ -6033,9 +6033,9 @@ html.theme-light .account-reward .account-field:has(> .account-button-quiet) {
 }
 
 /* Light theme, cabinet reward settings (17 Dec 2026): the notifications
-   address field lies on the same glow tray, its heading above the tray, as
-   in Change email. */
-html.theme-light .account-reward > .account-field:has(> input[type="url"]) {
+   address field and the secret key after it lie on the same glow tray, each
+   heading above its tray, as in Change email. */
+html.theme-light .account-reward > :is(.account-field:has(> input[type="url"]), .account-field:has(> input[type="url"]) + .account-field) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   position: relative;
@@ -6043,8 +6043,8 @@ html.theme-light .account-reward > .account-field:has(> input[type="url"]) {
   margin-inline: -10px;
   padding: 0 10px 12px;
 }
-html.theme-light .account-reward > .account-field:has(> input[type="url"]) > span { margin-bottom: 12px; }
-html.theme-light .account-reward > .account-field:has(> input[type="url"])::before {
+html.theme-light .account-reward > :is(.account-field:has(> input[type="url"]), .account-field:has(> input[type="url"]) + .account-field) > span { margin-bottom: 12px; }
+html.theme-light .account-reward > :is(.account-field:has(> input[type="url"]), .account-field:has(> input[type="url"]) + .account-field)::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -6060,3 +6060,4 @@ html.theme-light .account-reward > .account-field:has(> input[type="url"])::befo
     radial-gradient(65% 45% at 35% 98%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
     linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
 }
+html.theme-light .account-reward > .account-field:has(> input[type="url"]) + .account-field > .account-link { justify-self: start; }
