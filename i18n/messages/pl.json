@@ -225,6 +225,10 @@
       "addLogo": "Prześlij logo",
       "changeLogo": "Zmień",
       "logoReview": "Nowe logo pojawi się na stronie po weryfikacji.",
+      "cover": "Obraz do karuzeli",
+      "addCover": "Prześlij obraz",
+      "coverReview": "Nowy obraz pojawi się na stronie po sprawdzeniu.",
+      "coverHint": "Wyświetla się za kartą serwera w karuzeli. Najlepiej szeroki, 16:9.",
       "noChronicle": "Brak kroniki"
     },
     "status": {

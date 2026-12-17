@@ -225,6 +225,10 @@
       "addLogo": "Logo hochladen",
       "changeLogo": "Ersetzen",
       "logoReview": "Das neue Logo erscheint nach der Prüfung auf der Website.",
+      "cover": "Bild für das Karussell",
+      "addCover": "Bild hochladen",
+      "coverReview": "Das neue Bild erscheint nach der Prüfung auf der Seite.",
+      "coverHint": "Liegt im Karussell hinter der Karte des Servers. Am besten breit, 16:9.",
       "noChronicle": "Keine Chronik"
     },
     "status": {

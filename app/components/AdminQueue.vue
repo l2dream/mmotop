@@ -34,6 +34,8 @@ interface QueueServer {
   description: string | null
   logo: string | null
   logo_pending: string | null
+  cover: string | null
+  cover_pending: string | null
   reward: boolean
   moderation_note: string | null
   status: Status
@@ -85,10 +87,10 @@ async function load() {
   error.value = ''
   let query = props.supabase
     .from('servers')
-    .select('id, name, game, requested_game, chronicle, rate, rate_text, language, language_text, links, url, open_date, description, logo, logo_pending, reward, moderation_note, status, created_at')
+    .select('id, name, game, requested_game, chronicle, rate, rate_text, language, language_text, links, url, open_date, description, logo, logo_pending, cover, cover_pending, reward, moderation_note, status, created_at')
     .order('created_at', { ascending: false })
   // Waiting: a server to look at, or only the new logo of one already listed.
-  if (!showAll.value) query = query.or('status.eq.pending,logo_pending.not.is.null')
+  if (!showAll.value) query = query.or('status.eq.pending,logo_pending.not.is.null,cover_pending.not.is.null')
   const { data, error: failed } = await query
   loading.value = false
   if (failed) error.value = 'Не удалось загрузить список.'
@@ -402,6 +404,18 @@ async function decideLogo(row: QueueServer, accept: boolean) {
   else load()
 }
 
+/** A listed server's new carousel picture: into place, or dropped. */
+async function decideCover(row: QueueServer, accept: boolean) {
+  busyId.value = row.id
+  error.value = ''
+  const { error: failed } = await props.supabase.from('servers')
+    .update(accept ? { cover: row.cover_pending, cover_pending: null } : { cover_pending: null })
+    .eq('id', row.id)
+  busyId.value = null
+  if (failed) error.value = `Не удалось изменить ${row.name}.`
+  else load()
+}
+
 /**
  * A server's reward notifications (postback_log), opened from its row: to look
  * into "the reward never came". The address and secret key are not shown —
@@ -550,6 +564,20 @@ const ACTIONS: { status: Status, label: string }[] = [
           <div class="account-server-tools">
             <button type="button" class="account-button" :disabled="busyId === s.id" @click="decideLogo(s, true)">Принять логотип</button>
             <button type="button" class="account-link account-danger" :disabled="busyId === s.id" @click="decideLogo(s, false)">Отклонить логотип</button>
+          </div>
+        </div>
+        <div v-if="s.cover_pending" class="admin-description admin-new-game admin-fix">
+          <p class="admin-fix-title">
+            Новая картинка для карусели<template v-if="s.status === 'approved'"> (сервер остаётся на сайте со старой)</template>:
+          </p>
+          <div class="admin-logo-pair">
+            <img v-if="s.cover" class="admin-cover-big is-old" :src="s.cover" alt="Старая">
+            <span v-if="s.cover" aria-hidden="true">→</span>
+            <img class="admin-cover-big" :src="s.cover_pending" alt="Новая">
+          </div>
+          <div class="account-server-tools">
+            <button type="button" class="account-button" :disabled="busyId === s.id" @click="decideCover(s, true)">Принять картинку</button>
+            <button type="button" class="account-link account-danger" :disabled="busyId === s.id" @click="decideCover(s, false)">Отклонить картинку</button>
           </div>
         </div>
         <p v-if="about(s)" class="admin-description admin-about"><span class="admin-label">Текст сайта (по умолчанию)</span>{{ about(s) }}</p>

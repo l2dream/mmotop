@@ -225,6 +225,10 @@
       "addLogo": "Loqo yüklə",
       "changeLogo": "Dəyişdir",
       "logoReview": "Yeni loqo yoxlamadan sonra saytda görünəcək.",
+      "cover": "Karusel üçün şəkil",
+      "addCover": "Şəkil yüklə",
+      "coverReview": "Yeni şəkil yoxlamadan sonra saytda görünəcək.",
+      "coverHint": "Karuseldə serverin kartının arxasında göstərilir. Ən yaxşısı enli, 16:9.",
       "noChronicle": "Xronika yoxdur"
     },
     "status": {

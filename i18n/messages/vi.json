@@ -225,6 +225,10 @@
       "addLogo": "Tải logo lên",
       "changeLogo": "Thay",
       "logoReview": "Logo mới sẽ xuất hiện trên trang sau khi được kiểm duyệt.",
+      "cover": "Ảnh cho băng chuyền",
+      "addCover": "Tải ảnh lên",
+      "coverReview": "Ảnh mới sẽ hiển thị trên trang sau khi được duyệt.",
+      "coverHint": "Hiển thị phía sau thẻ máy chủ trong băng chuyền. Tốt nhất là ảnh ngang, 16:9.",
       "noChronicle": "Không có phiên bản"
     },
     "status": {

@@ -225,6 +225,10 @@
       "addLogo": "Įkelti logotipą",
       "changeLogo": "Pakeisti",
       "logoReview": "Naujas logotipas atsiras svetainėje po patikrinimo.",
+      "cover": "Karuselės paveikslėlis",
+      "addCover": "Įkelti paveikslėlį",
+      "coverReview": "Naujas paveikslėlis svetainėje atsiras po patikrinimo.",
+      "coverHint": "Rodomas už serverio kortelės karuselėje. Geriausia platus, 16:9.",
       "noChronicle": "Be kronikos"
     },
     "status": {

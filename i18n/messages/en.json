@@ -225,6 +225,10 @@
       "addLogo": "Upload a logo",
       "changeLogo": "Replace",
       "logoReview": "The new logo will appear on the site after review.",
+      "cover": "Carousel picture",
+      "addCover": "Upload a picture",
+      "coverReview": "The new picture will appear on the site after review.",
+      "coverHint": "Shown behind the server’s card in the carousel. A wide one works best, 16:9.",
       "noChronicle": "No chronicle"
     },
     "status": {

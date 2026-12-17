@@ -225,6 +225,10 @@
       "addLogo": "Logo yükle",
       "changeLogo": "Değiştir",
       "logoReview": "Yeni logo, incelemeden sonra sitede görünecek.",
+      "cover": "Karusel görseli",
+      "addCover": "Görsel yükle",
+      "coverReview": "Yeni görsel incelemeden sonra sitede görünecek.",
+      "coverHint": "Karuselde sunucu kartının arkasında gösterilir. En iyisi geniş, 16:9.",
       "noChronicle": "Kronik yok"
     },
     "status": {

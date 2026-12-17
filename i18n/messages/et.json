@@ -225,6 +225,10 @@
       "addLogo": "Laadi logo üles",
       "changeLogo": "Asenda",
       "logoReview": "Uus logo ilmub saidile pärast ülevaatust.",
+      "cover": "Karusselli pilt",
+      "addCover": "Laadi pilt üles",
+      "coverReview": "Uus pilt ilmub saidile pärast ülevaatust.",
+      "coverHint": "Kuvatakse karussellis serveri kaardi taustal. Parim on lai, 16:9.",
       "noChronicle": "Kroonikat pole"
     },
     "status": {

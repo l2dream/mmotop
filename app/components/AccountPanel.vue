@@ -38,12 +38,16 @@ interface OwnServer {
   logo: string | null
   /** A new logo of an approved server, waiting for the moderator (logo_review). */
   logo_pending: string | null
+  /** The carousel picture (16:9, server-images), behind the server's card. */
+  cover: string | null
+  /** A new carousel picture of an approved server, waiting for the moderator. */
+  cover_pending: string | null
   /** Why the moderator rejected or hid it, if they said. */
   moderation_note: string | null
   status: 'pending' | 'approved' | 'rejected' | 'hidden'
 }
 
-type Draft = Omit<OwnServer, 'status' | 'logo_pending' | 'moderation_note' | 'rate' | 'rate_text' | 'requested_game' | 'language' | 'language_text'> & { rate: string, rate_text: string, requested_game: string, language: string, language_text: string }
+type Draft = Omit<OwnServer, 'status' | 'logo_pending' | 'cover_pending' | 'moderation_note' | 'rate' | 'rate_text' | 'requested_game' | 'language' | 'language_text'> & { rate: string, rate_text: string, requested_game: string, language: string, language_text: string }
 
 const { t, locale } = useI18n()
 
@@ -301,7 +305,7 @@ async function loadServers() {
   loadingServers.value = true
   const { data, error: failed } = await supabase.value
     .from('servers')
-    .select('id, name, game, requested_game, chronicle, rate, rate_text, url, open_date, description, language, language_text, links, logo, logo_pending, moderation_note, status')
+    .select('id, name, game, requested_game, chronicle, rate, rate_text, url, open_date, description, language, language_text, links, logo, logo_pending, cover, cover_pending, moderation_note, status')
     .eq('owner_id', session.value.user.id)
     .order('created_at')
   loadingServers.value = false
@@ -359,7 +363,8 @@ function addServer() {
     url: 'https://',
     open_date: new Date().toISOString().slice(0, 10),
     description: '',
-    logo: null
+    logo: null,
+    cover: null
   }
 }
 
@@ -370,8 +375,8 @@ function editServer(s: OwnServer) {
   loadReward(s.id)
   editing.value = s.id
   followsName.value = idFollowsName(s.id, s.name)
-  const { logo_pending: _pending, status: _status, moderation_note: _note, ...own } = s
-  draft.value = { ...own, logo: s.logo_pending ?? s.logo, rate: s.rate == null ? '' : String(s.rate), rate_text: s.rate_text ?? '', requested_game: s.requested_game ?? '', description: s.description ?? '', language: s.language ?? '', language_text: s.language_text ?? '', links: (s.links ?? []).map((l) => ({ ...l })) }
+  const { logo_pending: _pending, cover_pending: _coverPending, status: _status, moderation_note: _note, ...own } = s
+  draft.value = { ...own, logo: s.logo_pending ?? s.logo, cover: s.cover_pending ?? s.cover, rate: s.rate == null ? '' : String(s.rate), rate_text: s.rate_text ?? '', requested_game: s.requested_game ?? '', description: s.description ?? '', language: s.language ?? '', language_text: s.language_text ?? '', links: (s.links ?? []).map((l) => ({ ...l })) }
   noRate.value = s.rate == null
   noChronicle.value = s.game === 'other' && !s.chronicle
   ownRateWord.value = !!s.rate_text && !RATE_WORDS.includes(s.rate_text)
@@ -631,7 +636,8 @@ async function save() {
       .filter((l) => l.url),
     open_date: d.open_date,
     description: d.description?.trim() || null,
-    logo: d.logo
+    logo: d.logo,
+    cover: d.cover
   }
   /** Where the server is saved: its address after this save. */
   let savedId = editing.value && !customId.value ? editing.value : id
@@ -685,7 +691,9 @@ async function save() {
   const status = servers.value.find((x) => x.id === savedId)?.status
   const logoWaits = !!before && status === 'approved' && !!servers.value.find((x) => x.id === savedId)?.logo_pending
     && fields.logo !== (before.logo_pending ?? before.logo)
-  notice.value = wasNew || status === 'pending' ? t('account.savedReview') : logoWaits ? t('account.fields.logoReview') : t('account.savedDone')
+  const coverWaits = !!before && status === 'approved' && !!servers.value.find((x) => x.id === savedId)?.cover_pending
+    && fields.cover !== (before.cover_pending ?? before.cover)
+  notice.value = wasNew || status === 'pending' ? t('account.savedReview') : logoWaits ? t('account.fields.logoReview') : coverWaits ? t('account.fields.coverReview') : t('account.savedDone')
   if (!rewardSaved) error.value = t('account.failed')
 }
 
@@ -880,6 +888,57 @@ async function addLogo(event: Event) {
   }
 }
 
+/**
+ * The carousel picture: any picture, cut to a centred 16:9 and shrunk to
+ * 800px wide, sent as WebP into the owner's folder like the logo. On the
+ * card it lies blurred and shaded under the text (main.css, server-tile-cover).
+ */
+const coverInput = ref<HTMLInputElement | null>(null)
+const coverBusy = ref(false)
+const coverError = ref('')
+
+async function wideCover(file: File): Promise<Blob> {
+  const bitmap = await createImageBitmap(file)
+  const w = Math.min(bitmap.width, bitmap.height * 16 / 9)
+  const h = w * 9 / 16
+  const width = Math.round(Math.min(800, w))
+  const height = Math.round(width * 9 / 16)
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  canvas.getContext('2d')!.drawImage(bitmap, (bitmap.width - w) / 2, (bitmap.height - h) / 2, w, h, 0, 0, width, height)
+  bitmap.close()
+  const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/webp', 0.85))
+  if (!blob) throw new Error('no picture')
+  return blob
+}
+
+async function addCover(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  if (!file || !supabase.value || !session.value || !draft.value) return
+  coverError.value = ''
+  coverBusy.value = true
+  try {
+    const blob = await wideCover(file).catch(() => null)
+    if (!blob) {
+      coverError.value = t('account.fields.imageFailed')
+      return
+    }
+    const path = `${session.value.user.id}/cover-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.webp`
+    const { error: failed } = await supabase.value.storage.from(IMAGE_BUCKET)
+      .upload(path, blob, { contentType: 'image/webp', cacheControl: '31536000', upsert: false })
+    if (failed) {
+      coverError.value = t('account.fields.imageFailed')
+      return
+    }
+    draft.value.cover = supabase.value.storage.from(IMAGE_BUCKET).getPublicUrl(path).data.publicUrl
+  } finally {
+    coverBusy.value = false
+  }
+}
+
 async function remove(s: OwnServer) {
   if (!supabase.value || !window.confirm(t('account.confirmDelete', { name: s.name }))) return
   const { error: failed } = await supabase.value.from('servers').delete().eq('id', s.id)
@@ -964,6 +1023,21 @@ async function remove(s: OwnServer) {
             <small v-if="logoError" class="account-error" role="alert">{{ logoError }}</small>
             <!-- A listed server keeps its old logo until the new one is looked at. -->
             <small v-else-if="draft.logo && draft.logo === servers.find((x) => x.id === editing)?.logo_pending">{{ $t('account.fields.logoReview') }}</small>
+          </div>
+          <!-- The carousel picture, shown as it will lie behind the card. -->
+          <div v-if="approvedDraft" class="account-field">
+            <span>{{ $t('account.fields.cover') }} <small class="account-optional">{{ $t('account.fields.optional') }}</small></span>
+            <div class="account-logo-row">
+              <span v-if="draft.cover" class="account-cover"><img :src="draft.cover" alt=""></span>
+              <input ref="coverInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden @change="addCover">
+              <button type="button" class="account-link" :disabled="coverBusy" @click="coverInput?.click()">
+                {{ coverBusy ? $t('account.fields.uploading') : draft.cover ? $t('account.fields.changeLogo') : `+ ${$t('account.fields.addCover')}` }}
+              </button>
+              <button v-if="draft.cover" type="button" class="account-link account-danger" @click="draft.cover = null">{{ $t('account.fields.removeLink') }}</button>
+            </div>
+            <small v-if="coverError" class="account-error" role="alert">{{ coverError }}</small>
+            <small v-else-if="draft.cover && draft.cover === servers.find((x) => x.id === editing)?.cover_pending">{{ $t('account.fields.coverReview') }}</small>
+            <small v-else>{{ $t('account.fields.coverHint') }}</small>
           </div>
           <div class="account-pair">
             <label class="account-field">

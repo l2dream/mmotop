@@ -225,6 +225,10 @@
       "addLogo": "Nahrať logo",
       "changeLogo": "Nahradiť",
       "logoReview": "Nové logo sa na webe objaví po kontrole.",
+      "cover": "Obrázok do karuselu",
+      "addCover": "Nahrať obrázok",
+      "coverReview": "Nový obrázok sa na webe zobrazí po kontrole.",
+      "coverHint": "Zobrazí sa za kartou servera v karuseli. Najlepšie široký, 16:9.",
       "noChronicle": "Bez kroniky"
     },
     "status": {

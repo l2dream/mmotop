@@ -225,6 +225,10 @@
       "addLogo": "Upload et logo",
       "changeLogo": "Erstat",
       "logoReview": "Det nye logo vises på siden efter gennemgang.",
+      "cover": "Billede til karrusellen",
+      "addCover": "Upload et billede",
+      "coverReview": "Det nye billede vises på siden efter gennemgang.",
+      "coverHint": "Vises bag serverens kort i karrusellen. Helst bredt, 16:9.",
       "noChronicle": "Ingen krønike"
     },
     "status": {

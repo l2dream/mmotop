@@ -225,6 +225,10 @@
       "addLogo": "Ladda upp logotyp",
       "changeLogo": "Byt",
       "logoReview": "Den nya logotypen visas på sidan efter granskning.",
+      "cover": "Bild till karusellen",
+      "addCover": "Ladda upp en bild",
+      "coverReview": "Den nya bilden visas på sidan efter granskning.",
+      "coverHint": "Visas bakom serverns kort i karusellen. Helst bred, 16:9.",
       "noChronicle": "Ingen krönika"
     },
     "status": {

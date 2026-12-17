@@ -21,7 +21,13 @@ const { to, remember } = useServerLink(() => props.server, () => props.origin)
 </script>
 
 <template>
-  <NuxtLink class="server-tile" :to="to" @click="remember">
+  <NuxtLink class="server-tile" :class="{ 'has-cover': !!server.cover }" :to="to" @click="remember">
+    <!-- The owner's carousel picture (variant 12, 17 Dec 2026): blurred and
+         shaded under the text, sharper at the right, fading out downwards. -->
+    <span v-if="server.cover" class="server-tile-cover" aria-hidden="true" :style="{ '--cover': `url(&quot;${server.cover}&quot;)` }">
+      <span class="server-tile-cover-blur" />
+      <span class="server-tile-cover-sharp" />
+    </span>
     <span class="server-tile-top">
       <ServerLogo :server="server" />
       <span v-if="end === 'votes'" class="rank" :class="rank && rank <= 3 ? `rank-${rank}` : rank && rank >= 100 ? 'rank-long' : undefined">{{ rank }}</span>
