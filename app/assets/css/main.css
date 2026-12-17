@@ -5595,3 +5595,14 @@ html.theme-light .filter-popup .filter-reset::before {
 }
 html.theme-light .filter-popup .filter-reset { line-height: 1.2; }
 html.theme-light[dir="rtl"] .filter-popup .filter-reset::before { transform: scaleX(-1); }
+
+/* Apply in the filter (17 Dec 2026): a fixed height and a tight line, so a
+   taller script (Arabic) does not make it taller than Reset beside it. */
+.filter-popup .filter-apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  line-height: 1.2;
+}
+html.theme-light .filter-popup .filter-reset { min-height: 40px; box-sizing: border-box; }
