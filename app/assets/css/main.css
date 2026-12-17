@@ -5646,3 +5646,23 @@ html.theme-light .server-tile:hover {
   background: linear-gradient(160deg, rgba(255, 255, 255, .85) 0%, color-mix(in srgb, var(--panel-glow) 26%, rgba(255, 255, 255, .5)) 40%, rgba(255, 255, 255, .75) 75%, rgba(124, 58, 237, .14) 100%);
   border-color: color-mix(in srgb, var(--panel-glow) 70%, transparent);
 }
+
+/* Light theme (17 Dec 2026): the facts on a server's page are the same
+   frosted glass as the rows, laid on a tray that glows like a panel's body. */
+html.theme-light .server-facts {
+  margin-inline: -10px;
+  padding: 10px;
+  border-radius: 16px;
+  background:
+    radial-gradient(60% 55% at 10% 10%, color-mix(in srgb, var(--panel-glow) 36%, transparent), transparent 70%),
+    radial-gradient(55% 50% at 95% 45%, rgba(167, 139, 250, .28), transparent 70%),
+    radial-gradient(65% 55% at 35% 100%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
+    linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
+}
+html.theme-light .server-facts > div {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .8) 0%, color-mix(in srgb, var(--panel-glow) 14%, rgba(255, 255, 255, .42)) 40%, rgba(255, 255, 255, .72) 75%, rgba(124, 58, 237, .1) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border: .5px solid color-mix(in srgb, var(--panel-glow) 45%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 4px 14px rgba(31, 41, 102, .08);
+}
