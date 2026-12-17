@@ -4998,18 +4998,31 @@ a.account-address:hover { text-decoration: underline; }
 /* Light theme, the cabinet's server card (16 Dec 2026, owner's choice 4):
    white with a thin grey frame and a stripe down the left in the status's
    colour — orange under review, green published, red rejected, grey hidden. */
-.theme-light .account-server {
-  background: #fff;
-  border-color: #e1e3ec;
-  box-shadow: inset 4px 0 0 #d97706;
+/* 17 Dec 2026: the cards became the frosted glass of the server rows, on a
+   tray that glows like a panel's body; the status stripe stays. */
+html.theme-light .account-servers {
+  margin-inline: -10px;
+  padding: 10px;
+  border-radius: 16px;
+  background:
+    radial-gradient(60% 45% at 10% 8%, color-mix(in srgb, var(--panel-glow) 36%, transparent), transparent 70%),
+    radial-gradient(55% 40% at 95% 45%, rgba(167, 139, 250, .28), transparent 70%),
+    radial-gradient(65% 45% at 35% 98%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
+    linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
 }
-.theme-light .account-server:has(.status-approved) { box-shadow: inset 4px 0 0 #059669; }
-.theme-light .account-server:has(.status-rejected) { box-shadow: inset 4px 0 0 #dc2626; }
-.theme-light .account-server:has(.status-hidden) { box-shadow: inset 4px 0 0 #6b7280; }
-html.theme-light[dir="rtl"] .account-server { box-shadow: inset -4px 0 0 #d97706; }
-html.theme-light[dir="rtl"] .account-server:has(.status-approved) { box-shadow: inset -4px 0 0 #059669; }
-html.theme-light[dir="rtl"] .account-server:has(.status-rejected) { box-shadow: inset -4px 0 0 #dc2626; }
-html.theme-light[dir="rtl"] .account-server:has(.status-hidden) { box-shadow: inset -4px 0 0 #6b7280; }
+html.theme-light .account-server {
+  --stripe: #d97706;
+  --stripe-x: 4px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .8) 0%, color-mix(in srgb, var(--panel-glow) 14%, rgba(255, 255, 255, .42)) 40%, rgba(255, 255, 255, .72) 75%, rgba(124, 58, 237, .1) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border: .5px solid color-mix(in srgb, var(--panel-glow) 45%, transparent);
+  box-shadow: inset var(--stripe-x) 0 0 var(--stripe), inset 0 1px 0 rgba(255, 255, 255, .95), 0 4px 14px rgba(31, 41, 102, .08);
+}
+html.theme-light .account-server:has(.status-approved) { --stripe: #059669; }
+html.theme-light .account-server:has(.status-rejected) { --stripe: #dc2626; }
+html.theme-light .account-server:has(.status-hidden) { --stripe: #6b7280; }
+html.theme-light[dir="rtl"] .account-server { --stripe-x: -4px; }
 
 /* Light theme, cabinet (16 Dec 2026): Edit and Delete on a server card are
    grey plates framed by an ink arc, like the other quiet buttons; Delete
