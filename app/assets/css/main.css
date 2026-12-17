@@ -5736,3 +5736,16 @@ html.theme-light .account-settings > .account-field:has(.account-secret-row)::be
     linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
 }
 html.theme-light .account-settings > .account-field:has(.account-secret-row) > span { margin-bottom: 12px; }
+
+/* Light theme, Account block (17 Dec 2026): Delete account lies on the same
+   glow tray too; it has no heading, so the whole field is the tray. */
+html.theme-light .account-settings > .account-field:has(> .account-link.account-danger) {
+  margin-inline: -10px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  background:
+    radial-gradient(60% 45% at 10% 8%, color-mix(in srgb, var(--panel-glow) 36%, transparent), transparent 70%),
+    radial-gradient(55% 40% at 95% 45%, rgba(167, 139, 250, .28), transparent 70%),
+    radial-gradient(65% 45% at 35% 98%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
+    linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
+}
