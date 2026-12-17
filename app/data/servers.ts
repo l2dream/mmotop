@@ -45,6 +45,8 @@ export interface Server {
   links?: ServerLink[]
   /** The owner's own logo, a square picture in our storage; else the version's letters. */
   logo?: string
+  /** The owner's carousel picture (16:9, in our storage), behind the server's card. */
+  cover?: string
   /** Whether a vote brings a reward in the game (the owner's postback is on). */
   reward?: boolean
   /**

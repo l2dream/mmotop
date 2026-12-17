@@ -225,6 +225,10 @@
       "addLogo": "上传标志",
       "changeLogo": "更换",
       "logoReview": "新标志将在审核通过后显示在网站上。",
+      "cover": "轮播图片",
+      "addCover": "上传图片",
+      "coverReview": "新图片将在审核后显示在网站上。",
+      "coverHint": "显示在轮播中服务器卡片的背后。建议使用宽图，16:9。",
       "noChronicle": "无版本"
     },
     "status": {

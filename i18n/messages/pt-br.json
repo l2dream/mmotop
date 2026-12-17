@@ -225,6 +225,10 @@
       "addLogo": "Enviar logo",
       "changeLogo": "Substituir",
       "logoReview": "O novo logo aparecerá no site após a análise.",
+      "cover": "Imagem do carrossel",
+      "addCover": "Enviar uma imagem",
+      "coverReview": "A nova imagem vai aparecer no site depois da revisão.",
+      "coverHint": "Aparece atrás do card do servidor no carrossel. De preferência larga, 16:9.",
       "noChronicle": "Sem crônica"
     },
     "status": {

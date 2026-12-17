@@ -225,6 +225,10 @@
       "addLogo": "Augšupielādēt logo",
       "changeLogo": "Aizstāt",
       "logoReview": "Jaunais logo parādīsies vietnē pēc pārbaudes.",
+      "cover": "Karuseļa attēls",
+      "addCover": "Augšupielādēt attēlu",
+      "coverReview": "Jaunais attēls parādīsies vietnē pēc pārbaudes.",
+      "coverHint": "Tiek rādīts aiz servera kartītes karuselī. Vislabāk plats, 16:9.",
       "noChronicle": "Bez hronikas"
     },
     "status": {

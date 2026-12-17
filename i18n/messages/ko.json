@@ -225,6 +225,10 @@
       "addLogo": "로고 업로드",
       "changeLogo": "교체",
       "logoReview": "새 로고는 검토 후 사이트에 표시됩니다.",
+      "cover": "캐러셀 이미지",
+      "addCover": "이미지 업로드",
+      "coverReview": "새 이미지는 검토 후 사이트에 표시됩니다.",
+      "coverHint": "캐러셀에서 서버 카드 뒤에 표시됩니다. 가로로 긴 16:9 이미지가 가장 좋습니다.",
       "noChronicle": "크로니클 없음"
     },
     "status": {

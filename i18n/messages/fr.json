@@ -225,6 +225,10 @@
       "addLogo": "Importer un logo",
       "changeLogo": "Remplacer",
       "logoReview": "Le nouveau logo apparaîtra sur le site après vérification.",
+      "cover": "Image du carrousel",
+      "addCover": "Téléverser une image",
+      "coverReview": "La nouvelle image apparaîtra sur le site après vérification.",
+      "coverHint": "Affichée derrière la carte du serveur dans le carrousel. Idéalement large, 16:9.",
       "noChronicle": "Pas de chronique"
     },
     "status": {

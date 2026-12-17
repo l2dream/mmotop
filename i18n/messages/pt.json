@@ -225,6 +225,10 @@
       "addLogo": "Carregar logótipo",
       "changeLogo": "Substituir",
       "logoReview": "O novo logótipo aparecerá no site após a revisão.",
+      "cover": "Imagem do carrossel",
+      "addCover": "Carregar uma imagem",
+      "coverReview": "A nova imagem aparecerá no site após a revisão.",
+      "coverHint": "Aparece por trás do cartão do servidor no carrossel. De preferência larga, 16:9.",
       "noChronicle": "Sem crónica"
     },
     "status": {

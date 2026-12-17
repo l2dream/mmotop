@@ -225,6 +225,10 @@
       "addLogo": "Last opp logo",
       "changeLogo": "Bytt",
       "logoReview": "Den nye logoen vises på siden etter gjennomgang.",
+      "cover": "Bilde til karusellen",
+      "addCover": "Last opp et bilde",
+      "coverReview": "Det nye bildet vises på siden etter gjennomgang.",
+      "coverHint": "Vises bak serverens kort i karusellen. Helst bredt, 16:9.",
       "noChronicle": "Ingen krønike"
     },
     "status": {
