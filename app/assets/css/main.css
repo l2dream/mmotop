@@ -5861,3 +5861,17 @@ html.theme-light .admin-votes-list li {
   box-shadow: inset var(--stripe-x) 0 0 #dc2626, inset 0 1px 0 rgba(255, 255, 255, .95), 0 4px 14px rgba(31, 41, 102, .08);
 }
 html.theme-light[dir="rtl"] .admin-votes-list li { --stripe-x: -4px; }
+
+/* Light theme, Votes (17 Dec 2026): the hourly chart lies on the same glow
+   tray instead of a white box. */
+html.theme-light .admin-votes .server-stats-chart {
+  margin-inline: -10px;
+  padding: 12px;
+  border: 0;
+  border-radius: 16px;
+  background:
+    radial-gradient(60% 45% at 10% 8%, color-mix(in srgb, var(--panel-glow) 36%, transparent), transparent 70%),
+    radial-gradient(55% 40% at 95% 45%, rgba(167, 139, 250, .28), transparent 70%),
+    radial-gradient(65% 45% at 35% 98%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
+    linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
+}
