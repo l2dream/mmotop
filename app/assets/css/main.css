@@ -5962,3 +5962,14 @@ html.theme-light .admin-queue .admin-edit {
     radial-gradient(65% 25% at 35% 99%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
     linear-gradient(170deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 20%, #fff 80%, rgba(124, 58, 237, .13) 100%);
 }
+
+/* Arabic and other right-to-left pages, moderation (17 Dec 2026): the
+   moderation texts are Russian, so each line takes its direction from its
+   own text (full stops, dots and brackets land on the right end) while
+   staying aligned to the right like the rest of the page. Arabic text in
+   the same places still reads right to left. Site text is in the page's own
+   language, and date fields are not text, so both keep the page direction. */
+html[dir="rtl"] :is(.admin-queue, .admin-moderators) :is(p, small, label > span, textarea, input:is([type="text"], [type="email"], [type="url"], :not([type])), .account-note, .admin-description):not(.admin-about) {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
