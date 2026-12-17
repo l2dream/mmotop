@@ -124,11 +124,11 @@ async function restore(a: Annulment) {
     <h3 class="account-heading">Голоса</h3>
 
     <div v-if="suspects.length" class="admin-votes-suspects">
-      <p class="account-note">Чаще всего отправлялись на Turnstile за сутки:</p>
+      <p class="account-note"><bdi>Чаще всего отправлялись на Turnstile за сутки:</bdi></p>
       <ul>
         <li v-for="s in suspects" :key="s.server_id">
           <button type="button" class="account-link" @click="serverId = s.server_id">{{ s.name }}</button>
-          <span class="admin-votes-count">{{ checksLabel(s.checks) }}</span>
+          <span class="admin-votes-count"><bdi>{{ checksLabel(s.checks) }}</bdi></span>
           <span class="admin-votes-reasons">
             <span v-for="[k, n] in Object.entries(s.reasons)" :key="k" class="admin-votes-chip">{{ REASON[k] ?? k }}: {{ n }}</span>
           </span>
