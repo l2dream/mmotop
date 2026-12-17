@@ -6151,3 +6151,13 @@ html.theme-light .vote-box {
     radial-gradient(65% 45% at 35% 98%, color-mix(in srgb, var(--panel-glow, #7c3aed) 24%, transparent), transparent 70%),
     linear-gradient(135deg, color-mix(in srgb, var(--panel-glow, #7c3aed) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
 }
+
+/* Dark theme, version badges (17 Dec 2026): the frame is opaque — the same
+   arc of light, its dim and low parts now solid deep shades of the version's
+   colour instead of see-through ones. The tint inside stays see-through. */
+:root:not(.theme-light) .game-logo:not(.has-logo) {
+  --v-ring: hsl(var(--vh, 265) 75% 75%);
+  --v-ring-dim: hsl(var(--vh, 265) 40% 30%);
+  --v-ring-low: hsl(var(--vh, 265) 50% 45%);
+}
+:root:not(.theme-light) .game-logo:not(.has-logo)::before { --v-tail: var(--v-ring-dim); }
