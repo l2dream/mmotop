@@ -6090,3 +6090,20 @@ html.theme-light .account-reward-steps::before {
     radial-gradient(65% 45% at 35% 98%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
     linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
 }
+
+/* Light theme, sign-in (17 Dec 2026): the whole sign-in card is one glow
+   tray (with the short-tray glow, it is not a long form); the forms inside it
+   lie flat on it, so trays never nest. */
+html.theme-light .account-signin {
+  background:
+    radial-gradient(60% 35% at 10% 6%, color-mix(in srgb, var(--panel-glow) 36%, transparent), transparent 70%),
+    radial-gradient(55% 30% at 95% 45%, rgba(167, 139, 250, .28), transparent 70%),
+    radial-gradient(65% 35% at 35% 98%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
+    linear-gradient(150deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 40%, #fff 60%, rgba(124, 58, 237, .13) 100%);
+}
+html.theme-light .account-signin .account-form {
+  margin-inline: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
