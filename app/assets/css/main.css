@@ -6033,9 +6033,10 @@ html.theme-light .account-reward .account-field:has(> .account-button-quiet) {
 }
 
 /* Light theme, cabinet reward settings (17 Dec 2026): the notifications
-   address field and the secret key after it lie on the same glow tray, each
+   address field, the secret key and the vote list after it lie on the same
+   glow tray, each
    heading above its tray, as in Change email. */
-html.theme-light .account-reward > :is(.account-field:has(> input[type="url"]), .account-field:has(> input[type="url"]) + .account-field) {
+html.theme-light .account-reward > :is(.account-field:has(> input[type="url"]), .account-field:has(> input[type="url"]) + .account-field, .account-field:has(> input[type="url"]) + .account-field + .account-field:has(> .account-secret-row)) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   position: relative;
@@ -6043,8 +6044,8 @@ html.theme-light .account-reward > :is(.account-field:has(> input[type="url"]), 
   margin-inline: -10px;
   padding: 0 10px 12px;
 }
-html.theme-light .account-reward > :is(.account-field:has(> input[type="url"]), .account-field:has(> input[type="url"]) + .account-field) > span { margin-bottom: 12px; }
-html.theme-light .account-reward > :is(.account-field:has(> input[type="url"]), .account-field:has(> input[type="url"]) + .account-field)::before {
+html.theme-light .account-reward > :is(.account-field:has(> input[type="url"]), .account-field:has(> input[type="url"]) + .account-field, .account-field:has(> input[type="url"]) + .account-field + .account-field:has(> .account-secret-row)) > span { margin-bottom: 12px; }
+html.theme-light .account-reward > :is(.account-field:has(> input[type="url"]), .account-field:has(> input[type="url"]) + .account-field, .account-field:has(> input[type="url"]) + .account-field + .account-field:has(> .account-secret-row))::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -6060,4 +6061,4 @@ html.theme-light .account-reward > :is(.account-field:has(> input[type="url"]), 
     radial-gradient(65% 45% at 35% 98%, color-mix(in srgb, var(--panel-glow) 24%, transparent), transparent 70%),
     linear-gradient(135deg, color-mix(in srgb, var(--panel-glow) 24%, transparent) 0%, #fff 48%, rgba(124, 58, 237, .13) 100%);
 }
-html.theme-light .account-reward > .account-field:has(> input[type="url"]) + .account-field > .account-link { justify-self: start; }
+html.theme-light .account-reward > .account-field:has(> input[type="url"]) ~ .account-field > :is(.account-link, .account-example) { justify-self: start; }
