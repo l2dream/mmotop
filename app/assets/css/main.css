@@ -6235,3 +6235,16 @@ html.theme-light .vote-box {
   --violet-mesh: radial-gradient(80% 120% at 0% 0%, #a466ff, transparent 60%), radial-gradient(70% 120% at 100% 0%, rgba(192, 60, 255, .6), transparent 60%), radial-gradient(90% 130% at 60% 100%, #4f46e5, transparent 65%), #7c3aed;
   --violet-mesh-hover: radial-gradient(92% 138% at 0% 0%, #b47cff, transparent 60%), radial-gradient(80% 138% at 100% 0%, rgba(204, 85, 255, .75), transparent 60%), radial-gradient(104% 150% at 60% 100%, #5b54f0, transparent 65%), #8240f5;
 }
+
+/* Bottom bar, the items not chosen (18 Dec 2026, owner's choice 8): each a
+   plate of its own — a hairline rim and a light line along its top, a soft
+   wash fading downwards — so they read as separate buttons. The chosen one
+   is unchanged. */
+:root:not(.theme-light) .bottom-nav-item:not(.on, .is-lit) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02) 65%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+html.theme-light .bottom-nav-item:not(.on, .is-lit) {
+  background: linear-gradient(180deg, #fff, #eceef5);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px #e1e3ec, 0 1px 2px rgba(20, 22, 40, .08);
+}
