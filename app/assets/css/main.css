@@ -3777,7 +3777,7 @@ a.account-address:hover { text-decoration: underline; }
 .account-button:not(.account-oauth, .account-button-quiet),
 .filter-apply,
 .not-found-home {
-  background: linear-gradient(145deg, rgb(144, 72, 255), rgb(124, 58, 237) 75%);
+  background: var(--violet-mesh);
   box-shadow: none;
   color: #efe4ff;
 }
@@ -3787,7 +3787,7 @@ a.account-address:hover { text-decoration: underline; }
 .filter-apply:hover,
 .not-found-home:hover,
 .not-found-home:focus-visible {
-  background: linear-gradient(145deg, rgb(131, 56, 245), rgb(109, 40, 217) 75%);
+  background: var(--violet-mesh-hover);
   color: #fff;
 }
 .server-vote,
@@ -4007,12 +4007,12 @@ a.account-address:hover { text-decoration: underline; }
   --arc-a: rgba(214, 180, 255, .95);
   --arc-dim: rgba(144, 72, 255, .45);
   --arc-low: rgba(180, 120, 255, .7);
-  background: linear-gradient(145deg, rgb(144, 72, 255), rgb(124, 58, 237) 80%);
+  background: var(--violet-mesh);
   color: #fff;
   white-space: nowrap;
 }
 .server-visit:hover,
-.server-visit:focus-visible { background: linear-gradient(145deg, rgb(131, 56, 245), rgb(109, 40, 217) 80%); }
+.server-visit:focus-visible { background: var(--violet-mesh-hover); }
 .theme-light .server-visit {
   background: linear-gradient(145deg, rgba(124, 58, 237, .32), rgba(124, 58, 237, .1) 80%);
   color: #4c1d95;
@@ -4783,7 +4783,7 @@ a.account-address:hover { text-decoration: underline; }
   padding: 0 14px;
   border: 0;
   border-radius: var(--r-min, 8px);
-  background: linear-gradient(145deg, rgb(144, 72, 255), rgb(124, 58, 237) 75%);
+  background: var(--violet-mesh);
   color: #efe4ff;
   font: inherit;
   font-size: 14px;
@@ -6225,3 +6225,13 @@ html.theme-light .vote-box {
 .admin-cover-big { width: 160px; aspect-ratio: 16 / 9; border-radius: 10px; object-fit: cover; }
 .admin-cover-big.is-old { opacity: .6; }
 @media (max-width: 520px) { .admin-cover-big { width: 120px; } }
+
+/* Dark theme, the main violet buttons (18 Dec 2026, owner's choice 13а):
+   a mesh of three soft spots — violet from the upper left, a muted pink at
+   the upper right, indigo from below — over #7c3aed; under the pointer the
+   spots grow and brighten. Shape, arc frame and label unchanged. Used by
+   Visit website, the account buttons, Apply, Home on 404 and Done. */
+:root {
+  --violet-mesh: radial-gradient(80% 120% at 0% 0%, #a466ff, transparent 60%), radial-gradient(70% 120% at 100% 0%, rgba(192, 60, 255, .6), transparent 60%), radial-gradient(90% 130% at 60% 100%, #4f46e5, transparent 65%), #7c3aed;
+  --violet-mesh-hover: radial-gradient(92% 138% at 0% 0%, #b47cff, transparent 60%), radial-gradient(80% 138% at 100% 0%, rgba(204, 85, 255, .75), transparent 60%), radial-gradient(104% 150% at 60% 100%, #5b54f0, transparent 65%), #8240f5;
+}
