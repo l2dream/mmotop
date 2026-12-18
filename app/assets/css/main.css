@@ -3192,7 +3192,7 @@ a.account-address:hover { text-decoration: underline; }
        narrow widths; it did at 320px already. */
     font-size: 16px;
   }
-  .search-box { --search-r: 9px; }
+  .search-box { --search-r: var(--r-min); }
   /* "Rechercher des jeux…" in the space left at phone width came out as
      "Recherc". Here the field shows one word instead, at 13px: the field
      itself has to stay 16px for iOS, but the placeholder does not. */
@@ -3569,7 +3569,7 @@ a.account-address:hover { text-decoration: underline; }
    button beside it, and the icons inside it lose their dividers. The filter
    button sits in its own small violet ring: it is an action of its own. */
 .search-box {
-  --search-r: 13px;
+  --search-r: var(--r-min);
   --arc-a: rgba(255, 255, 255, .7);
   --arc-dim: rgba(255, 255, 255, .12);
   --arc-low: rgba(255, 255, 255, .28);
