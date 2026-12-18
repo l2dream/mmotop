@@ -6272,3 +6272,34 @@ html.theme-light .filter-popup .filter-chip:not(.active):hover {
 }
 :root:not(.theme-light) .filter-popup .filter-chip:not(.active)::before,
 html.theme-light .filter-popup .filter-chip:not(.active)::before { display: none; }
+
+/* Dropdown lists — languages, games, versions, the More menu — the items not
+   chosen (18 Dec 2026, owner's request): the bottom bar's plates, a little
+   apart so each reads as its own button. Under the pointer or the keys the
+   plate keeps its violet tint; the chosen item is unchanged. */
+.pick-list,
+.more-dropdown { gap: 4px; }
+:root:not(.theme-light) :is(.pick-option:not(.is-chosen), .more-dropdown-item:not(.active)) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02) 65%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+:root:not(.theme-light) .pick-option.is-active:not(.is-chosen) {
+  background: linear-gradient(180deg, rgba(144, 72, 255, .26), rgba(144, 72, 255, .1) 65%);
+}
+@media (hover: hover) {
+  :root:not(.theme-light) :is(.pick-option:not(.is-chosen), .more-dropdown-item:not(.active)):hover {
+    background: linear-gradient(180deg, rgba(144, 72, 255, .26), rgba(144, 72, 255, .1) 65%);
+  }
+}
+html.theme-light :is(.pick-option:not(.is-chosen), .more-dropdown-item:not(.active)) {
+  background: linear-gradient(180deg, #fff, #eceef5);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px #e1e3ec, 0 1px 2px rgba(20, 22, 40, .08);
+}
+html.theme-light .pick-option.is-active:not(.is-chosen) {
+  background: linear-gradient(180deg, #fff, #e9e1fb);
+}
+@media (hover: hover) {
+  html.theme-light :is(.pick-option:not(.is-chosen), .more-dropdown-item:not(.active)):hover {
+    background: linear-gradient(180deg, #fff, #e9e1fb);
+  }
+}
